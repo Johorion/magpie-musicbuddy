@@ -1,0 +1,32 @@
+# GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/reward-rules
+# Headers: tme-header-token: <omitted>
+# HTTP 200
+
+{
+  "code": "0",
+  "message": "success",
+  "data": {
+    "items": [
+      {
+        "scene": "FIRST_LOGIN",
+        "sceneName": "首次登录系统",
+        "ruleName": "首次登录MusicBuddy赠送",
+        "incentiveRule": "10000积分，有效期1个月",
+        "rewardPoints": 10000,
+        "validityDays": 30,
+        "frequencySummary": "每个账号仅奖励一次"
+      },
+      {
+        "scene": "DAILY_LOGIN",
+        "sceneName": "每日登录",
+        "ruleName": "每日登录MusicBuddy赠送",
+        "incentiveRule": "1000积分，当日有效",
+        "rewardPoints": 1000,
+        "validityDays": 1,
+        "frequencySummary": "每个账号每天奖励一次"
+      }
+    ]
+  },
+  "requestId": "71c56d30-0d63-4d72-b23d-b33e29dc7d25",
+  "traceId": "a56dc82120a075807b60daf350a85354"
+}

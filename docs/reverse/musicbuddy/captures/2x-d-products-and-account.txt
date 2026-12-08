@@ -1,0 +1,17 @@
+# 2x-D 套餐与账号结构（带 tme-header-token）
+
+=== GET /openapi/musicbuddy/api/products/list?transactionType=SVIP  HTTP 200
+productCode=mb_svip_year_recurring_005aeac1d4f744bbb45bbea89cb0bb98  productName=连续包年  productTier=YEAR  displayPrice=678.0  giftPoints=211200  billingMode=RECURRING  currentlyInUse=False
+productCode=mb_svip_quarter_recurring_6151ce788396400c9b0cd584af9dde15  productName=连续包季  productTier=QUARTER  displayPrice=218.0  giftPoints=52800  billingMode=RECURRING  currentlyInUse=False
+productCode=mb_svip_month_recurring_692ff37ddacf468fb997d0bebb1a1441  productName=连续包月  productTier=MONTH  displayPrice=88.0  giftPoints=17600  billingMode=RECURRING  currentlyInUse=False
+productCode=mb_svip_month_once_6bfc8397bf324b77832f8104d558cf5a  productName=单次月卡  productTier=MONTH  displayPrice=110.0  giftPoints=17600  billingMode=ONE_TIME  currentlyInUse=False
+完整对象键：benefits,billingCycleDays,billingMode,commerceProductId,currentlyInUse,description,discountText,displayPrice,durationMonths,giftPoints,grantCycleDays,id,pointValidityDays,productCode,productName,productTier,purchaseMode,skuId,testProduct,transactionType
+
+=== GET /openapi/musicbuddy/api/products/list?transactionType=POINT_PACKAGE  HTTP 400
+{"code": "INVALID_ARGUMENT", "message": "购买积分包前需先成功购买SVIP商品", "data": null, "requestId": "7abdb1bf-048a-4bf6-a85d-fde8c37868fb", "traceId": "5ae02dcd98423f77f0c88959ba444823"}
+
+=== GET /openapi/musicbuddy/user/info  HTTP 200
+{"code":"0","data":{"accountId":5491211,"blacklisted":false,"hasLogo":false,"userStatus":50,"phone":"+86*<masked>","displayName":"M_934697","featureKeys":["MUSICBUDDY_ACCESS"],"phoneBound":true}}
+
+# 说明：points/current 本账号 productId=null（免费版），所以 4 条 SVIP 全 currentlyInUse=false；
+# currentlyInUse 存在但只能标识「已购买的套餐」，不能标识免费版。POINT_PACKAGE 被业务前置条件 400 拒绝。

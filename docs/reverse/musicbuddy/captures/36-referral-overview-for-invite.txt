@@ -1,0 +1,73 @@
+# GET https://www.musicbuddy.cn/openapi/musicbuddy/api/referral/overview?campaignKey=musicbuddy-msl
+# Headers: tme-header-token <omitted> ; content-type: application/json ; origin/referer https://www.musicbuddy.cn
+# Account: M_934697 / uid 5491211 (from ~/.config/magpie/plugin-auth.json)
+# Captured 2026-12-08 for the plugin's invite option (read-only GET; no bind, no claim).
+# HTTP 200
+
+## Field paths used by the plugin
+
+- httpStatus = 200
+- code = "0"
+- message = "success"
+- dataKeys = ["campaign","open","inviteCode","badge","invitedCount","paidCount","songQualifiedCount","pointsAmount","promotionAmount","milestoneRemaining","canBind","canClaimMilestone","binding","milestoneReward"]
+- campaignKeys = ["grantTitle","id","campaignKey","configVersion","effectiveFrom","effectiveUntil","campaignStatus","startsAt","endsAt","inviteLimit","paidTargetCount","milestoneLimit","inviterBindPoints","inviterBindPromotion","inviterBindValidDays","inviteeBindPoints","inviteeBindPromotion","inviteeBindValidDays","songPoints","songPromotion","songValidDays","milestonePoints","milestonePromotion","milestoneValidDays"]
+- inviteCode = "7WGAX9"
+- invitedCount = 0
+- campaignInviteLimit = 10
+- canBind = true
+- canClaimMilestone = false
+- binding = null
+- open = true
+- campaignStatus = "OPEN"
+- paidCount = 0
+- paidTargetCount = 5
+- pointsAmount = 0
+- promotionAmount = 0
+- milestoneRemaining = 99
+
+## Response (token, requestId, traceId, grantTitle removed)
+
+{
+  "code": "0",
+  "message": "success",
+  "data": {
+    "campaign": {
+      "id": 9,
+      "campaignKey": "musicbuddy-msl",
+      "configVersion": 9,
+      "effectiveFrom": "2026-11-20T08:54:30.472+00:00",
+      "effectiveUntil": null,
+      "campaignStatus": "OPEN",
+      "startsAt": "2026-11-19T16:00:00.000+00:00",
+      "endsAt": "2026-12-31T15:59:59.000+00:00",
+      "inviteLimit": 10,
+      "paidTargetCount": 5,
+      "milestoneLimit": 99,
+      "inviterBindPoints": 1000,
+      "inviterBindPromotion": 0,
+      "inviterBindValidDays": 7,
+      "inviteeBindPoints": 1000,
+      "inviteeBindPromotion": 0,
+      "inviteeBindValidDays": 7,
+      "songPoints": 0,
+      "songPromotion": 1000,
+      "songValidDays": 1,
+      "milestonePoints": 5000,
+      "milestonePromotion": 5000,
+      "milestoneValidDays": 30
+    },
+    "open": true,
+    "inviteCode": "7WGAX9",
+    "badge": null,
+    "invitedCount": 0,
+    "paidCount": 0,
+    "songQualifiedCount": 0,
+    "pointsAmount": 0,
+    "promotionAmount": 0,
+    "milestoneRemaining": 99,
+    "canBind": true,
+    "canClaimMilestone": false,
+    "binding": null,
+    "milestoneReward": null
+  }
+}

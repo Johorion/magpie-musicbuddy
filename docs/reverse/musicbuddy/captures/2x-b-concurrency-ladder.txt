@@ -1,0 +1,39 @@
+# 2x-B 并发阶梯（model=ds-v4.1-flash-official，prompt=1，每路各自 create session 后 chat）
+# 首轮：1 档 3 次、2 档 4 次、4 档 4 次、8 档 8 次，全部同时发起
+
+=== level 1  requests 3  wall 7.43s  ok 3 / fail 0  lat avg 6.89 min 6.40 max 7.32  本档计费 3
+  idx 0  HTTP 200  finished=True  elapsed=6.94s  first_byte=1.27  text_len=61  charged=1
+  idx 1  HTTP 200  finished=True  elapsed=7.32s  first_byte=1.212  text_len=167  charged=1
+  idx 2  HTTP 200  finished=True  elapsed=6.40s  first_byte=1.266  text_len=58  charged=1
+
+=== level 2  requests 4  wall 7.56s  ok 3 / fail 1  lat avg 6.92 min 6.41 max 7.51  本档计费 3
+  idx 0  HTTP 200  finished=True  elapsed=6.41s  first_byte=1.353  text_len=81  charged=1
+  idx 1  HTTP 200  finished=True  elapsed=7.51s  first_byte=1.357  text_len=132  charged=1
+  idx 2  HTTP 200  finished=True  elapsed=6.65s  first_byte=1.532  text_len=106  charged=1
+  idx 3  FAILED  status=create_failed  elapsed=7.13  error=RuntimeError('session create failed: {"code": "090037", "message": "\\u7f51\\u5173\\u8def\\u7531\\u8d85\\u65f6", "traceId": "7504c2fd6f74ab523711170859fdb752", 
+
+=== level 4  requests 4  wall 8.14s  ok 4 / fail 0  lat avg 6.68 min 6.16 max 8.10  本档计费 4
+  idx 0  HTTP 200  finished=True  elapsed=6.16s  first_byte=1.364  text_len=56  charged=1
+  idx 1  HTTP 200  finished=True  elapsed=8.10s  first_byte=0.918  text_len=69  charged=1
+  idx 2  HTTP 200  finished=True  elapsed=6.18s  first_byte=1.168  text_len=75  charged=1
+  idx 3  HTTP 200  finished=True  elapsed=6.30s  first_byte=1.076  text_len=87  charged=1
+
+=== level 8  requests 8  wall 10.60s  ok 8 / fail 0  lat avg 8.21 min 5.67 max 10.59  本档计费 10
+  idx 0  HTTP 200  finished=True  elapsed=10.59s  first_byte=2.108  text_len=167  charged=1
+  idx 1  HTTP 200  finished=True  elapsed=9.18s  first_byte=1.644  text_len=150  charged=1
+  idx 2  HTTP 200  finished=True  elapsed=6.89s  first_byte=1.474  text_len=106  charged=1
+  idx 3  HTTP 200  finished=True  elapsed=7.44s  first_byte=1.439  text_len=129  charged=2
+  idx 4  HTTP 200  finished=True  elapsed=5.67s  first_byte=1.272  text_len=52  charged=2
+  idx 5  HTTP 200  finished=True  elapsed=8.79s  first_byte=1.77  text_len=77  charged=1
+  idx 6  HTTP 200  finished=True  elapsed=8.96s  first_byte=1.651  text_len=169  charged=1
+  idx 7  HTTP 200  finished=True  elapsed=8.13s  first_byte=1.975  text_len=152  charged=1
+
+=== 复测（2 档两轮、8 档两轮，均 100% 成功）
+level 2 round 1: wall 9.26s ok 4/4 lat avg 7.20 min 6.06 max 9.16 cost 4
+level 2 round 2: wall 7.81s ok 4/4 lat avg 6.84 min 6.26 max 7.81 cost 7
+level 8 round 1: wall 12.67s ok 8/8 lat avg 8.24 min 6.07 max 12.62 cost 10
+level 8 round 2: wall 9.08s ok 8/8 lat avg 7.85 min 5.70 max 9.07 cost 8
+
+# 首轮 2 档唯一失败发生在建会话阶段，非 429、非额度：
+# {"code":"090037","message":"网关路由超时","success":false}  （elapsed 7.13s）
+# 结论：8 并发全部成功，平均延迟比单发 +14%~+20%，未翻倍；建会话需带一次重试。

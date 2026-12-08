@@ -1,0 +1,40 @@
+# 64 - 「任务 / 签到 / 每日登录」接口不存在的证据（2026-12-09）
+- 目的：排除用户猜测的任务中心、签到接口。
+- 全部 GET，只读。
+
+## 候选路径探测（账号 A）
+GET /openapi/musicbuddy/api/points/daily-login
+{"code":"090013","message":"该接口禁用","success":false,"msg":"该接口禁用"}
+GET /openapi/musicbuddy/api/points/checkin
+{"code":"090013","message":"该接口禁用","success":false,"msg":"该接口禁用"}
+GET /openapi/musicbuddy/api/sign-in/status
+{"code":"090013","message":"该接口禁用","success":false,"msg":"该接口禁用"}
+GET /openapi/musicbuddy/api/tasks
+{"code":"090013","message":"该接口禁用","success":false,"msg":"该接口禁用"}
+GET /openapi/musicbuddy/api/points/tasks
+{"code":"090013","message":"该接口禁用","success":false,"msg":"该接口禁用"}
+
+## 前端全量 chunk 名称里没有签到/任务页
+main bundle 的懒加载表只有：point-center-page-Cxuw0meb.js（/rewards）、
+invite-activity-page-CaheuRmh.js（/pages/invite-activity）、invite-activity-document-DXmbrOE8.js。
+point-center 的三个 tab 文案为「完成任务获得积分 / 积分消耗规则 / 积分明细」，
+「完成任务获得积分」tab 只渲染 GET /api/points/reward-rules 的两条文案，代码里没有任何按钮或 POST。
+
+## reward-rules 是静态文案（两账号返回完全一致）
+{"items":[
+ {"scene":"FIRST_LOGIN","sceneName":"首次登录系统","ruleName":"首次登录MusicBuddy赠送",
+  "incentiveRule":"10000积分，有效期1个月","rewardPoints":10000,"validityDays":30,
+  "frequencySummary":"每个账号仅奖励一次"},
+ {"scene":"DAILY_LOGIN","sceneName":"每日登录","ruleName":"每日登录MusicBuddy赠送",
+  "incentiveRule":"1000积分，当日有效","rewardPoints":1000,"validityDays":1,
+  "frequencySummary":"每个账号每天奖励一次"}]}
+无 status / claimed / claimable 字段。
+
+## POST /api/session/bootstrap（观察，非领取）
+账号 B 调用前后余额均 10998，流水未新增发放条目：
+POST /openapi/musicbuddy/api/session/bootstrap  body {}
+{"code":"0","message":"success","data":null}
+
+## 结论
+- 站点没有签到、任务列表、任务领取接口；「任务」只是 reward-rules 的展示文案。
+- 未知路径统一返回 090013「该接口禁用」，可用于区分「路由不存在」与「参数错误」。

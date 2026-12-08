@@ -1,0 +1,21 @@
+# 2x-C lyrics 模型走 /api/agui/chat（prompt=1，state.model_id 分别设为 versie/wenqu）
+
+=== model_id=versea
+HTTP 200  elapsed 5.74s  输出 133 字符  TEXT_MESSAGE_CONTENT=True  RUN_FINISHED=True  chargedPoints=2
+事件序列：RUN_STARTED CUSTOM:musicbuddy.assistant_reply TEXT_MESSAGE_START REASONING_MESSAGE_START REASONING_MESSAGE_CONTENTx74 REASONING_MESSAGE_END TEXT_MESSAGE_CONTENTx84 TEXT_MESSAGE_END CUSTOM:musicbuddy.run_billing_summary CUSTOM:session_title_generated CUSTOM:context_usage_updated RUN_FINISHED
+回答：收到。这条只有一个「1」，我这边没接到对应的选择或上下文，不确定你指的是什么。
+
+你想做什么？比如：
+- 写一首新歌（给我主题或风格方向）
+- 写词、改词
+- 把已有歌曲改编、Remix、分轨
+- 查热点灵感、看作品数据或宣推建议
+
+直接把需求说一句就行，我接着做。
+
+=== model_id=wenqu
+HTTP 200  elapsed 4.67s  输出 84 字符  TEXT_MESSAGE_CONTENT=True  RUN_FINISHED=True  chargedPoints=1
+事件序列：RUN_STARTED CUSTOM:musicbuddy.assistant_reply TEXT_MESSAGE_START REASONING_MESSAGE_START REASONING_MESSAGE_CONTENTx103 REASONING_MESSAGE_END TEXT_MESSAGE_CONTENTx53 TEXT_MESSAGE_END CUSTOM:musicbuddy.run_billing_summary CUSTOM:context_usage_updated RUN_FINISHED
+回答：我这边没接到具体的问题或选项，只看到一个“1”。你现在想做什么？比如写一首歌、改歌词、查热点、分析作品数据，或者给某首歌做母带／Remix，直接说需求就行，我马上开始。
+
+# 结论：versea 与 wenqu 都能直接作为对话模型使用。

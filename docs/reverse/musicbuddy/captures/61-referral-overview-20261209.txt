@@ -1,0 +1,42 @@
+# 61 - 邀请活动 overview（两账号，2026-12-09）
+- GET https://www.musicbuddy.cn/openapi/musicbuddy/api/referral/overview?campaignKey=musicbuddy-msl
+- 已脱敏：不含 token；displayName 服务端返回 null。
+
+## 账号 A（邀请人）
+{"code":"0","message":"success","data":{
+ "campaign":{"grantTitle":"MusicBuddy码上见-活动激励","id":9,"campaignKey":"musicbuddy-msl","configVersion":9,
+  "effectiveFrom":"2026-11-20T08:54:30.472+00:00","effectiveUntil":null,"campaignStatus":"OPEN",
+  "startsAt":"2026-11-19T16:00:00.000+00:00","endsAt":"2026-12-31T15:59:59.000+00:00",
+  "inviteLimit":10,"paidTargetCount":5,"milestoneLimit":99,
+  "inviterBindPoints":1000,"inviterBindPromotion":0,"inviterBindValidDays":7,
+  "inviteeBindPoints":1000,"inviteeBindPromotion":0,"inviteeBindValidDays":7,
+  "songPoints":0,"songPromotion":1000,"songValidDays":1,
+  "milestonePoints":5000,"milestonePromotion":5000,"milestoneValidDays":30},
+ "open":true,"inviteCode":"7WGAX9","badge":null,
+ "invitedCount":1,"paidCount":0,"songQualifiedCount":0,
+ "pointsAmount":1000,"promotionAmount":0,
+ "milestoneRemaining":99,
+ "canBind":true,"canClaimMilestone":false,
+ "binding":null,"milestoneReward":null}}
+
+## 账号 B（被邀请人，已绑 7WGAX9）
+同 campaign 字段，差异部分：
+{"open":true,"inviteCode":"0Z9J4U","badge":null,
+ "invitedCount":0,"paidCount":0,"songQualifiedCount":0,
+ "pointsAmount":0,"promotionAmount":0,
+ "milestoneRemaining":99,
+ "canBind":false,"canClaimMilestone":false,
+ "binding":{"invitationId":1323,"campaignKey":"musicbuddy-msl","inviteCode":"7WGAX9",
+  "inviter":{"displayName":null,"avatarUrl":null},"invitee":{"displayName":null,"avatarUrl":null},
+  "bindingStatus":"BOUND","accessGrantStatus":"SKIPPED",
+  "rewards":[{"rewardId":3269,"rewardStage":"INVITEE_BIND","behaviorText":null,
+   "invitee":{"displayName":null,"avatarUrl":null},
+   "pointsAmount":1000,"promotionAmount":0,"pointsValidDays":7,
+   "occurredAt":"2026-12-08T23:33:57.336+00:00","claimNo":null,"claimedAt":null,
+   "grantStatus":"SUCCEEDED","pointsGrantedAt":"2026-12-08T23:33:57.459+00:00",
+   "pointsExpiresAt":"2026-12-15T23:33:57.000+00:00"}]},
+ "milestoneReward":null}}
+
+## 说明
+- canRedeemMilestone（前端）= open && canClaimMilestone（反编译实证，flow chunk）。
+- 账号 A 有 1 个被邀请人、0 个付费邀请人，canClaimMilestone=false。

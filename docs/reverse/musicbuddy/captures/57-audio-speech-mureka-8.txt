@@ -1,0 +1,64 @@
+# 57 - /v1/audio/speech 真实成曲：musicbuddy/mureka_8（2026-12-09）
+- 宿主网关 127.0.0.1:3425，插件 magpie-musicbuddy。token 由插件持有，未落盘、未打印。
+- 第 1 次尝试失败，第 2 次成功（同一模型仅重试 1 次，重试前已按 music-audio.md §0/§1 定位差异）。
+- 结论：HTTP 200，返回真实 MP3（ID3v2.4 + MPEG layer III 48 kHz 立体声 VBR）。
+
+## 第 1 次尝试（失败）
+
+请求时间 00:28:36 → 00:29:38（CST），总耗时 62.06 秒。
+
+POST http://127.0.0.1:3425/v1/audio/speech
+content-type: application/json
+
+{"model":"musicbuddy/mureka_8","input":"一段轻快的钢琴旋律","voice":"alloy"}
+
+HTTP/1.1 502 Bad Gateway
+Content-Type: application/json
+Date: Tue, 08 Dec 2026 16:29:38 GMT
+Content-Length: 139
+
+响应体（脱敏，无 token）：
+{"error":{"code":null,"message":"musicbuddy: 502 Bad Gateway: MusicBuddy 没有返回歌曲生成报价","param":null,"type":"api_error"}}
+
+失败原因：插件在 3 个对话轮次内没有收到 render.generate_song 的 pending_confirmation，抛出 quote_missing/502，未进入成曲提交，因此没有扣 300 点。与 music-audio.md §1 一致：mureka_8 首轮只回文本（capture 52 实测为简谱，3 点），必须靠追问才进入 prepare_song_content → generate_song。本次首轮 prompt「一段轻快的钢琴旋律」没有把它推到报价，插件固定的追问句也没有在剩余轮次内触发报价。
+
+## 第 2 次尝试（成功）
+
+改用 capture 54 已验证能触发 mureka_8 报价的措辞（方案 + 默认配置 + 先看费用）。
+
+请求时间 00:32:19 → 00:34:34（CST），总耗时 135.24 秒。
+
+POST http://127.0.0.1:3425/v1/audio/speech
+content-type: application/json
+
+{"model":"musicbuddy/mureka_8","input":"先做一段完整的钢琴纯音乐，用默认配置，先把方案和费用给我看","voice":"alloy"}
+
+HTTP/1.1 200 OK
+Content-Type: audio/mpeg
+Date: Tue, 08 Dec 2026 16:34:34 GMT
+Transfer-Encoding: chunked
+
+curl -w 结果：
+200 audio/mpeg 4059489 135.239538
+
+音频头（head -c 12 | xxd）：
+00000000: 4944 3304 0000 0000 0567 5458            ID3......gTX
+
+file：
+Audio file with ID3 version 2.4.0, contains: MPEG ADTS, layer III, v1, variable bitrate, 48 kHz, Stereo
+
+ffprobe：
+duration=172.824000
+bit_rate=187913
+
+文件大小 4,059,489 字节（3.87 MiB）。
+
+## 积分
+
+| 时点 | 读取值 | 说明 |
+|---|---|---|
+| 00:24:56（tme-standard 之前） | 9305 | 本轮起点 |
+| 00:30:41（第 1 次尝试之后） | 8962 | tme-standard + mureka_8 失败尝试合计扣 343 |
+| 00:35:09（第 2 次尝试之后） | 8633 | 第 2 次尝试扣 329 |
+
+第 2 次尝试 329 = 300（generate_song 成曲价）+ 29（agent/tool 对话轮次）。第 1 次失败尝试按 capture 52 的单轮 agent 计费约 3 点，未产生成曲费。本轮总消耗 672（9305 → 8633）。

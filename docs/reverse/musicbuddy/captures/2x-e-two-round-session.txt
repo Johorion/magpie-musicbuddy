@@ -1,0 +1,46 @@
+# 2x-E 同一 threadId 两轮会话（记忆验证）
+# threadId=8eaab00d-4898-4a46-8b08-aefdda749838，model=ds-v4.1-flash-official
+
+=== 第 1 轮请求 messages
+[{"id":"m1","role":"user","content":"记住数字 7319，只回复「已记住」。"}]
+HTTP 200  chargedPoints=1  输出 3 字符：已记住
+context_usage_updated: usedInputTokens=26070 contextWindowTokens=1048576 revision=1
+
+=== 第 2 轮请求 messages（同一 threadId）
+[{"id":"m1","role":"user","content":"记住数字 7319，只回复「已记住」。"},
+ {"id":"m2","role":"assistant","content":"已记住"},
+ {"id":"m3","role":"user","content":"我刚才让你记的数字是多少？只回答数字。"}]
+HTTP 200  chargedPoints=2  输出 4 字符：7319
+context_usage_updated: usedInputTokens=26127 revision=2
+命中 7319：True
+
+=== 第 2 轮 SSE 原始（全文）
+id: 1796737861772-0
+data: {"type":"RUN_STARTED","timestamp":1796737861770,"threadId":"8eaab00d-4898-4a46-8b08-aefdda749838","runId":"run-8d75d630-a8a8-4280-9d1b-72d46eec9014"}
+
+id: 1796737861776-0
+data: {"type":"CUSTOM","name":"musicbuddy.assistant_reply","value":{"schemaVersion":1,"runId":"run-8d75d630-a8a8-4280-9d1b-72d46eec9014","messageId":"msg_c1665a0336d940daae1a3d9691489a4a","startedAt":1796737861770}}
+
+id: 1796737861810-0
+data: {"type":"TEXT_MESSAGE_START","messageId":"msg_c1665a0336d940daae1a3d9691489a4a","role":"assistant"}
+
+id: 1796737863381-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_c1665a0336d940daae1a3d9691489a4a","delta":"731"}
+
+id: 1796737863385-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_c1665a0336d940daae1a3d9691489a4a","delta":"9"}
+
+id: 1796737863813-0
+data: {"type":"TEXT_MESSAGE_END","messageId":"msg_c1665a0336d940daae1a3d9691489a4a"}
+
+id: 1796737863815-0
+data: {"type":"CUSTOM","name":"musicbuddy.run_billing_summary","value":{"schemaVersion":1,"runId":"run-8d75d630-a8a8-4280-9d1b-72d46eec9014","status":"settled","chargedPoints":2,"frozenPoints":0,"breakdown":{"agentModelPoints":2,"toolModelPoints":0,"toolPoints":0},"updatedAt":1796737863699}}
+
+id: 1796737863816-0
+data: {"type":"CUSTOM","name":"context_usage_updated","value":{"threadId":"8eaab00d-4898-4a46-8b08-aefdda749838","usedInputTokens":26127,"contextWindowTokens":1048576,"revision":2}}
+
+id: 1796737863817-0
+data: {"type":"RUN_FINISHED","timestamp":1796737863815,"threadId":"8eaab00d-4898-4a46-8b08-aefdda749838","runId":"run-8d75d630-a8a8-4280-9d1b-72d46eec9014"}
+
+
+# 说明：usedInputTokens 只涨 57，说明服务端用的是自己保存的 thread 状态，客户端重放历史不是主要输入。

@@ -1,0 +1,101 @@
+# 66 - AG-UI 客户端工具：schema、触发条件、TOOL_CALL 实测（2026-12-09）
+- 方法：前端 157 个 JS 全量下载（12,084,084 字节，`main-BBFF1FS7.js` 为主），提取工具注册表与请求构造；再用真实账号逐场景调用 `/api/agui/chat`。
+- token 只进进程内存；本文件不含 token。
+- 符号对照：旧包（`main-B_K3Ttqf.js`）的 `fI` / `BU` / `mD` / `gN`，在新包（`main-BBFF1FS7.js`）里是 `mI` / `GU` / `vD` / `jw`。
+
+## 1. 工具 schema（前端原文）
+
+`main-BBFF1FS7.js` @1147557 起：
+
+```js
+function mI(e){return e.map(t=>({name:t.name,description:t.description,parameters:Ox(t.parameters)}))}
+```
+
+即 AG-UI `Tool` 是扁平 `{name, description, parameters}`，**不是** OpenAI 的 `{type:"function",function:{...}}`。
+
+`main-BBFF1FS7.js` @514986 起，`music` agent 实际注册的两个客户端工具：
+
+```js
+const ape={name:"external_source.open",description:"Open a trusted external reference URL in the current client.",
+  parameters:{type:"object",properties:{source:{type:"string"},url:{type:"string",format:"uri"},
+  intent:{type:"string"},displayTitle:{type:"string"}},required:["source","url"],additionalProperties:!1},
+  parseArgs:spe,async execute(e,t){return t.platform.openExternalSource({source:e.source,url:e.url,displayTitle:e.displayTitle})}};
+
+const lpe={name:"local_file.pick",description:"Ask the user to select local audio, video, or MIDI reference files.",
+  continuation:!0,parameters:{type:"object",properties:{},additionalProperties:!1},parseArgs:cpe,async execute(...)}
+```
+
+`iit({platform,confirm})` 的 `definitions()`（@514986 之后的 `class rpe`）：
+
+```js
+definitions(){return Array.from(this.tools.values()).map(({name:t,description:n,parameters:r})=>({name:t,description:n,parameters:r}))}
+capabilities(){return Array.from(this.tools.keys())}
+```
+
+## 2. tools 放哪、按什么条件发
+
+```js
+function QDe(e,t){const o=bN(e,yN(e,Uz(t)));return{threadId:t.sessionId,runId:t.runId,
+  messages:[{id:t.message.id,role:t.message.role,content:t.message.content}],...o,context:[],
+  forwardedProps:{clientRuntime:e.runtime,clientCapabilities:[...e.clientCapabilities],...}}}
+
+function bN(e,t){const r=e.clientToolDefinitions??[];const{clientToolNames:o,tools:i}=GU(r);
+  return gI(t)?{state:{...t,daw_context:{...t.daw_context,
+      ...("client_protocol_version"in t.daw_context?{}:{client_protocol_version:BU}),client_tool_names:o}},
+    tools:mI(i)}:{state:t,tools:mI(i)}}
+
+const qO=new Set(vD);
+function GU(e){return{clientToolNames:e.filter(t=>qO.has(t.name)).map(t=>t.name),
+  tools:e.filter(t=>!qO.has(t.name))}}
+```
+
+- `vD` 是 26 个 DAW 工具名（`read_daw_project_state`、`read_daw_project_info`、`read_daw_cursor_context`、`read_daw_edit_history`、`read_daw_track_quick_mix_catalog`、`read_daw_track_effect_catalog`、`read_daw_master_effect_catalog`、`execute_daw_command`、`control_daw_runtime_transport` 等）。
+- DAW 名字**不进 `tools`**，只进 `state.daw_context.client_tool_names`，并补 `client_protocol_version: 3`（`BU=3`）。
+- 其余客户端工具（`external_source.open`、`local_file.pick`）进 `RunAgentInput.tools`。
+- `state.agent_id`：主对话是 `"music"`（`cit` 里 `c={agentId:"music"}` @2266765），DAW 页是 `"daw"`（`create-daw-runtime` 里 `agentId:"daw"`）。
+- `forwardedProps.clientRuntime` 取平台运行时的值（web 端 `"web"`），`clientCapabilities` 是**已注册客户端工具的名字表**（`capabilities()`）。
+
+## 3. 工具结果回传（`/api/agui/tool-call`）
+
+```js
+runToolCall(r,o){const i=new IC({url:$l("/api/agui/tool-call")},t,{...r,state:ud(e,r.state)});
+  i.threadId=r.threadId;i.setMessages([]);await kb(n,r.runId,i,{runId:r.runId,tools:[],context:[],forwardedProps:{}},o)}
+```
+
+调用方 `pF` 组出的 body：`{threadId, runId, tool_name, tool_call_id, args, state:{...}, user_message}`。
+`JDe` 的续跑体：`{threadId, runId, state, messages:[{id:"tool-result", role:"tool", toolCallId, content:JSON.stringify(result)}], tools, context:[], forwardedProps:{clientRuntime, clientCapabilities}}`。
+
+## 4. 逐场景实测（账号 M_934697，模型默认 ds-v4.1-flash-official）
+
+| 场景 | 请求要点 | HTTP | SSE 里的 TOOL_CALL | 模型/结果原文 |
+|---|---|---|---|---|
+| A | `state.agent_id="music"` + `tools=[external_source.open, local_file.pick]` + capabilities + 「帮我在浏览器里打开 https://example.com」 | 200 | 无 | 「这个我没有办法替你完成：我这边没有可以操作浏览器的能力……」 |
+| B | 同 A，但去掉 `agent_id` | 200 | 无 | 「我这边没法在浏览器里打开网页……」 |
+| C | music + tools，要求「让我选本地参考音频」 | 200 | `TOOL_CALL_START:skill_load`（服务端工具） | 文本引导去点上传入口 |
+| E | music + tools，明确「请调用 external_source.open，参数…」 | 200 | 无 | 「这个 external_source.open 我这边调用不了：当前可用的工具里没有这一项……」 |
+| F | 同 E，`state.model_id="glm-5.3"` | 200 | 无（扣 5 点） | 「我的工具列表里没有 external_source.open 这个工具……」 |
+| G | music + tools，明确「请调用 local_file.pick」 | 200 | 无 | 「能触发的工具里也没有本地文件选择这一项」 |
+| J | tools 项加 `metadata:{}` | **400** | — | `{"ok":false,"error":{"type":"invalid_request","message":"tools[0] 包含未声明字段：metadata"}}` |
+| K | music + `tools=[ask_questionnaire]`，明确要求调用 | 200 | **`TOOL_CALL_START:ask_questionnaire`**（`call_00_fDtc…`） | 「请在意图确认卡中完成选择，选好后我继续。」扣 1 点 |
+| L | 用 K 的 toolCallId 回传 `POST /api/agui/tool-call`（args 自拟） | 200 | — | `RUN_STARTED → CUSTOM → billing(0) → RUN_ERROR`，`code:"tool_execution_error"`，「系统繁忙，请稍后重试」 |
+| M | `state.client_tool_names=["get_server_time"]` + tools | 200 | 无 | 「我这边没有 get_server_time 这个工具可用」 |
+| D/H/I | `state.agent_id="daw"` + `daw_context{client_protocol_version:3, client_tool_names:[...]}` | **400** | — | `state.daw_context.project_id 必须是正整数`；补 `project_id:1` 后：`state.daw_context.cursor_snapshot 必须符合闭合的 v1 游标快照契约` |
+
+## 5. K 的完整 TOOL_CALL 帧（原文）
+
+```
+{"type":"TOOL_CALL_START","toolCallId":"call_00_fDtcNK5UPIRGlxmyieI10616","toolCallName":"ask_questionnaire"}
+{"type":"ACTIVITY_SNAPSHOT","messageId":"activity:call_00_fDtcNK5UPIRGlxmyieI10616","activityType":"musicbuddy.capability","content":{"schemaVersion":1,"capabilityKey":"intent_confirmation","status":"running"},"replace":true}
+{"type":"TOOL_CALL_END","toolCallId":"call_00_fDtcNK5UPIRGlxmyieI10616"}
+{"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_c07997...","delta":"请在意图确认卡中完成选择，选好后我继续。"}
+{"type":"CUSTOM","name":"render.ask_questionnaire","value":{"render_id":"call_00_fDtcNK5UPIRGlxmyieI10616","schema_version":1,"props":{"ok":true,"questionnaire":{"status":"asked","steps":[{"id":"song_style","title":"作歌前确认：想要什么风格的歌？","options":[...]}]}}}}
+```
+
+没有 `TOOL_CALL_ARGS` / `TOOL_CALL_RESULT`：服务端把工具当成 UI 渲染指令下发，参数走 `CUSTOM render.*`，run 立即结束。
+
+## 6. 结论
+
+1. AG-UI 客户端工具机制真实可用（K 证明），但**只有平台自己的工具目录**会被交到模型手里：`ask_questionnaire` 命中；`external_source.open`（产品自己注册的工具）与自定义 `get_server_time` 都被静默丢弃，模型明确回答"工具列表里没有"。
+2. `tools` 项被严格校验：只允许 `name` / `description` / `parameters`（J 的 `metadata` 直接 400）。
+3. DAW 场景是另一套：工具名只放 `state.daw_context.client_tool_names`，且必须带 `project_id`（正整数）与闭合 v1 `cursor_snapshot`，没有真实 DAW 工程无法构造，插件侧无法满足。
+4. 因此宿主自定义工具不可能被上游调用；把宿主工具转成 AG-UI `tools` 只是多发一个被忽略的字段，宿主等不到工具回调。

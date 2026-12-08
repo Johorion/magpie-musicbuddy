@@ -1,0 +1,77 @@
+# 2x-A4 1..6000 每行一个整数（本轮实测最长完整输出）
+# prompt=请从 1 开始依次输出整数，每个整数单独一行，一直输出到 6000，不要省略、不要跳过、不要解释，直接输出数字。
+# model=ds-v4.1-flash-official，HTTP 200，耗时 154.1s，chargedPoints=10
+
+输出字符数：28892
+解析到的独立数字行：6000，首=1，末=6000，断档=无
+TEXT_MESSAGE_CONTENT 事件：17000，REASONING_MESSAGE_CONTENT 事件：151
+SSE 字节：2114552
+
+=== SSE 头 3 帧（原始）
+id: 1796737700691-0
+data: {"type":"RUN_STARTED","timestamp":1796737700697,"threadId":"19600686-2cb8-4d58-b27d-187fcbc8c55a","runId":"run-2f035370-3ac2-49e5-9406-7a2be20199a9"}
+
+id: 1796737700697-0
+data: {"type":"CUSTOM","name":"musicbuddy.assistant_reply","value":{"schemaVersion":1,"runId":"run-2f035370-3ac2-49e5-9406-7a2be20199a9","messageId":"msg_c06f0237cbb04eefa4eb5b738bc16830","startedAt":1796737700697}}
+
+id: 1796737700765-0
+data: {"type":"TEXT_MESSAGE_START","messageId":"msg_c06f0237cbb04eefa4eb5b738bc16830","role":"assistant"}
+
+=== TEXT 中段（第 14446 字符起 120 字符）
+1
+3112
+3113
+3114
+3115
+3116
+3117
+3118
+3119
+3120
+3121
+3122
+3123
+3124
+3125
+3126
+3127
+3128
+3129
+3130
+3131
+3132
+3133
+3134
+313
+
+=== TEXT 末 60 字符
+
+5989
+5990
+5991
+5992
+5993
+5994
+5995
+5996
+5997
+5998
+5999
+6000
+
+=== SSE 末 5 帧（原始）
+id: 1796737825748-0
+data: {"type":"TEXT_MESSAGE_END","messageId":"msg_c06f0237cbb04eefa4eb5b738bc16830"}
+
+id: 1796737825752-0
+data: {"type":"CUSTOM","name":"musicbuddy.run_billing_summary","value":{"schemaVersion":1,"runId":"run-2f035370-3ac2-49e5-9406-7a2be20199a9","status":"settled","chargedPoints":10,"frozenPoints":0,"breakdown":{"agentModelPoints":10,"toolModelPoints":0,"toolPoints":0},"updatedAt":1796737825641}}
+
+id: 1796737825766-0
+data: {"type":"CUSTOM","name":"session_title_generated","value":{"threadId":"19600686-2cb8-4d58-b27d-187fcbc8c55a","title":"从1到6000依次输出整数"}}
+
+id: 1796737825769-0
+data: {"type":"CUSTOM","name":"context_usage_updated","value":{"threadId":"19600686-2cb8-4d58-b27d-187fcbc8c55a","usedInputTokens":26092,"contextWindowTokens":1048576,"revision":1}}
+
+id: 1796737825773-0
+data: {"type":"RUN_FINISHED","timestamp":1796737825780,"threadId":"19600686-2cb8-4d58-b27d-187fcbc8c55a","runId":"run-2f035370-3ac2-49e5-9406-7a2be20199a9"}
+

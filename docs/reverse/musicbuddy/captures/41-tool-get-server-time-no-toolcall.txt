@@ -1,0 +1,36 @@
+# 41 - 宿主注入 get_server_time 工具：无 TOOL_CALL，模型称无此工具
+- captured 2026-12-08 (authenticated, token redacted)
+- string content + tools:[get_server_time]，HTTP 200，流内无任何 TOOL_CALL_* 事件。
+
+## 请求 tools（POST /api/agui/chat）
+{
+  "name": "get_server_time",
+  "description": "返回当前服务器时间。当用户询问时间时调用。",
+  "parameters": {
+    "type": "object",
+    "properties": {}
+  }
+}
+
+## 结果
+HTTP 200  chargedPoints=1
+事件计数: {"RUN_STARTED":1,"CUSTOM":4,"TEXT_MESSAGE_START":1,"REASONING_MESSAGE_START":1,"REASONING_MESSAGE_CONTENT":73,"REASONING_MESSAGE_END":1,"TEXT_MESSAGE_CONTENT":93,"TEXT_MESSAGE_END":1,"RUN_FINISHED":1}
+TOOL_CALL_* 事件: 无
+
+## 模型回答（TEXT_MESSAGE_CONTENT 拼接）
+我这边没有 `get_server_time` 这个工具可调用，所以没法按你说的那样去调用它。
+
+不过服务端已提供当前时间基准，可以直接告诉你：
+
+**2026 年 12 月 8 日（星期二）23:05，时区 Asia/Shanghai（UTC+08:00）**
+
+需要我做点什么和时间相关的吗？比如给作品排个发布节奏，或者顺手聊聊创作上的事都行。
+
+## 原始帧（节选：首帧 + 尾帧）
+{"type":"RUN_STARTED","timestamp":1796742337352,"threadId":"69e21bbf-4bb5-4d97-bcc7-38adfbc9d0d3","runId":"run-fa1c1te7i5n"}
+{"type":"CUSTOM","name":"musicbuddy.assistant_reply","value":{"schemaVersion":1,"runId":"run-fa1c1te7i5n","messageId":"msg_3dc80a721653438aa26f99148db848f9","startedAt":1796742337352}}
+...
+{"type":"CUSTOM","name":"musicbuddy.run_billing_summary","value":{"schemaVersion":1,"runId":"run-fa1c1te7i5n","status":"settled","chargedPoints":1,"frozenPoints":0,"breakdown":{"agentModelPoints":1,"toolModelPoints":0,"toolPoints":0},"updatedAt":1796742340191}}
+{"type":"CUSTOM","name":"session_title_generated","value":{"threadId":"69e21bbf-4bb5-4d97-bcc7-38adfbc9d0d3","title":"调用工具获取服务器时间"}}
+{"type":"CUSTOM","name":"context_usage_updated","value":{"threadId":"69e21bbf-4bb5-4d97-bcc7-38adfbc9d0d3","usedInputTokens":26114,"contextWindowTokens":1048576,"revision":1}}
+{"type":"RUN_FINISHED","timestamp":1796742340317,"threadId":"69e21bbf-4bb5-4d97-bcc7-38adfbc9d0d3","runId":"run-fa1c1te7i5n"}

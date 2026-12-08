@@ -1,0 +1,2 @@
+=== GET /openapi/musicbuddy/api/points/current (authenticated) ===
+{"code":"0","message":"success","data":{"availablePoints":9911,"frozenPoints":0,"totalPoints":9911,"productId":null},"requestId":"d87f2d19-27f7-454b-ac54-374f5060da97","traceId":"8d884ac16a5dba953ba0e84e8bb985e1"}

@@ -1,0 +1,27 @@
+# 7x - tokenhub-kimi-k3.1-pro 图片输入 / 客户端工具 实测
+- captured 2026-12-09T00:00:09.365Z (authenticated, token redacted)
+- 通道 POST /openapi/musicbuddy/api/agui/chat（AG-UI SSE），每次先 POST /api/agui/sessions/create 取 threadId
+- 图片为 64x64 纯红 PNG（RGB 255,0,0），base64 内联；提示「这张图是什么颜色？只回答颜色词」
+
+## A. 图片输入（image part）
+- part 形状：image
+- HTTP：400（JSON 错误）
+- 错误原文：{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"1d92d1ce2763d6af56be02e9ce99d235"}
+- traceId：1d92d1ce2763d6af56be02e9ce99d235
+
+## A2. 图片输入（binary part 兜底）
+- part 形状：binary
+- HTTP：400（JSON 错误）
+- 错误原文：{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"4a55a568842ce0b08a8f06cc57e34705"}
+- traceId：4a55a568842ce0b08a8f06cc57e34705
+
+## B. 客户端工具（tools 注入 get_server_time）
+- part 形状：tool
+- HTTP：200（SSE 流）
+- 耗时：8.22s
+- 事件计数：{"RUN_STARTED":1,"CUSTOM":4,"TEXT_MESSAGE_START":1,"REASONING_MESSAGE_START":1,"REASONING_MESSAGE_CONTENT":62,"REASONING_MESSAGE_END":1,"TEXT_MESSAGE_CONTENT":11,"TEXT_MESSAGE_END":1,"RUN_FINISHED":1}
+- TEXT_MESSAGE_CONTENT：有；REASONING_MESSAGE_CONTENT 字符数 353
+- TOOL_CALL_* 事件：无
+- CUSTOM 事件名：musicbuddy.assistant_reply, musicbuddy.run_billing_summary, session_title_generated, context_usage_updated
+- chargedPoints：64
+- 回复原文：当前没有可用的 `get_server_time` 工具。根据本轮服务端时间上下文，现在是 **2026-12-09 08:00（Asia/Shanghai，UTC+08:00），星期三**。

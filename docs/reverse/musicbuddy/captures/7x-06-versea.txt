@@ -1,0 +1,31 @@
+# 7x - versea 图片输入 / 客户端工具 实测
+- captured 2026-12-09T00:00:16.008Z (authenticated, token redacted)
+- 通道 POST /openapi/musicbuddy/api/agui/chat（AG-UI SSE），每次先 POST /api/agui/sessions/create 取 threadId
+- 图片为 64x64 纯红 PNG（RGB 255,0,0），base64 内联；提示「这张图是什么颜色？只回答颜色词」
+
+## A. 图片输入（image part）
+- part 形状：image
+- HTTP：400（JSON 错误）
+- 错误原文：{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"51f9cfba70b2a36b8133f8c1f4f6239f"}
+- traceId：51f9cfba70b2a36b8133f8c1f4f6239f
+
+## A2. 图片输入（binary part 兜底）
+- part 形状：binary
+- HTTP：400（JSON 错误）
+- 错误原文：{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"64d60fc9ab32abec708104dca157b4b7"}
+- traceId：64d60fc9ab32abec708104dca157b4b7
+
+## B. 客户端工具（tools 注入 get_server_time）
+- part 形状：tool
+- HTTP：200（SSE 流）
+- 耗时：6.03s
+- 事件计数：{"RUN_STARTED":1,"CUSTOM":3,"TEXT_MESSAGE_START":1,"REASONING_MESSAGE_START":1,"REASONING_MESSAGE_CONTENT":64,"REASONING_MESSAGE_END":1,"TEXT_MESSAGE_CONTENT":89,"TEXT_MESSAGE_END":1,"RUN_FINISHED":1}
+- TEXT_MESSAGE_CONTENT：有；REASONING_MESSAGE_CONTENT 字符数 267
+- TOOL_CALL_* 事件：无
+- CUSTOM 事件名：musicbuddy.assistant_reply, musicbuddy.run_billing_summary, context_usage_updated
+- chargedPoints：2
+- 回复原文：我这边没有名为 `get_server_time` 的工具可以调用，所以没法通过它去取时间。 ⏎  ⏎ 不过服务端已给出当前基准时间：**2026 年 12 月 9 日（周三）08:00，Asia/Shanghai（UTC+08:00）**。如果你是想确认某个具体时间点再往下做事，比如查近期热点、算活动周期，直接告诉我就行。
+
+## A3. 对照：纯文本数组 content（无图片，证明拒绝点是数组而非 image 类型）
+- versea：HTTP 400　{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"ba661f77c03125f8aa13a447a02ecbf1"}
+- wenqu：HTTP 400　{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"7b8e2005570a91f517103234d82176af"}

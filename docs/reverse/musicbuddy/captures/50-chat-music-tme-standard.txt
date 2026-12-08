@@ -1,0 +1,2160 @@
+id: 1796742834466-0
+data: {"type":"RUN_STARTED","timestamp":1796742834470,"threadId":"1dbede63-8c9f-470e-bfb3-9831dc07f94a","runId":"run-82faff12-d6b4-411f-9a6d-24205243903d"}
+
+id: 1796742834471-0
+data: {"type":"CUSTOM","name":"musicbuddy.assistant_reply","value":{"schemaVersion":1,"runId":"run-82faff12-d6b4-411f-9a6d-24205243903d","messageId":"msg_23ecce9995a541fa8d2920c855289060","startedAt":1796742834470}}
+
+id: 1796742834504-0
+data: {"type":"TEXT_MESSAGE_START","messageId":"msg_23ecce9995a541fa8d2920c855289060","role":"assistant"}
+
+id: 1796742836103-0
+data: {"type":"REASONING_MESSAGE_START","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","role":"reasoning"}
+
+id: 1796742836105-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"用户"}
+
+id: 1796742836138-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"要求"}
+
+id: 1796742836150-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"生成"}
+
+id: 1796742836152-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"一段"}
+
+id: 1796742836155-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"5"}
+
+id: 1796742836157-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"秒"}
+
+id: 1796742836159-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"的"}
+
+id: 1796742836162-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"简单"}
+
+id: 1796742836165-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"钢琴"}
+
+id: 1796742836168-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"旋律"}
+
+id: 1796742836170-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。"}
+
+id: 1796742836172-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"这"}
+
+id: 1796742836175-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"属于"}
+
+id: 1796742836179-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"新"}
+
+id: 1796742836184-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"歌"}
+
+id: 1796742836187-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"创作"}
+
+id: 1796742836197-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。"}
+
+id: 1796742836200-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"需要"}
+
+id: 1796742836202-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"加载"}
+
+id: 1796742836210-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" song"}
+
+id: 1796742836212-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"-"}
+
+id: 1796742836215-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"creation"}
+
+id: 1796742836217-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" skill"}
+
+id: 1796742836222-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。\n\n"}
+
+id: 1796742836224-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"但这"}
+
+id: 1796742836226-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"可能是"}
+
+id: 1796742836233-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"纯"}
+
+id: 1796742836235-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"音乐"}
+
+id: 1796742836246-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"（"}
+
+id: 1796742836248-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"无人"}
+
+id: 1796742836258-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"声"}
+
+id: 1796742836260-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"）"}
+
+id: 1796742836269-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"的"}
+
+id: 1796742836272-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"短"}
+
+id: 1796742836287-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"片段"}
+
+id: 1796742836290-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。"}
+
+id: 1796742836292-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"需要"}
+
+id: 1796742836296-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"看"}
+
+id: 1796742836299-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" song"}
+
+id: 1796742836306-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"-"}
+
+id: 1796742836309-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"creation"}
+
+id: 1796742836317-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" "}
+
+id: 1796742836341-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"的"}
+
+id: 1796742836344-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"规则"}
+
+id: 1796742836347-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。"}
+
+id: 1796742836350-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"让我"}
+
+id: 1796742836353-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"先"}
+
+id: 1796742836356-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"加载"}
+
+id: 1796742836359-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" skill"}
+
+id: 1796742836362-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。\n\n"}
+
+id: 1796742836383-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"同时"}
+
+id: 1796742836392-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"可能需要"}
+
+id: 1796742836400-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" lyrics"}
+
+id: 1796742836414-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" skill"}
+
+id: 1796742836421-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" "}
+
+id: 1796742836423-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"相关"}
+
+id: 1796742836426-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"规则"}
+
+id: 1796742836429-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。"}
+
+id: 1796742836431-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"先"}
+
+id: 1796742836435-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"加载"}
+
+id: 1796742836437-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":" song"}
+
+id: 1796742836439-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"-"}
+
+id: 1796742836442-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"creation"}
+
+id: 1796742836445-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1","delta":"。"}
+
+id: 1796742836448-0
+data: {"type":"REASONING_MESSAGE_END","messageId":"reasoning-995e887dec8a44018898bd59caa11417:1"}
+
+id: 1796742836449-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"我来"}
+
+id: 1796742836452-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"帮你"}
+
+id: 1796742836456-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"做"}
+
+id: 1796742836474-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"这段"}
+
+id: 1796742836477-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742836480-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"5"}
+
+id: 1796742836483-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742836486-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"秒"}
+
+id: 1796742836488-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"钢琴"}
+
+id: 1796742836491-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"旋律"}
+
+id: 1796742836494-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"，"}
+
+id: 1796742836496-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"先"}
+
+id: 1796742836499-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"理"}
+
+id: 1796742836505-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"一下"}
+
+id: 1796742836508-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"生成"}
+
+id: 1796742836512-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"流程"}
+
+id: 1796742836525-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"。"}
+
+id: 1796742836849-0
+data: {"type":"TOOL_CALL_START","toolCallId":"call_00_avnNZZqLlfU4b2Lme0xo9831","toolCallName":"skill_load"}
+
+id: 1796742836851-0
+data: {"type":"ACTIVITY_SNAPSHOT","messageId":"activity:call_00_avnNZZqLlfU4b2Lme0xo9831","activityType":"musicbuddy.capability","content":{"schemaVersion":1,"capabilityKey":"skill_loading","status":"running"},"replace":true}
+
+id: 1796742840377-0
+data: {"type":"TOOL_CALL_END","toolCallId":"call_00_avnNZZqLlfU4b2Lme0xo9831"}
+
+id: 1796742840380-0
+data: {"type":"ACTIVITY_SNAPSHOT","messageId":"activity:call_00_avnNZZqLlfU4b2Lme0xo9831","activityType":"musicbuddy.capability","content":{"schemaVersion":1,"capabilityKey":"skill_loading","status":"succeeded"},"replace":true}
+
+id: 1796742842093-0
+data: {"type":"REASONING_MESSAGE_START","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","role":"reasoning"}
+
+id: 1796742842095-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"The"}
+
+id: 1796742842303-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" user"}
+
+id: 1796742842316-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" wants"}
+
+id: 1796742842319-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742842322-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742842325-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742842330-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-second"}
+
+id: 1796742842332-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" simple"}
+
+id: 1796742842428-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piano"}
+
+id: 1796742842431-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" melody"}
+
+id: 1796742842434-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842436-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" This"}
+
+id: 1796742842439-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742842441-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742842444-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" music"}
+
+id: 1796742842446-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" creation"}
+
+id: 1796742842449-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" request"}
+
+id: 1796742842451-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842454-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" But"}
+
+id: 1796742842456-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742842459-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742842461-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" seconds"}
+
+id: 1796742842463-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742842466-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" very"}
+
+id: 1796742842468-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742842470-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" —"}
+
+id: 1796742842472-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742842474-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742842476-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generation"}
+
+id: 1796742842479-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" tool"}
+
+id: 1796742842482-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" likely"}
+
+id: 1796742842485-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" produces"}
+
+id: 1796742842488-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" full"}
+
+id: 1796742842491-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" songs"}
+
+id: 1796742842495-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842498-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Let"}
+
+id: 1796742842501-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742842504-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" think"}
+
+id: 1796742842508-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" about"}
+
+id: 1796742842511-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" whether"}
+
+id: 1796742842514-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" this"}
+
+id: 1796742842518-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742842521-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" feasible"}
+
+id: 1796742842524-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742842527-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"Requirements"}
+
+id: 1796742842530-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742842534-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742842538-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742842541-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" seconds"}
+
+id: 1796742842544-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742842547-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" simple"}
+
+id: 1796742842551-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piano"}
+
+id: 1796742842553-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" melody"}
+
+id: 1796742842555-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842557-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" This"}
+
+id: 1796742842559-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742842561-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" essentially"}
+
+id: 1796742842564-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" an"}
+
+id: 1796742842573-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instrumental"}
+
+id: 1796742842575-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742842577-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piece"}
+
+id: 1796742842580-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842583-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" The"}
+
+id: 1796742842585-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generation"}
+
+id: 1796742842593-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" tools"}
+
+id: 1796742842595-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" produce"}
+
+id: 1796742842611-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" full"}
+
+id: 1796742842614-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" songs"}
+
+id: 1796742842617-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ("}
+
+id: 1796742842619-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"typically"}
+
+id: 1796742842622-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" minutes"}
+
+id: 1796742842632-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":")."}
+
+id: 1796742842634-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" A"}
+
+id: 1796742842637-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742842640-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742842642-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-second"}
+
+id: 1796742842645-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742842656-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" isn"}
+
+id: 1796742842658-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'t"}
+
+id: 1796742842661-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" really"}
+
+id: 1796742842667-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" possible"}
+
+id: 1796742842669-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" through"}
+
+id: 1796742842671-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742842678-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742842681-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generation"}
+
+id: 1796742842684-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" pipeline"}
+
+id: 1796742842690-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" —"}
+
+id: 1796742842692-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742842697-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" minimum"}
+
+id: 1796742842702-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" duration"}
+
+id: 1796742842704-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" likely"}
+
+id: 1796742842714-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" much"}
+
+id: 1796742842729-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" longer"}
+
+id: 1796742842732-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742842735-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"H"}
+
+id: 1796742842737-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"mm"}
+
+id: 1796742842740-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742842742-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" but"}
+
+id: 1796742842745-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" maybe"}
+
+id: 1796742842747-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" there"}
+
+id: 1796742842749-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'s"}
+
+id: 1796742842758-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" an"}
+
+id: 1796742842761-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" option"}
+
+id: 1796742842763-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842770-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Let"}
+
+id: 1796742842773-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742842776-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" reconsider"}
+
+id: 1796742842779-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742842781-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742842784-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" audio"}
+
+id: 1796742842786-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-effects"}
+
+id: 1796742842790-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" skill"}
+
+id: 1796742842793-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" can"}
+
+id: 1796742842802-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'t"}
+
+id: 1796742842804-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" create"}
+
+id: 1796742842813-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" audio"}
+
+id: 1796742842825-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842828-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" There"}
+
+id: 1796742842847-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'s"}
+
+id: 1796742842850-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" no"}
+
+id: 1796742842852-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" tool"}
+
+id: 1796742842855-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" that"}
+
+id: 1796742842857-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generates"}
+
+id: 1796742842859-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" arbitrary"}
+
+id: 1796742842862-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742842864-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" clips"}
+
+id: 1796742842867-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742842875-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generate"}
+
+id: 1796742842887-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"_s"}
+
+id: 1796742842889-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"ong"}
+
+id: 1796742842892-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generates"}
+
+id: 1796742842895-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" full"}
+
+id: 1796742842898-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" songs"}
+
+id: 1796742842910-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742842913-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"I"}
+
+id: 1796742842922-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" should"}
+
+id: 1796742842925-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" be"}
+
+id: 1796742842928-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" honest"}
+
+id: 1796742842930-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742842933-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742842936-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" current"}
+
+id: 1796742842939-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generation"}
+
+id: 1796742842947-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" capability"}
+
+id: 1796742842950-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" produces"}
+
+id: 1796742842960-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" full"}
+
+id: 1796742842962-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-length"}
+
+id: 1796742842975-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" songs"}
+
+id: 1796742842982-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742842996-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" not"}
+
+id: 1796742842999-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742843002-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742843004-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-second"}
+
+id: 1796742843007-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" clips"}
+
+id: 1796742843009-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742843012-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" But"}
+
+id: 1796742843014-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" maybe"}
+
+id: 1796742843017-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" I"}
+
+id: 1796742843019-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" can"}
+
+id: 1796742843022-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" offer"}
+
+id: 1796742843025-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843027-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742843041-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instrumental"}
+
+id: 1796742843044-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piano"}
+
+id: 1796742843047-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piece"}
+
+id: 1796742843057-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"?"}
+
+id: 1796742843077-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Actually"}
+
+id: 1796742843135-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742843138-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742843141-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742843144-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" seconds"}
+
+id: 1796742843147-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742843150-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843152-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" noteworthy"}
+
+id: 1796742843154-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" constraint"}
+
+id: 1796742843157-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742843160-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Let"}
+
+id: 1796742843162-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742843165-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" consider"}
+
+id: 1796742843171-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" whether"}
+
+id: 1796742843174-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" to"}
+
+id: 1796742843176-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" just"}
+
+id: 1796742843178-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" try"}
+
+id: 1796742843180-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generating"}
+
+id: 1796742843183-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" with"}
+
+id: 1796742843185-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843193-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" \""}
+
+id: 1796742843196-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742843207-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"秒"}
+
+id: 1796742843210-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"\""}
+
+id: 1796742843214-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instruction"}
+
+id: 1796742843217-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" —"}
+
+id: 1796742843219-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" no"}
+
+id: 1796742843276-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742843279-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" that"}
+
+id: 1796742843282-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" would"}
+
+id: 1796742843285-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" fail"}
+
+id: 1796742843288-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" to"}
+
+id: 1796742843291-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" meet"}
+
+id: 1796742843293-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742843296-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" request"}
+
+id: 1796742843298-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" and"}
+
+id: 1796742843301-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" waste"}
+
+id: 1796742843304-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" points"}
+
+id: 1796742843312-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742843314-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"Best"}
+
+id: 1796742843317-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" approach"}
+
+id: 1796742843319-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742843324-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" explain"}
+
+id: 1796742843326-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" honestly"}
+
+id: 1796742843336-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" that"}
+
+id: 1796742843349-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742843352-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742843364-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generator"}
+
+id: 1796742843368-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" makes"}
+
+id: 1796742843383-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" full"}
+
+id: 1796742843386-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" songs"}
+
+id: 1796742843388-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ("}
+
+id: 1796742843391-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"usually"}
+
+id: 1796742843394-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742843396-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"1"}
+
+id: 1796742843399-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-"}
+
+id: 1796742843402-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"3"}
+
+id: 1796742843404-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" min"}
+
+id: 1796742843410-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"),"}
+
+id: 1796742843412-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" can"}
+
+id: 1796742843420-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'t"}
+
+id: 1796742843423-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" make"}
+
+id: 1796742843425-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843446-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742843449-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742843452-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-second"}
+
+id: 1796742843455-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" clip"}
+
+id: 1796742843457-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742843460-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Offer"}
+
+id: 1796742843462-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" options"}
+
+id: 1796742843465-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742843467-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" make"}
+
+id: 1796742843498-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843501-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742843504-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instrumental"}
+
+id: 1796742843507-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piano"}
+
+id: 1796742843510-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piece"}
+
+id: 1796742843512-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ("}
+
+id: 1796742843515-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"纯"}
+
+id: 1796742843517-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"音乐"}
+
+id: 1796742843525-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742843527-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" minimal"}
+
+id: 1796742843530-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742843533-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" maybe"}
+
+id: 1796742843536-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" later"}
+
+id: 1796742843547-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" trim"}
+
+id: 1796742843556-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" to"}
+
+id: 1796742843568-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742843571-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742843574-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" seconds"}
+
+id: 1796742843579-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" using"}
+
+id: 1796742843582-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" trim"}
+
+id: 1796742843591-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" tool"}
+
+id: 1796742843593-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" in"}
+
+id: 1796742843603-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742843606-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" edit"}
+
+id: 1796742843616-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":")."}
+
+id: 1796742843629-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Actually"}
+
+id: 1796742843641-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" —"}
+
+id: 1796742843644-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" trimming"}
+
+id: 1796742843653-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"!"}
+
+id: 1796742843655-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742843679-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-ed"}
+
+id: 1796742843683-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"iting"}
+
+id: 1796742843686-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" supports"}
+
+id: 1796742843689-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742843691-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"裁剪"}
+
+id: 1796742843694-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ("}
+
+id: 1796742843696-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"trim"}
+
+id: 1796742843700-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":")."}
+
+id: 1796742843703-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" So"}
+
+id: 1796742843714-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843725-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" plausible"}
+
+id: 1796742843728-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" path"}
+
+id: 1796742843731-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742843736-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generate"}
+
+id: 1796742843739-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843741-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" simple"}
+
+id: 1796742843750-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piano"}
+
+id: 1796742843753-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instrumental"}
+
+id: 1796742843761-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742843773-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" then"}
+
+id: 1796742843776-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" trim"}
+
+id: 1796742843785-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" to"}
+
+id: 1796742843788-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742843791-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742843793-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" seconds"}
+
+id: 1796742843796-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742843814-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" That"}
+
+id: 1796742843817-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'s"}
+
+id: 1796742843819-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843822-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" real"}
+
+id: 1796742843824-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" path"}
+
+id: 1796742843827-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742843830-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"But"}
+
+id: 1796742843832-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" also"}
+
+id: 1796742843835-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" there"}
+
+id: 1796742843838-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'s"}
+
+id: 1796742843840-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" cost"}
+
+id: 1796742843848-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742843884-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Let"}
+
+id: 1796742843887-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742843890-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ask"}
+
+id: 1796742843892-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742843894-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" user"}
+
+id: 1796742843897-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" how"}
+
+id: 1796742843899-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" they"}
+
+id: 1796742843902-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'d"}
+
+id: 1796742843907-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" like"}
+
+id: 1796742843909-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" to"}
+
+id: 1796742843912-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" proceed"}
+
+id: 1796742843914-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" —"}
+
+id: 1796742843918-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742843921-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" questionnaire"}
+
+id: 1796742843930-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"?"}
+
+id: 1796742843933-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Or"}
+
+id: 1796742843942-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" just"}
+
+id: 1796742843945-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" explain"}
+
+id: 1796742843955-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" and"}
+
+id: 1796742843958-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ask"}
+
+id: 1796742843977-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742843982-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" I"}
+
+id: 1796742843992-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" think"}
+
+id: 1796742843997-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742844001-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742844006-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" text"}
+
+id: 1796742844020-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742844049-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" enough"}
+
+id: 1796742844069-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742844089-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" but"}
+
+id: 1796742844093-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742844098-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" guidance"}
+
+id: 1796742844133-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" says"}
+
+id: 1796742844136-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" use"}
+
+id: 1796742844139-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" questionnaire"}
+
+id: 1796742844142-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" when"}
+
+id: 1796742844145-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" choosing"}
+
+id: 1796742844147-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" among"}
+
+id: 1796742844150-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" concrete"}
+
+id: 1796742844153-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" options"}
+
+id: 1796742844157-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742844160-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"Actually"}
+
+id: 1796742844163-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742844165-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" per"}
+
+id: 1796742844167-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instructions"}
+
+id: 1796742844169-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742844172-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742844174-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"局部"}
+
+id: 1796742844177-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"/"}
+
+id: 1796742844180-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"整"}
+
+id: 1796742844183-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"曲"}
+
+id: 1796742844186-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"裁剪"}
+
+id: 1796742844198-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742844210-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" handled"}
+
+id: 1796742844213-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" in"}
+
+id: 1796742844216-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742844221-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-ed"}
+
+id: 1796742844224-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"iting"}
+
+id: 1796742844226-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" main"}
+
+id: 1796742844229-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" conversation"}
+
+id: 1796742844234-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742844238-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" So"}
+
+id: 1796742844246-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742844250-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" flow"}
+
+id: 1796742844260-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742844264-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generate"}
+
+id: 1796742844270-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742844274-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" simple"}
+
+id: 1796742844282-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piano"}
+
+id: 1796742844285-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instrumental"}
+
+id: 1796742844288-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" song"}
+
+id: 1796742844295-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742844307-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" then"}
+
+id: 1796742844310-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" trim"}
+
+id: 1796742844313-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" to"}
+
+id: 1796742844319-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742844322-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742844324-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" seconds"}
+
+id: 1796742844327-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742844329-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"Let"}
+
+id: 1796742844332-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742844334-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" not"}
+
+id: 1796742844336-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" over"}
+
+id: 1796742844342-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-engine"}
+
+id: 1796742844345-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"er"}
+
+id: 1796742844348-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742844351-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" I"}
+
+id: 1796742844354-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"'ll"}
+
+id: 1796742844367-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" explain"}
+
+id: 1796742844371-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742844379-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" limitation"}
+
+id: 1796742844382-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" and"}
+
+id: 1796742844384-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" offer"}
+
+id: 1796742844391-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742844403-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ("}
+
+id: 1796742844405-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"1"}
+
+id: 1796742844416-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":")"}
+
+id: 1796742844418-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" generate"}
+
+id: 1796742844421-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742844428-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742844430-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" simple"}
+
+id: 1796742844441-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piano"}
+
+id: 1796742844443-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instrumental"}
+
+id: 1796742844446-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" and"}
+
+id: 1796742844455-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" then"}
+
+id: 1796742844458-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" trim"}
+
+id: 1796742844464-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" to"}
+
+id: 1796742844467-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742844476-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742844488-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742844491-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" seconds"}
+
+id: 1796742844493-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" you"}
+
+id: 1796742844500-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" want"}
+
+id: 1796742844503-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":";"}
+
+id: 1796742844506-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ("}
+
+id: 1796742844511-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"2"}
+
+id: 1796742844514-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":")"}
+
+id: 1796742844517-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" if"}
+
+id: 1796742844524-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" you"}
+
+id: 1796742844536-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" need"}
+
+id: 1796742844548-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" something"}
+
+id: 1796742844551-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" within"}
+
+id: 1796742844561-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" a"}
+
+id: 1796742844563-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" longer"}
+
+id: 1796742844573-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" piece"}
+
+id: 1796742844585-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"..."}
+
+id: 1796742844596-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" h"}
+
+id: 1796742844610-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"mm"}
+
+id: 1796742844613-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742844615-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"Let"}
+
+id: 1796742844619-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742844621-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" use"}
+
+id: 1796742844624-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ask"}
+
+id: 1796742844626-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"_"}
+
+id: 1796742844633-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"question"}
+
+id: 1796742844635-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"naire"}
+
+id: 1796742844638-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" with"}
+
+id: 1796742844640-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" two"}
+
+id: 1796742844643-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" options"}
+
+id: 1796742844650-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"?"}
+
+id: 1796742844661-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" The"}
+
+id: 1796742844664-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" decision"}
+
+id: 1796742844669-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742844684-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742844694-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742844706-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-second"}
+
+id: 1796742844719-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" purity"}
+
+id: 1796742844731-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" vs"}
+
+id: 1796742844743-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742844746-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" full"}
+
+id: 1796742844755-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" short"}
+
+id: 1796742844774-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" instrumental"}
+
+id: 1796742844778-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742844781-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" I"}
+
+id: 1796742844784-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" think"}
+
+id: 1796742844791-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" one"}
+
+id: 1796742844793-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" single"}
+
+id: 1796742844803-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-qu"}
+
+id: 1796742844821-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"estion"}
+
+id: 1796742844824-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" card"}
+
+id: 1796742844829-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742844831-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" appropriate"}
+
+id: 1796742844834-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742844838-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" \""}
+
+id: 1796742844841-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742844851-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742844853-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"秒"}
+
+id: 1796742844856-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"片段"}
+
+id: 1796742844880-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"目前"}
+
+id: 1796742844882-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"没有"}
+
+id: 1796742844890-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"直接"}
+
+id: 1796742844892-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"出口"}
+
+id: 1796742844910-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"，"}
+
+id: 1796742844913-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"你想要"}
+
+id: 1796742844917-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"哪种"}
+
+id: 1796742844919-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"做法"}
+
+id: 1796742844932-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"？"}
+
+id: 1796742844935-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"\""}
+
+id: 1796742844938-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Options"}
+
+id: 1796742844940-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":\n"}
+
+id: 1796742844942-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-"}
+
+id: 1796742844945-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742844948-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"做"}
+
+id: 1796742844950-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"一段"}
+
+id: 1796742844954-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"纯"}
+
+id: 1796742844956-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"音乐"}
+
+id: 1796742844965-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"钢琴"}
+
+id: 1796742844968-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"小品"}
+
+id: 1796742844976-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"再"}
+
+id: 1796742844995-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"裁"}
+
+id: 1796742844998-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"到"}
+
+id: 1796742845028-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742845061-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"5"}
+
+id: 1796742845070-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742845072-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"秒"}
+
+id: 1796742845075-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"\n"}
+
+id: 1796742845078-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"-"}
+
+id: 1796742845080-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742845083-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"做"}
+
+id: 1796742845090-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"一段"}
+
+id: 1796742845093-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"完整"}
+
+id: 1796742845096-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"钢琴"}
+
+id: 1796742845099-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"纯"}
+
+id: 1796742845102-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"音乐"}
+
+id: 1796742845118-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"（"}
+
+id: 1796742845122-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"1"}
+
+id: 1796742845125-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" "}
+
+id: 1796742845128-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"分钟"}
+
+id: 1796742845131-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"上下"}
+
+id: 1796742845134-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"），"}
+
+id: 1796742845137-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"先"}
+
+id: 1796742845140-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"不"}
+
+id: 1796742845142-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"裁剪"}
+
+id: 1796742845144-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"\n\n"}
+
+id: 1796742845146-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"Actually"}
+
+id: 1796742845149-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":","}
+
+id: 1796742845152-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" is"}
+
+id: 1796742845154-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" there"}
+
+id: 1796742845158-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" genuinely"}
+
+id: 1796742845160-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" no"}
+
+id: 1796742845171-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" way"}
+
+id: 1796742845182-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"?"}
+
+id: 1796742845185-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Let"}
+
+id: 1796742845188-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742845191-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" be"}
+
+id: 1796742845198-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" honest"}
+
+id: 1796742845201-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" and"}
+
+id: 1796742845206-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" just"}
+
+id: 1796742845210-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" present"}
+
+id: 1796742845218-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" the"}
+
+id: 1796742845221-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" choice"}
+
+id: 1796742845230-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":".\n\n"}
+
+id: 1796742845233-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"Actually"}
+
+id: 1796742845237-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" maybe"}
+
+id: 1796742845244-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" simpler"}
+
+id: 1796742845247-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":":"}
+
+id: 1796742845249-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" just"}
+
+id: 1796742845254-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" tell"}
+
+id: 1796742845267-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" them"}
+
+id: 1796742845270-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" and"}
+
+id: 1796742845278-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" ask"}
+
+id: 1796742845281-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" with"}
+
+id: 1796742845291-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" questionnaire"}
+
+id: 1796742845304-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742845307-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" Let"}
+
+id: 1796742845309-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" me"}
+
+id: 1796742845312-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" do"}
+
+id: 1796742845314-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":" it"}
+
+id: 1796742845317-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2","delta":"."}
+
+id: 1796742845319-0
+data: {"type":"REASONING_MESSAGE_END","messageId":"reasoning-995e887dec8a44018898bd59caa11417:2"}
+
+id: 1796742845320-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"\n\n有"}
+
+id: 1796742845328-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"件事"}
+
+id: 1796742845331-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"得"}
+
+id: 1796742845333-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"先"}
+
+id: 1796742845352-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"跟你说"}
+
+id: 1796742845355-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"清楚"}
+
+id: 1796742845357-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"："}
+
+id: 1796742845360-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"目前"}
+
+id: 1796742845363-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"作"}
+
+id: 1796742845366-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"歌"}
+
+id: 1796742845368-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"能力"}
+
+id: 1796742845371-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"生成"}
+
+id: 1796742845374-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"的是"}
+
+id: 1796742845376-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"完整"}
+
+id: 1796742845379-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"长度的"}
+
+id: 1796742845393-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"歌曲"}
+
+id: 1796742845396-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"，"}
+
+id: 1796742845399-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"一般"}
+
+id: 1796742845417-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"在一"}
+
+id: 1796742845419-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"两"}
+
+id: 1796742845422-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"分钟"}
+
+id: 1796742845425-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"以上"}
+
+id: 1796742845427-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"，"}
+
+id: 1796742845429-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"没有"}
+
+id: 1796742845445-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"直接"}
+
+id: 1796742845448-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"输出"}
+
+id: 1796742845451-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742845454-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"5"}
+
+id: 1796742845456-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742845459-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"秒"}
+
+id: 1796742845461-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"片"}
+
+id: 1796742845464-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"段的"}
+
+id: 1796742845466-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"入口"}
+
+id: 1796742845469-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"。"}
+
+id: 1796742845471-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"要"}
+
+id: 1796742845474-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"拿到"}
+
+id: 1796742845484-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742845487-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"5"}
+
+id: 1796742845489-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742845498-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"秒"}
+
+id: 1796742845501-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"，"}
+
+id: 1796742845503-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"现实"}
+
+id: 1796742845513-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"可行的"}
+
+id: 1796742845520-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"做法"}
+
+id: 1796742845523-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"是先"}
+
+id: 1796742845529-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"做"}
+
+id: 1796742845537-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"一段"}
+
+id: 1796742845541-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"简单的"}
+
+id: 1796742845547-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"钢琴"}
+
+id: 1796742845550-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"纯"}
+
+id: 1796742845553-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"音乐"}
+
+id: 1796742845556-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"，"}
+
+id: 1796742845560-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"再"}
+
+id: 1796742845562-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"把它"}
+
+id: 1796742845568-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"裁"}
+
+id: 1796742845571-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"到"}
+
+id: 1796742845574-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"你要"}
+
+id: 1796742845582-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"的那"}
+
+id: 1796742845584-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742845587-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"5"}
+
+id: 1796742845589-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":" "}
+
+id: 1796742845592-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"秒"}
+
+id: 1796742845594-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"。"}
+
+id: 1796742846716-0
+data: {"type":"TOOL_CALL_START","toolCallId":"call_00_DNDiLsLUUM1LwctSQ7b15994","toolCallName":"ask_questionnaire"}
+
+id: 1796742846717-0
+data: {"type":"ACTIVITY_SNAPSHOT","messageId":"activity:call_00_DNDiLsLUUM1LwctSQ7b15994","activityType":"musicbuddy.capability","content":{"schemaVersion":1,"capabilityKey":"intent_confirmation","status":"running"},"replace":true}
+
+id: 1796742846777-0
+data: {"type":"TOOL_CALL_END","toolCallId":"call_00_DNDiLsLUUM1LwctSQ7b15994"}
+
+id: 1796742846779-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_23ecce9995a541fa8d2920c855289060","delta":"请在意图确认卡中完成选择，选好后我继续。"}
+
+id: 1796742846781-0
+data: {"type":"ACTIVITY_SNAPSHOT","messageId":"activity:call_00_DNDiLsLUUM1LwctSQ7b15994","activityType":"musicbuddy.capability","content":{"schemaVersion":1,"capabilityKey":"intent_confirmation","status":"succeeded"},"replace":true}
+
+id: 1796742846783-0
+data: {"type":"CUSTOM","name":"render.ask_questionnaire","value":{"render_id":"call_00_DNDiLsLUUM1LwctSQ7b15994","schema_version":1,"props":{"ok":true,"questionnaire":{"status":"asked","steps":[{"id":"short_piano_plan","badge":"","title":"这段 5 秒钢琴旋律，你想怎么拿到？","multiple":false,"skippable":false,"options":[{"value":"piano_then_trim","label":"先做纯音乐钢琴小品，再裁到 5 秒","description":"生成一段极简钢琴纯音乐，随后按你要的位置裁出 5 秒，最接近你的原始需求。"},{"value":"piano_full","label":"做一段完整的钢琴纯音乐","description":"不限制成 5 秒，做成一分钟上下的极简钢琴小品，先听整体。"},{"value":"humming_style","label":"我提供旋律思路再定","description":"你有想要的音符走向、情绪或参考，先说给我，再决定做多长。"}]}]},"note":"意图确认卡已展示给用户。本轮到此结束，等待用户回复，不要替用户作答，也不要基于猜测继续执行依赖本次选择的操作。"}}}
+
+id: 1796742846879-0
+data: {"type":"TEXT_MESSAGE_END","messageId":"msg_23ecce9995a541fa8d2920c855289060"}
+
+id: 1796742846880-0
+data: {"type":"CUSTOM","name":"musicbuddy.run_billing_summary","value":{"schemaVersion":1,"runId":"run-82faff12-d6b4-411f-9a6d-24205243903d","status":"settled","chargedPoints":4,"frozenPoints":0,"breakdown":{"agentModelPoints":4,"toolModelPoints":0,"toolPoints":0},"updatedAt":1796742846788}}
+
+id: 1796742846890-0
+data: {"type":"CUSTOM","name":"session_title_generated","value":{"threadId":"1dbede63-8c9f-470e-bfb3-9831dc07f94a","title":"生成5秒钢琴旋律"}}
+
+id: 1796742846892-0
+data: {"type":"CUSTOM","name":"context_usage_updated","value":{"threadId":"1dbede63-8c9f-470e-bfb3-9831dc07f94a","usedInputTokens":35863,"contextWindowTokens":1048576,"revision":1}}
+
+id: 1796742846893-0
+data: {"type":"RUN_FINISHED","timestamp":1796742846896,"threadId":"1dbede63-8c9f-470e-bfb3-9831dc07f94a","runId":"run-82faff12-d6b4-411f-9a6d-24205243903d"}
+

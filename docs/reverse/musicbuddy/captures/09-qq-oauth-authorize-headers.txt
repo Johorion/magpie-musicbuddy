@@ -1,0 +1,6 @@
+=== REQ: GET https://graph.qq.com/oauth2.0/authorize?... client_id=1905540601 ... (redirect chain) ===
+HTTP/1.1 302 Moved Temporarily
+Content-Type: text/html
+Location: https://graph.qq.com/oauth2.0/show?which=Login&display=pc&response_type=code&client_id=1905540601&state=13ad78adakdrf4r90fdg&display=pc&redirect_uri=https%3A%2F%2Fwww.musicbuddy.cn%2Fpages%2Fqq-login
+HTTP/1.1 200 OK
+Content-Type: text/html;Charset=utf-8

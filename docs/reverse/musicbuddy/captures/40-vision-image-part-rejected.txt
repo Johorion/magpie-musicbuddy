@@ -1,0 +1,42 @@
+# 40 - 图片输入（AG-UI image part）被服务端校验拒绝
+- captured 2026-12-08 (authenticated, token redacted)
+- 请求体用 AG-UI schema 允许的 image part；服务端要求 content 为非空字符串，5 个 text 模型全部 HTTP 400，0 点扣费。
+
+## 请求体形状（POST /openapi/musicbuddy/api/agui/chat）
+{
+  "state": {"model_id": "<model>"},
+  "messages": [{"id":"m1","role":"user","content":[
+      {"type":"text","text":"这张图整体是什么颜色？只回答一个颜色词。"},
+      {"type":"image","source":{"type":"data","value":"<base64 of 64x64 pure-red PNG, 224 chars>","mimeType":"image/png"}}
+  ]}],
+  "tools": [], "context": [], "forwardedProps": {}
+}
+
+## text-only 数组内容对照（ds-v4.1-flash-official，content=[{type:text}]）
+HTTP 400 {"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"e2504bad44299979e3f697b43ef0f612"}
+
+## 逐模型（content 为 image part 数组）
+### ds-v4.1-flash-official
+HTTP 400  charged/points=0
+{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"e8d89669cc52bdc129f17baa891f9536"}
+
+### glm-5.3
+HTTP 400  charged/points=0
+{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"733955ba34b4601510b9730cfdde5ed9"}
+
+### tokenhub-glm-5.3-flash-conversation
+HTTP 400  charged/points=0
+{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"55257624aaae29ee50004fe0652a17f6"}
+
+### tokenhub-kimi-k3.1-pro
+HTTP 400  charged/points=0
+{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"f36880245445dfbcfca874adb721bcb8"}
+
+### kimi-k2.8-preview
+HTTP 400  charged/points=0
+{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"485c57dc588d4d719de2b5b5d1599f5b"}
+
+## binary part 对照（glm-5.3，content=[{type:text},{type:binary,mimeType:'image/png',data:<base64>}]）
+HTTP 400 {"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"21bfb217355e775c925027ec7da22410"}
+
+结论：数组型 content（无论 text-only、image part 还是 binary part）都在服务端校验层被拒，未到达模型。

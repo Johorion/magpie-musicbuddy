@@ -1,0 +1,1762 @@
+{
+  "meta": {
+    "site": "https://www.musicbuddy.cn/",
+    "product": "MusicBuddy (Tencent Music TME) AI music creation platform",
+    "captured": "2026-12-08",
+    "source_method": "URL-only source: frontend JS bundle is auxiliary evidence per skill 2.1; live curl probes for status codes",
+    "js_bundle_base": "https://cdn-y.tencentmusic.com/fe/musicbuddy/base/assets/",
+    "js_file_count": 72,
+    "path_count": 213,
+    "authenticated_probe": "A logged-in web session (localStorage musicBuddyHeaderToken) was used for read-only GETs and one minimal chat per text model. Token value is NOT stored in any artifact. Points spent 10000->9911.",
+    "models_total": 15,
+    "models_text_tested_http200": 5
+  },
+  "hosts": {
+    "frontend_and_api_same_origin": "https://www.musicbuddy.cn",
+    "prod_gateway": "https://y.tencentmusic.com",
+    "pre_gateway": "https://ypre.tencentmusic.com",
+    "dev_test_gateway": "https://ysit.tencentmusic.com",
+    "static_cdn": "https://cdn-y.tencentmusic.com",
+    "qq_oauth": "https://graph.qq.com",
+    "wechat_qrcode_image": "https://mp.weixin.qq.com",
+    "captcha": "https://ssl.captcha.qq.com",
+    "authing_origin": "https://authing.tencentmusic.com (sit: authing-sit, pre: authing-pre)",
+    "image_share": "https://open.music.qq.com/imgshare/ (test https://imgshare-test.y.qq.com/imgshare/)",
+    "qqmusic_app_deeplink": "https://y.qq.com/m/download.html"
+  },
+  "auth": {
+    "token_storage": "localStorage['musicBuddyHeaderToken']",
+    "account_id_storage": "localStorage['musicBuddyHeaderToken:account'] = JSON {token, accountId}",
+    "auth_header": "tme-header-token: <token>",
+    "client_version_header": "X-MusicBuddy-Client-Version: 20261204T111152301Z",
+    "browser_extra_headers": [
+      "tme-header-herf: <location.href>",
+      "tme-header-feferer: <sessionStorage.lastrefer|referrer>",
+      "tme-header-trace: <32 hex>",
+      "tme-source-platform: 10"
+    ],
+    "required_headers": "Content-Type + tme-header-token only; trace/referer/platform not validated by gateway",
+    "signature": "none"
+  },
+  "error_codes": {
+    "success": "code == '0' (legacy) or ok == true (new envelope)",
+    "090001": "auth required / no token",
+    "100010": "invalid token",
+    "090013": "interface disabled (wrong method)",
+    "100007,040003,090001": "client treats as session-expired (request-client Wt set)",
+    "010001": "missing params"
+  },
+  "response_envelopes": {
+    "legacy": "{code, message, msg, data?, traceId, success}",
+    "new": "{ok: bool, data?, error?: {type, message}, traceId}"
+  },
+  "path_rewrite": "/api/agui/*,/api/asset/*,/api/config/*,/api/mv/models -> /openapi/musicbuddy + path ; /mcp/consent/* -> /agent/api + path ; /openapi/* unchanged",
+  "endpoints": [
+    {
+      "path": "/api/agui/chat",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/daw/exports/playback",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/daw/exports/status",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/daw/exports/sync",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/daw/handoffs/cancel",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/daw/handoffs/send",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/daw/handoffs/sync",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/daw/stems/claim",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/generation-status",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/history",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/models",
+      "method": "GET",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/run-stream",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions/cancel",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions/create",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions/delete",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions/message/edit",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions/message/feedback",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions/read",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/sessions/rename",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/song-load-status",
+      "method": "GET",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/agui/tool-call",
+      "method": "POST",
+      "group": "agent-chat(AGUI)",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/creation/audioStyle/submit",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/creation/lyrics/submit",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/creation/task/detail",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/lyrics/polish",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/lyrics/refine",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/lyrics/refine/optimize-prompt",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/lyrics/refine/task-status",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/mv/models",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/mv/points/estimate",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/mv/submit",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/mv/visual-styles",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/mv/visual-styles/featured",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/singing-avatar/points/estimate",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/audio/metadata/prepare",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/audio/metadata/result",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/batchGetGeneratingTasks",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/checkGenerationAdmission",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/creation-config",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/deleteSong",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/getWorkDetail",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/pageWorks",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/prompt/optimize",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/prompt/optimize/result",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/prompt/scene/optimize",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/rename",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/retry",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/stems/submit",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/submit",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/song/task/result",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/timbre/create",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/timbre/delete",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/timbre/getDetail",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/timbre/pageList",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/timbre/pagePublishedSongs",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/timbre/retry",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/timbre/update",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/delete",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/pageWorks",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/regenerate",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/share/result",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/singingAvatar/page",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/singingAvatar/precheck",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/singingAvatar/read",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/singingAvatar/tags",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/song/page",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/song/resolve",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/song/segment/recognize",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/song/shareText",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/submit",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/video/template/page",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/lyric/generate",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/lyric/generate/result",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/lyric/recognize",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/lyric/recognize/result",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singing-avatar/person-images",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singing-avatar/person-images/delete",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singing-avatar/person-images/face/result",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singing-avatar/person-images/face/start",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singing-avatar/person-images/precheck",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singing-avatar/person-images/upload",
+      "method": "POST",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singing-avatar/scenes",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/ai/song/getMidiTaskResult",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/aigc/video/incentives/statistics",
+      "method": "GET",
+      "group": "generation",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/oauth/authorize",
+      "method": "GET",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/oauth/authorize/confirm",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/oauth/authorize/frontend_confirm",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/oauth/mcp/authorize",
+      "method": "GET",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/oauth/token",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/check/phone",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/mobile/login",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/mobile/loginBind",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/sms/verifycode/sendByPhoneVerify",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/passport/v1/common/getReqId",
+      "method": "GET",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/passport/v1/qqunion/login",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/passport/v1/qrCode/login",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/passport/v1/wx/createMpQRCode",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/passport/v1/wx/quickAppLogin",
+      "method": "GET",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/v2/v2/account/userInfo",
+      "method": "GET",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/v2/v2/sms/verifycode/sendByPhone",
+      "method": "POST",
+      "group": "login",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/audioContent",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/auditStatus",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/createDownload",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/createResource",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/deleteAssets",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/pageAsserts",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/projectAuditAssets",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/asset/submitScoreExport",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/beta/current",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/beta/submit",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/beta/submitCurrent",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/config/options",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/config/public-options",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/feature-guides/ai-studio-migration",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/feature-guides/ai-studio-migration/confirm",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/feedback/issues/submit",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/hotspot-events",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/hotspot-events/available-count",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/hotspot-events/detail",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/inspiration-center/audience-favorites",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/inspiration-center/highlight-works",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/inspiration-center/prompt-templates",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/message-popups",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/message-popups/read",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/messages/latest",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/messages/page",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/messages/read",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/messages/read-all",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/messages/realtime-unread",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/referral/bind",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/referral/code/claim",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/referral/invitees",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/referral/milestone/claim",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/referral/overview",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/referral/paidInvitees",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/referral/rewards",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/sensitive/word",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/session/bootstrap",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/song/asset/audio/prepare",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/stems/quote",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/style-prompts/merge-selections",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/track/checkNameExist",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/works/counts",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/ai/tasks/queue",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/aigc/platform/listConfig",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/album/search",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/audio/share",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/audio/share/result",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/common/getReqId",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/common/wx/qrcode/create",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/common/wx/qrcode/query",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/common/wx/qrcode/update",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/downloadUrl",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/enterInfo/submit",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/file/upload/auth",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/growth/aiUseJudge",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/hotWord/get",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/nps/check",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/nps/dismiss",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/nps/submit",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/safety/bizWordCheck",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/sensitive/world/check",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/realname/apply",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/realname/info",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/realname/result/query",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/realname/status",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/template/file/configList",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/template/getAuthPdfPreview",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/template/getAuthPdfPreviewNew",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/template/getContractPDFCos",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/template/getContractPDFWithId",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/willingness/face/query",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/willingness/face/start",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/willingness/order/create",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/willingness/sms/send",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/signing/willingness/sms/verify",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singer/name/check",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singer/name/random",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/singer/search",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/song/pagePublishedSongs",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/song/publish",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/song/publish/content/create",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/user/idCardNum/check",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/user/idcard/ocr/back",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/user/idcard/ocr/front",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/user/info",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/user/zx/query",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/v2/wx/shareConfig",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/wasm/projects/association/claim",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/wasm/projects/association/detail",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/wasm/projects/delete",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/wasm/projects/detail",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/wasm/projects/page",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musicbuddy/wasm/projects/save",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/aigc/songPoster",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/point/addQyBindingByPhone",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/point/generateBindingNo",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/point/pollQyBinding",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/point/queryQyBinding",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/queryConfiguration",
+      "method": "GET",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/openapi/musician/signing/contract/chooseList",
+      "method": "POST",
+      "group": "other",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/point-pay/orders",
+      "method": "POST",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/point-pay/orders/detail",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/points/consumptions",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/points/current",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/points/reward-rules",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/points/rules",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/points/tools/price",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/points/upcoming-expirations",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    },
+    {
+      "path": "/api/products/list",
+      "method": "GET",
+      "group": "quota-plan",
+      "absolute_base": "https://www.musicbuddy.cn (same-origin proxy) or https://y.tencentmusic.com (prod gateway)",
+      "auth": "tme-header-token (required except public login/config endpoints)"
+    }
+  ],
+  "tested": [
+    {
+      "url": "https://www.musicbuddy.cn/",
+      "method": "GET",
+      "http": 200,
+      "note": "homepage HTML 200 (SPA, sets tgw_l7_route)",
+      "capture": "captures/00-home-headers.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/models",
+      "method": "GET",
+      "http": 200,
+      "body_code": "090001",
+      "note": "auth required",
+      "capture": "captures/02-agui-models-noauth.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/run-stream",
+      "method": "POST",
+      "http": 200,
+      "body_code": "090001",
+      "note": "SSE endpoint; auth required",
+      "capture": "captures/03-agui-run-stream-noauth.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/sessions",
+      "method": "GET",
+      "http": 200,
+      "body_code": "090013",
+      "note": "must be POST; GET disabled",
+      "capture": "captures/04-agui-sessions-get-disabled.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/config/public-options?scene_code=guide_prompt",
+      "method": "GET",
+      "http": 200,
+      "body": {
+        "ok": true
+      },
+      "note": "PUBLIC ok:true",
+      "capture": "captures/05-public-options-guide_prompt.json"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/passport/v1/common/getReqId?businessType=wxlogin",
+      "method": "GET",
+      "http": 200,
+      "body_code": "0",
+      "note": "PUBLIC returns wxlogin_<32hex>",
+      "capture": "captures/06-passport-getReqId.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/passport/v1/wx/createMpQRCode",
+      "method": "POST",
+      "http": 200,
+      "body_code": "0",
+      "note": "PUBLIC returns mp.weixin qrcode url",
+      "capture": "captures/07-passport-createMpQRCode.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/sms/verifycode/sendByPhoneVerify",
+      "method": "POST",
+      "http": 200,
+      "body_code": "010001",
+      "note": "params required",
+      "capture": "captures/08-sms-sendByPhoneVerify-empty.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/points/current",
+      "method": "GET",
+      "http": 200,
+      "body_code": "090001",
+      "note": "auth required",
+      "capture": "captures/10-points-current-noauth.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/products/list",
+      "method": "GET",
+      "http": 200,
+      "body_code": "090001",
+      "note": "auth required",
+      "capture": "captures/11-products-list-noauth.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/user/info",
+      "method": "GET",
+      "http": 200,
+      "body_code": "090001",
+      "note": "auth required",
+      "capture": "captures/12-userinfo-noauth.txt"
+    },
+    {
+      "url": "https://graph.qq.com/oauth2.0/authorize?response_type=code&client_id=1905540601&state=13ad78adakdrf4r90fdg&display=pc&redirect_uri=https%3A%2F%2Fwww.musicbuddy.cn%2Fpages%2Fqq-login",
+      "method": "GET",
+      "http": "302->200",
+      "note": "QQ login page",
+      "capture": "captures/09-qq-oauth-authorize-headers.txt"
+    },
+    {
+      "url": "bogus token GET /openapi/musicbuddy/api/points/current",
+      "method": "GET",
+      "http": 200,
+      "body_code": "100010",
+      "note": "invalid token distinct from missing(090001)",
+      "capture": null
+    },
+    {
+      "url": "no-headers GET /openapi/musicbuddy/api/config/public-options?scene_code=index_guide_prompt",
+      "method": "GET",
+      "http": 200,
+      "body": {
+        "ok": true
+      },
+      "note": "no tme-* header required for public",
+      "capture": null
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/models",
+      "method": "GET",
+      "http": 200,
+      "body": {
+        "ok": true,
+        "models": "15 models"
+      },
+      "note": "AUTHENTICATED: returns 15 models (music/text/lyrics)",
+      "capture": "captures/13-models-authenticated.json"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/points/current",
+      "method": "GET",
+      "http": 200,
+      "body_code": "0",
+      "note": "AUTHENTICATED: availablePoints/frozenPoints/totalPoints/productId",
+      "capture": "captures/16-points-current-authenticated.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/points/upcoming-expirations",
+      "method": "GET",
+      "http": 200,
+      "body_code": "0",
+      "note": "AUTHENTICATED: windowDays=31,totalExpiringPoints",
+      "capture": "captures/17-points-expirations-authenticated.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/user/info",
+      "method": "GET",
+      "http": 200,
+      "body_code": "0",
+      "note": "AUTHENTICATED: accountId/displayName/phone/phoneBound/blacklisted",
+      "capture": "captures/18-user-info-authenticated.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/sessions/create",
+      "method": "POST",
+      "http": 200,
+      "body": {
+        "ok": true,
+        "session": {
+          "id": "<uuid>"
+        }
+      },
+      "note": "AUTHENTICATED: body {state:{}}; agent_id only daw|music|mv",
+      "capture": "captures/19-session-create.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/chat",
+      "method": "POST",
+      "http": 200,
+      "body": "text/event-stream",
+      "note": "AUTHENTICATED: 5 text models HTTP 200; needs existing session; model via state.model_id",
+      "capture": "captures/14-chat-sse-default-model.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/chat (unknown threadId)",
+      "method": "POST",
+      "http": 404,
+      "body_code": "unknown_session",
+      "note": "AUTHENTICATED: must create session first",
+      "capture": null
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/chat model_id=ds-v4.1-flash-official",
+      "method": "POST",
+      "http": 200,
+      "note": "AUTHENTICATED model probe: HTTP 200, chargedPoints=2, contextWindowTokens=1048576",
+      "capture": "captures/14-chat-sse-default-model.txt"
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/chat model_id=glm-5.3",
+      "method": "POST",
+      "http": 200,
+      "note": "AUTHENTICATED model probe: HTTP 200, chargedPoints=15, contextWindowTokens=1048576",
+      "capture": null
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/chat model_id=tokenhub-glm-5.3-flash-conversation",
+      "method": "POST",
+      "http": 200,
+      "note": "AUTHENTICATED model probe: HTTP 200, chargedPoints=5, contextWindowTokens=1048576",
+      "capture": null
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/chat model_id=kimi-k2.8-preview",
+      "method": "POST",
+      "http": 200,
+      "note": "AUTHENTICATED model probe: HTTP 200, chargedPoints=5, contextWindowTokens=1048576",
+      "capture": null
+    },
+    {
+      "url": "https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/chat model_id=tokenhub-kimi-k3.1-pro",
+      "method": "POST",
+      "http": 200,
+      "note": "AUTHENTICATED model probe: HTTP 200, chargedPoints=62, contextWindowTokens=1048576",
+      "capture": null
+    },
+    {
+      "url": "https://www.musicbuddy.cn/app",
+      "method": "GET",
+      "http": 200,
+      "note": "LOGIN URL probe, tested 2026-12-08 with curl -iL: final 200, no redirect chain (single response, no Location header), text/html 24170 bytes, sets tgw_l7_route",
+      "capture": null
+    },
+    {
+      "url": "https://www.musicbuddy.cn/",
+      "method": "GET",
+      "http": 200,
+      "note": "LOGIN URL probe, tested 2026-12-08 with curl -iL: final 200, no redirect chain (single response, no Location header), text/html 19581 bytes, sets tgw_l7_route",
+      "capture": null
+    }
+  ]
+}

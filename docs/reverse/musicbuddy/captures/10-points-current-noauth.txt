@@ -1,0 +1,10 @@
+=== REQ: GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/current (no token) ===
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 13:18:40 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: nginx
+Content-Security-Policy: frame-ancestors 'self';
+
+{"code":"090001","message":"数据异常，请稍候重试","traceId":"00000000000000000000000000000000","success":false,"msg":"数据异常，请稍候重试"}

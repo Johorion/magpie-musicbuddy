@@ -1,0 +1,7 @@
+// SOURCE: https://cdn-y.tencentmusic.com/fe/musicbuddy/base/assets/auth-token-storage-2R4niJDx.js
+// NOTE: localStorage keys. Default token key = musicBuddyHeaderToken; account id under <key>:account. Exported header name A = tme-header-token.
+// Location: byte offsets refer to the minified file fetched 2026-12-08.
+
+// ---- full module (offset 0) ----
+import{_ as m}from"./parse-CrndPR4N.js";const E="tme-header-token",w="musicBuddyHeaderToken",c={CurrentContext:"current_context",ExternalContext:"external_context"};function I(d={}){var v;const r=(v=d.key)!=null?v:w,u=`${r}:account`,i=()=>{var e;return(e=d.storage)!=null?e:_()},s=new Set;let a;const l=e=>{var t,n;const o=(n=(t=i())==null?void 0:t.getItem(r))!=null?n:void 0;for(const g of s)g(o,e)},f=e=>{const t=i();e.storageArea!==null&&e.storageArea!==t||e.key!==r&&e.key!==null||l(c.ExternalContext)};return{read(){var e,t;return(t=(e=i())==null?void 0:e.getItem(r))!=null?t:void 0},readAccountId(){const e=i(),t=e==null?void 0:e.getItem(r),n=e==null?void 0:e.getItem(u);if(!(!t||!n))try{const o=m(n);return typeof o!="object"||o===null||!("token"in o)||o.token!==t||!("accountId"in o)||typeof o.accountId!="number"?void 0:Number.isSafeInteger(o.accountId)&&o.accountId>0?o.accountId:void 0}catch{return}},bindAccountId(e,t){const n=i();if(!e||(n==null?void 0:n.getItem(r))!==e)return!1;if(t===null)n.removeItem(u);else{if(!Number.isSafeInteger(t)||t<=0)throw new Error("Cannot persist an invalid account id");n.setItem(u,JSON.stringify({token:e,accountId:t}))}return!0},write(e){const t=e.trim
+

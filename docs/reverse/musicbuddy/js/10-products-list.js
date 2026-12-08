@@ -1,0 +1,7 @@
+// SOURCE: https://cdn-y.tencentmusic.com/fe/musicbuddy/base/assets/main-B_K3Ttqf.js
+// NOTE: GET /api/products/list?transactionType=SVIP|POINT_PACKAGE shape; orders; plan benefits.
+// Location: byte offsets refer to the minified file fetched 2026-12-08.
+
+// ---- products/orders/plan normalizers (offset 169960) ----
+`${Wr.closeButton} !absolute !right-[15px] !top-[15px] !h-[32px] !w-[32px] !min-w-[32px] !rounded-[6px] !bg-transparent !p-0 !text-[rgb(var(--mb-points-center-ledger-close-icon))] !shadow-none hover:!bg-transparent hover:!text-[rgb(var(--mb-points-center-text-primary))] active:!bg-transparent focus:!bg-transparent`,icon:d.jsx(ae,{name:"selection-close",size:20}),onClick:n})]})}const Boe=(e,t)=>Pt({url:"/api/point-pay/orders",method:"POST",headers:{"Content-Type":"application/json"},data:e},t),$oe=(e,t)=>Pt({url:"/api/point-pay/orders/detail",method:"GET",params:e},t),b5=(e,t)=>Pt({url:"/api/products/list",method:"GET",params:e},t),Ik="products",Rk="free_product_point_tips",Tk="free_product_benefits",Uoe="t1",Goe="t2";async function zoe(e){var t,n,r,o,i;const s=e?{signal:e}:void 0,[a,c]=await Promise.all([vu({scene_code:Ik,group_code:Rk},s),vu({scene_code:Ik,group_code:Tk},s)]),l=(t=a.data.groups.find(m=>m.group_code===Rk))==null?void 0:t.options,u=(n=l==null?void 0:l.find(m=>m.option_code===Uoe))==null?void 0:n.option_cn.trim(),f=(r=l==null?void 0:l.find(m=>m.option_code===Goe))==null?void 0:r.option_cn.trim();if(!u||!f)throw new Error("免费套餐积分配置缺少 t1 或 t2 文案");const p=(i=(o=c.data.
+

@@ -1,0 +1,8 @@
+# per-model minimal chat probe (authenticated, 2026-12-08, prompt='1')
+# endpoint POST /openapi/musicbuddy/api/agui/chat ; body state.model_id=<id>
+# fields chargedPoints / contextWindowTokens read from CUSTOM events in each SSE stream.
+model_id=ds-v4.1-flash-official  chargedPoints=2  contextWindowTokens=1048576  sse_bytes=9108  http=200
+model_id=glm-5.3  chargedPoints=15  contextWindowTokens=1048576  sse_bytes=6113  http=200
+model_id=tokenhub-glm-5.3-flash-conversation  chargedPoints=5  contextWindowTokens=1048576  sse_bytes=5878  http=200
+model_id=kimi-k2.8-preview  chargedPoints=5  contextWindowTokens=1048576  sse_bytes=8496  http=200
+model_id=tokenhub-kimi-k3.1-pro  chargedPoints=62  contextWindowTokens=1048576  sse_bytes=8984  http=200

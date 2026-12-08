@@ -1,0 +1,10 @@
+=== REQ: GET https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/sessions (no token) ===
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 13:18:34 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: nginx
+Content-Security-Policy: frame-ancestors 'self';
+
+{"code":"090013","message":"该接口禁用","traceId":"00000000000000000000000000000000","success":false,"msg":"该接口禁用"}

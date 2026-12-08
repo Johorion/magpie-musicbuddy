@@ -1,0 +1,19 @@
+# dated 2026-12-08
+=== REQ: GET https://www.musicbuddy.cn/ (response headers only) ===
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 13:22:45 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 19581
+Connection: keep-alive
+Set-Cookie: tgw_l7_route=163086307acb516ce1d7e265ace2a47f; Expires=Tue, 08-Dec-2026 13:37:45 GMT; Path=/; sameSite=None; Secure
+Server: nginx
+Vary: Accept-Encoding
+ETag: "ec894dc9acf708638b99f9da5fe893fa"
+Last-Modified: Fri, 04 Dec 2026 11:14:52 GMT
+x-cos-hash-crc64ecma: 14679513827996053536
+x-cos-request-id: NmIxODA0YTVfMl85Y2Q1MGUxZV8xY2FmXzg5NTVhNGQ=
+x-cos-version-id: MTg0NDQ5NDc2OTA4MTc1MTU1NzQ
+Upstream-Cache-Status: EXPIRED
+Content-Security-Policy: frame-ancestors 'self';
+Accept-Ranges: bytes
+

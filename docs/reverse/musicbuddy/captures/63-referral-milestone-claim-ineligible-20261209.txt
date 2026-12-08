@@ -1,0 +1,20 @@
+# 63 - 里程碑领取：一次无副作用的负向调用（2026-12-09）
+- 账号 A：invitedCount=1、paidCount=0、canClaimMilestone=false、milestoneReward=null。
+- 调用前确认无领取资格，调用预期不改变任何状态；调用后复查 overview 未变。
+
+POST https://www.musicbuddy.cn/openapi/musicbuddy/api/referral/milestone/claim
+Content-Type: application/json
+{"campaignKey":"musicbuddy-msl"}
+
+HTTP 200
+{"code":"REFERRAL_MILESTONE_INELIGIBLE","message":"尚未达到付费邀请人数","data":null,
+ "requestId":"0be85c16-23f5-4e35-81af-cc6c4df55a55","traceId":"485a8b1e060ca0727493a455364f1aa8"}
+
+调用后 GET overview：
+{canClaimMilestone: false, milestoneRemaining: 99, milestoneReward: null, paidCount: 0, pointsAmount: 1000}
+
+## 结论
+- 服务端判定条件包含「付费邀请人数」：paidCount 必须达到 campaign.paidTargetCount（=5）才可能 canClaimMilestone=true。
+- 无资格时返回 REFERRAL_MILESTONE_INELIGIBLE，无任何状态变化，可安全重试。
+- 前端点击「兑换激励」直接发 POST，没有二次确认对话框；成功后弹「兑换激励成功」（反编译实证）。
+- 前端错误映射（invite page chunk）：REFERRAL_MILESTONE_INELIGIBLE / REFERRAL_CAMPAIGN_CLOSED / REFERRAL_BUSY / REFERRAL_VERSION_CONFLICT / 其他。

@@ -1,0 +1,7 @@
+// SOURCE: https://cdn-y.tencentmusic.com/fe/musicbuddy/base/assets/routes-zRZJeDi9.js
+// NOTE: Top-level frontend routes (product surface).
+// Location: byte offsets refer to the minified file fetched 2026-12-08.
+
+// ---- full module (offset 0) ----
+import{g as h}from"./_commonjsHelpers-Cpj98o6Y.js";import{r as w,a as f,b as v}from"./is-array-BIWzjz46.js";var p={},g;function $(){if(g)return p;g=1;var t=w(),a=f();return t({target:"Object",stat:!0},{hasOwn:a}),p}var i,l;function y(){if(l)return i;l=1,$();var t=v();return i=t.Object.hasOwn,i}var s,d;function O(){if(d)return s;d=1;var t=y();return s=t,s}var A=O();const T=h(A),e="/pages",m={More:"more"},R={Category:"category/:categoryCode",Detail:":tutorialId"},r={Guide:"/",InviteActivity:`${e}/invite-activity`,App:"/app",InviteCodeEntry:"/app?entry=invite-code",InviteActivityDrawerEntry:"/app?entry=invite-activity",SongShare:`${e}/share/:songId`,VideoDownload:`${e}/video-download`,SingingAvatarFaceResult:`${e}/singing-avatar-face-result`,MessagePopupRenderer:`${e}/message-popup-renderer`,WechatQuickLogin:`${e}/musicbuddy-wx-fast-login`,OAuthAuthorization:"/oauth/authorize",OAuthLogin:`${e}/oauth`,OAuthLoginCallback:`${e}/oauth/callback`,McpAuthorization:"/oauth/mcp/authorize",McpAuthorizationStandalone:`${e}/mcp-authorization`,Creation:"/creation",CreationNew:"/creation/new",LyricsSong:"/creation/lyrics",CreationSession:"/creation/:sessionId",SongPromotion:"/song-promotion",Busine
+

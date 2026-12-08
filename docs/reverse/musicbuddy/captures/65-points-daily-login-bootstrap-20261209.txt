@@ -1,0 +1,59 @@
+# 65 - 每日登录奖励的真实来源：POST /api/session/bootstrap（2026-12-09）
+- 目的：确认「每日签到积分」是不是自动下发、有没有领取接口。
+- token 只进进程内存；本文件不含 token、不含完整手机号。
+- 前端依据：157 个 JS 全量下载（12,084,084 字节），提取 246 条接口路径；全 bundle「签到」0 命中。
+- 客户端机制（`main-BBFF1FS7.js`、`post-login-account-identity-flow-B74gCLIs.js`）：
+  - `Ya=e=>Te({url:"/api/session/bootstrap",method:"POST"},e)` → `Ga()` 是唯一调用点；
+  - `Xa({... bootstrapOncePerBusinessDay: n ...})` 里 `bootstrapSession()` 用 `Qa(Date.now()).startMs` 做业务日键，同一业务日只发一次；
+  - `Qa(e)`：`Zr=480`（Asia/Shanghai 时区偏移，分钟）、`cn=1440*6e4`（一天）；
+  - `Sst` 传 `bootstrapOncePerBusinessDay:!0`；`e0e()` 在 `visibilitychange` / `focus` 时若账号跨了业务日再发一次，所以长时间挂着的页面也会补发。
+
+## 实验 A：账号 M_934697 / 5491211，当天第一次 bootstrap
+bootstrap 前：流水 total=158、availablePoints=17518，最近 GRANT 全是「MusicBuddy码上见-活动激励」。
+请求：POST /api/session/bootstrap，body {}
+响应：HTTP 200 {"code":"0","message":"success","data":null,"requestId":"e38a66fa-...","traceId":"8679871..."}
+bootstrap 后（3 秒后复查）：
+  total=159、availablePoints=18518
+  「2026-12-09 15:37:30  GRANT  +1000  每日登录MusicBuddy赠送」
+
+## 实验 B：同一账号同一天再 bootstrap 一次
+响应同样是 HTTP 200 code=0 data=null。
+前后对比：total 159→159、availablePoints 18518→18518，流水没有新增条目。→ 服务端按业务日去重。
+
+## 实验 C：账号 M_469465 / 5491867（当天新注册，已有 FIRST_LOGIN）
+bootstrap 后 total 7→7、availablePoints 10930→10930，没有「每日登录」条目。
+→ 新账号第一天不另发每日登录；服务端按资格判定，插件不需要也不应该自己判断。
+
+## 接口存在性（只读探测，非猜测路径；结论来自上面的 JS 全量接口清单）
+清单里的 points 域接口只有：`/api/points/current`、`/api/points/consumptions`、`/api/points/reward-rules`、
+`/api/points/rules`、`/api/points/tools/price`、`/api/points/upcoming-expirations`，
+外加 `mv` / `singing-avatar` 的 `/points/estimate`。**没有任何 checkin / sign / daily-login / task / claim 接口。**
+对照探测（同一账号，证明 090013 是「路由不存在」的统一回答）：
+  GET  /api/points/checkin      → HTTP 200 {"code":"090013","message":"该接口禁用"}
+  POST /api/points/daily-login  → HTTP 200 {"code":"090013","message":"该接口禁用"}
+  POST /api/reward/daily-login  → HTTP 200 {"code":"090013","message":"该接口禁用"}
+  GET  /api/points/reward-rules → HTTP 200 {"code":"0"}（存在的接口正常返回）
+
+## 规则原文（GET /api/points/reward-rules，两账号一致）
+{"scene":"DAILY_LOGIN","sceneName":"每日登录","ruleName":"每日登录MusicBuddy赠送",
+ "incentiveRule":"1000积分，当日有效","rewardPoints":1000,"validityDays":1,
+ "frequencySummary":"每个账号每天奖励一次"}
+
+## 流水原文（账号 M_934697，total=159，GRANT 11 条）
+2026-12-09 15:37:30  +1000  每日登录MusicBuddy赠送        （本次 bootstrap 触发）
+2026-12-09 14:01:20  +1000  MusicBuddy码上见-活动激励
+2026-12-09 12:06:10  +1000  MusicBuddy码上见-活动激励
+2026-12-09 11:20:03  +1000  MusicBuddy码上见-活动激励
+2026-12-09 09:39:11  +1000  MusicBuddy码上见-活动激励
+2026-12-09 09:35:31  +1000  MusicBuddy码上见-活动激励
+2026-12-09 09:32:05  +1000  MusicBuddy码上见-活动激励
+2026-12-09 09:15:52  +1000  MusicBuddy码上见-活动激励
+2026-12-09 08:42:58  +1000  MusicBuddy码上见-活动激励
+2026-12-09 07:33:57  +1000  MusicBuddy码上见-活动激励
+2026-12-08 21:04:12  +10000 首次登录MusicBuddy赠送
+（其余 148 条为 DEDUCTION，无「每日登录」以外的发放类型）
+
+## 结论
+- 没有签到页、没有签到接口、没有领取参数。
+- 每日登录奖励由服务端在**当天第一次 `POST /api/session/bootstrap`** 时自动发放；同一天重复调用不重复发放。
+- 插件要在登录/额度刷新时发一次 bootstrap，才能拿到当日份额（原生 App 就是这么做的）。

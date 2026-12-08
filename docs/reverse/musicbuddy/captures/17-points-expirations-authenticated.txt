@@ -1,0 +1,2 @@
+=== GET /openapi/musicbuddy/api/points/upcoming-expirations (authenticated) ===
+{"code":"0","message":"success","data":{"windowDays":31,"totalExpiringPoints":0,"calculatedAt":1796736674408,"items":[]},"requestId":"bbdbe03f-c4df-44e8-860e-ca042f0370e9","traceId":"23b55a515939e7f04e703de70c874246"}

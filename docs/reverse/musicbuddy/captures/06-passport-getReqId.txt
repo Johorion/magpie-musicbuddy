@@ -1,0 +1,10 @@
+=== REQ: GET https://www.musicbuddy.cn/passport/v1/common/getReqId?businessType=wxlogin (PUBLIC, ok) ===
+HTTP/1.1 200 
+Date: Tue, 08 Dec 2026 13:18:36 GMT
+Content-Type: application/json;charset=UTF-8
+Content-Length: 139
+Connection: keep-alive
+Server: nginx
+Content-Security-Policy: frame-ancestors 'self';
+
+{"code":"0","message":"请求成功","data":"wxlogin__545289ce7209b1ce13851c34027f46ce","traceId":null,"success":true,"msg":"请求成功"}

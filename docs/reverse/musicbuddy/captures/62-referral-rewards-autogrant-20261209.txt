@@ -1,0 +1,35 @@
+# 62 - 邀请奖励流水与进度（自动发放证据，2026-12-09）
+- GET /openapi/musicbuddy/api/referral/rewards?campaignKey=musicbuddy-msl&pageSize=20
+- GET /openapi/musicbuddy/api/referral/invitees?campaignKey=musicbuddy-msl&pageSize=100
+- GET /openapi/musicbuddy/api/referral/paidInvitees?campaignKey=musicbuddy-msl
+- 已脱敏：displayName / maskedPhone 服务端为 null。
+
+## 账号 A：rewards（奖励流水，不是待领清单）
+{"code":"0","message":"success","data":{"items":[
+ {"rewardId":3268,"rewardStage":"INVITER_BIND","behaviorText":"已登录",
+  "invitee":{"displayName":null,"avatarUrl":null},
+  "pointsAmount":1000,"promotionAmount":0,"pointsValidDays":7,
+  "occurredAt":"2026-12-08T23:33:57.336+00:00","claimNo":null,"claimedAt":null,
+  "grantStatus":"SUCCEEDED","pointsGrantedAt":"2026-12-08T23:33:57.414+00:00",
+  "pointsExpiresAt":"2026-12-15T23:33:57.000+00:00"}],
+ "nextAfterId":null,"hasMore":false}}
+
+## 账号 A：invitees
+{"items":[{"invitationId":1323,"displayName":null,"maskedPhone":null,"avatarUrl":null,
+  "boundAt":"2026-12-08T23:33:57.336+00:00","songQualifiedAt":null,
+  "paidQualifiedAt":null,"paidDisplaySlot":null,"accessGrantStatus":"SKIPPED"}],
+ "nextAfterId":null,"hasMore":false}
+
+## 账号 A：paidInvitees
+{"data":{"totalPaidCount":0,"displayInvitees":[]}}
+
+## 账号 B：rewards / invitees / paidInvitees
+rewards: {"items":[],"nextAfterId":null,"hasMore":false}
+invitees: {"items":[],"nextAfterId":null,"hasMore":false}
+paidInvitees: {"totalPaidCount":0,"displayInvitees":[]}
+
+## 结论
+- grantStatus 直接为 SUCCEEDED，pointsGrantedAt 与 boundAt 同秒，pointsExpiresAt = +7 天。
+- 绑定奖励不经任何领取请求，服务端在绑定成功时发放。
+- behaviorText 取值：已登录（绑定）/ 已订阅（付费）/ 已作歌（作歌）；rewardStage 对应 INVITER_BIND / INVITEE_BIND 等。
+- paidInvitees 只用于「激励二」进度与展示，判定字段是 totalPaidCount（overview 里是 paidCount）。

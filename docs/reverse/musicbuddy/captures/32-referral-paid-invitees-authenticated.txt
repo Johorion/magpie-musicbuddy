@@ -1,0 +1,14 @@
+# GET https://www.musicbuddy.cn/openapi/musicbuddy/api/referral/paidInvitees?campaignKey=musicbuddy-msl
+# Headers: tme-header-token: <omitted>
+# HTTP 200
+
+{
+  "code": "0",
+  "message": "success",
+  "data": {
+    "totalPaidCount": 0,
+    "displayInvitees": []
+  },
+  "requestId": "8844fe5c-1a48-4bf1-becf-5bfd5c6a4e38",
+  "traceId": "15ccf4e0560e168e1ce2ce5e467cdc51"
+}

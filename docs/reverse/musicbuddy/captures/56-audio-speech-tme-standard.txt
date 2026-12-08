@@ -1,0 +1,33 @@
+# 56 - /v1/audio/speech 真实成曲：musicbuddy/tme-standard（2026-12-09）
+- 宿主网关 127.0.0.1:3425，插件 magpie-musicbuddy。token 由插件持有，未落盘、未打印。
+- 请求时间 00:25:17 → 00:27:53（CST），总耗时 137.67 秒。
+- 积分：请求前 9305（00:24:56 读取，available 9305 / frozen 0）。
+- 语音参数 voice 被上游忽略；input 作为首条 user 消息，插件自动走 chat → generate_song → generation-status → 下载音频。
+- 结论：HTTP 200，返回真实 MP3（ID3v2.4 + MPEG layer III 48 kHz 立体声 VBR），成曲成功。
+
+POST http://127.0.0.1:3425/v1/audio/speech
+content-type: application/json
+
+{"model":"musicbuddy/tme-standard","input":"一段轻快的钢琴旋律","voice":"alloy"}
+
+HTTP/1.1 200 OK
+Content-Type: audio/mpeg
+Date: Tue, 08 Dec 2026 16:27:35 GMT
+Transfer-Encoding: chunked
+
+curl -w 结果：
+200 audio/mpeg 3888705 137.666552
+
+音频头（head -c 12 | xxd）：
+00000000: 4944 3304 0000 0000 0567 5458            ID3......gTX
+
+file：
+Audio file with ID3 version 2.4.0, contains: MPEG ADTS, layer III, v1, variable bitrate, 48 kHz, Stereo
+
+ffprobe：
+duration=171.792000
+bit_rate=181088
+
+文件大小 3,888,705 字节（3.71 MiB）。
+
+积分：请求后窗口 8962 available + 3 frozen（00:29:38 读取；该值同时包含紧随其后的 mureka_8 首次尝试的 3 点）。扣费合计约 340，其中 300 为 generate_song 成曲价，其余为插件对话轮次（首轮问卷、报价轮、确认提交轮）的 agent/tool 计费。

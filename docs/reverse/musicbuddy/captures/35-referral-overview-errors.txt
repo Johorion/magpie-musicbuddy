@@ -1,0 +1,56 @@
+# Three error probes for /api/referral/overview (no token values or phone numbers stored)
+# A) missing campaignKey -> HTTP 400
+# B) wrong campaignKey -> HTTP 200 with campaign:null, open:false, inviteCode:null
+# C) no token -> HTTP 200 with code 090001
+A missing campaignKey:
+{
+  "status": 400,
+  "body": {
+    "code": "INVALID_ARGUMENT",
+    "message": "campaignKey: must not be blank",
+    "data": null,
+    "requestId": "328440b8-f6d9-42e6-a0ee-7b3fe216307f",
+    "traceId": "a622f498fe4c0e50203ac20b2b57089e"
+  }
+}
+
+B wrong campaignKey:
+{
+  "status": 200,
+  "body": {
+    "code": "0",
+    "message": "success",
+    "data": {
+      "campaign": null,
+      "open": false,
+      "inviteCode": null,
+      "badge": null,
+      "invitedCount": 0,
+      "paidCount": 0,
+      "songQualifiedCount": 0,
+      "pointsAmount": 0,
+      "promotionAmount": 0,
+      "milestoneRemaining": 0,
+      "canBind": false,
+      "canClaimMilestone": false,
+      "binding": null,
+      "milestoneReward": null
+    },
+    "requestId": "e6d34b0a-5992-4306-9a9d-bdead63237c0",
+    "traceId": "9e7e4b9cef0e6a4df8290a371c94f489"
+  }
+}
+
+C no token:
+{
+  "status": 200,
+  "body": {
+    "code": "090001",
+    "message": "数据异常，请稍候重试",
+    "traceId": "00000000000000000000000000000000",
+    "success": false,
+    "msg": "数据异常，请稍候重试"
+  }
+}
+
+undefined

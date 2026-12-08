@@ -1,0 +1,106 @@
+# 67 - AG-UI 客户端工具深挖：DAW 路径、MCP 方向、回传语义、注册接口（2026-12-09）
+- 目的：找出「让调用方自定义工具进入模型工具表」的路径。逐方向实测，全部原文如下。
+- 完整前端：157 个 JS，12,084,084 字节；全量接口 281 条（`/api`、`/openapi`、`/agent`、`/passport`、`/oauth` 字面量）。
+- token 只进进程内存；本文件不含 token。
+
+## 方向 1：MCP 通道（MusicBuddy 是否能作为 MCP 客户端接收外部工具）
+
+全量 JS 里与 MCP 有关的字符串只有这些：
+
+```
+/agent/api + /mcp/consent/context | /mcp/consent/confirm | /mcp/consent/status   （agent-core 客户端）
+/oauth/mcp/authorize                                                              （routes 表，McpAuthorization）
+/mcp-authorization                                                                （独立页面）
+```
+
+- 全量搜索 `jsonrpc`、`tools/list`、`notifications/initialized`、`mcpServers`、`mcp_server`、`McpClient`、`streamable`：**0 命中**。
+- 结论：MusicBuddy 只做 MCP **服务端**（给外部 agent 授权用），SPA 里没有 MCP 客户端实现，也没有任何「挂载外部 MCP server」的配置字段或 `state` 字段。方向 1 排除。
+
+## 方向 2：服务端工具白名单 + DAW 场景
+
+### 2.1 DAW 会话必须按 daw agent 建
+用 `POST /api/agui/sessions/create {state:{}}` 建的会话再发 daw 请求：
+
+```
+HTTP 409 {"ok":false,"error":{"type":"agent_mismatch","message":"当前会话属于 music Agent，不能切换为 daw"}}
+```
+
+改成 `{state:{agent_id:"daw"}}` 建会话后通过。
+
+### 2.2 daw_context 能力集必须齐全
+只带 `project_id` 与 `cursor_snapshot`、能力集不全时：
+
+```
+HTTP 200 SSE → RUN_ERROR {"message":"DAW 页面版本或工具能力已不匹配，请先保存工程，再刷新页面后继续使用 Agent。","code":"daw_client_update_required"}
+```
+
+齐全的写法（前端 `Ce()` 原文结构，`daw-quick-mix-adjustment-service` @64421）：
+
+```json
+{"project_id":20173,"client_protocol_version":3,
+ "client_tool_names":[26 个 vD 名],
+ "runtime_capabilities":["daw.runtime-control@1","daw.cursor-read@1","daw.ai-confirmed-source@1"],
+ "supported_operation_types":["project.setBpm@1", … 共 43 项],
+ "cursor_snapshot":{"snapshot_version":1,"project_id":20173,"captured_at_ms":<ms>,
+   "playback_cursor":{"display_position_sec":0,"transport_position_sec":null,"is_playing":false,"is_previewing":false},
+   "edit_cursor":null}}
+```
+
+`project_id` 来自真实工程：`GET /openapi/musicbuddy/wasm/projects/page?pageNo=1&pageSize=10`
+→ `{"totalCount":1,"content":[{"id":20173,"title":"未命名工程","projectRevision":2,...}]}`。
+
+### 2.3 真实工程 + 齐全能力集：DAW 客户端工具被调用
+
+prompt「读一下我当前 DAW 工程的状态，然后告诉我工程名和轨道数。」：
+
+```
+{"type":"TOOL_CALL_START","rawEvent":{"clientToolContinuation":true},
+ "toolCallId":"daw-read-71023ca6f9e04cb49682efc8948e2227","toolCallName":"read_daw_project_state"}
+{"type":"TOOL_CALL_ARGS","toolCallId":"daw-read-…","delta":"{}"}
+{"type":"TOOL_CALL_END","toolCallId":"daw-read-…"}
+```
+
+→ **DAW 客户端工具确实会被调用**（这是第一次拿到真实客户端工具调用）。
+
+### 2.4 把自定义名塞进 client_tool_names 无效
+
+同一 DAW 会话，`client_tool_names = 26 个 DAW 名 + "get_server_time"`，`tools=[get_server_time]`，
+prompt「不要读工程状态。请只调用 get_server_time 工具告诉我服务器时间。」：
+
+```
+TOOL_CALL_START: read_daw_project_state   ← 仍然只调平台的 DAW 工具
+TOOL_CALL_ARGS: {}
+```
+
+→ `client_tool_names` 只是「声明本页有哪些名字」，服务端不会为未知名字生成 schema，也不会交给模型。
+music 场景同样：`external_source.open`、`get_server_time` 全部无调用（`captures/66` 场景 A/E/F/G/M）。
+`tools` 项还严格校验字段：多带 `metadata` → 400「tools[0] 包含未声明字段：metadata」（`captures/66` 场景 J）。
+
+## 方向 3：回传语义（/api/agui/tool-call）
+
+服务端要求三种体：
+
+| 体 | 响应 |
+|---|---|
+| `{threadId, runId, state:<JSON 字符串>, messages:[{role:"tool",...}], tools:[], context:[], forwardedProps}` | **400** `{"error":{"type":"invalid_request","message":"state 必须是对象"}}` |
+| `{threadId, runId, state:<对象>, messages:[…]}`（无 `args`） | **400** `{"message":"args 必须是对象"}` |
+| `{threadId, runId, tool_name, tool_call_id, args:<工具结果对象>, state:<对象>, user_message}` | 200 SSE：`RUN_STARTED → CUSTOM assistant_reply → billing(0) → RUN_ERROR{"code":"tool_execution_error","message":"系统繁忙，请稍后重试"}` |
+
+- 结论：端点形状已确认（`args` 承载工具结果，`state` 必须是对象，`runId` 用 toolCallId 或原 runId 都接受），但把自造的项目状态当结果回传，服务端在工具执行侧报错。要跑通必须给出符合 `read_daw_project_state` 结果契约的真实工程状态；插件没有 DAW，也就没有这份状态。
+
+## 方向 4：注册接口
+
+281 条接口里与工具相关的只有 `/api/agui/tool-call` 与 `/api/points/tools/price`；
+没有 `/api/agui/tools/register`、`/agent/api/tools`、`/mcp/servers` 一类注册入口。
+工具的来源只有两处：`RunAgentInput.tools`（服务端按自有目录筛选）与 `state.daw_context.client_tool_names`（只声明名字，schema 在服务端）。
+
+## 结论
+
+| 方向 | 结果 |
+|---|---|
+| MCP 客户端 | 不存在（无 JSON-RPC、无 mcpServers 配置） |
+| 服务端白名单 | 封闭。自定义名字不进模型工具表；DAW 26 个名字可被调用，但结果契约与工程状态只有真实 DAW 页面能给 |
+| 回传语义 | 已确认；自造结果被工具执行侧拒绝 |
+| 注册接口 | 不存在 |
+
+缺什么才能让宿主工具可用：服务端提供「客户端工具注册/透传」开关（把 `tools` 交给模型），或 MusicBuddy 支持作为 MCP 客户端挂载外部 server。

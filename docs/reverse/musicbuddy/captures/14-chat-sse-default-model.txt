@@ -1,0 +1,201 @@
+id: 1796736504716-0
+data: {"type":"RUN_STARTED","timestamp":1796736504720,"threadId":"e6cfbf7e-c1ba-460d-b0b8-cfd01674d1b6","runId":"run-ca45f15ee90040b8a7047016c3ae042a"}
+
+id: 1796736504720-0
+data: {"type":"CUSTOM","name":"musicbuddy.assistant_reply","value":{"schemaVersion":1,"runId":"run-ca45f15ee90040b8a7047016c3ae042a","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","startedAt":1796736504720}}
+
+id: 1796736504769-0
+data: {"type":"TEXT_MESSAGE_START","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","role":"assistant"}
+
+id: 1796736506050-0
+data: {"type":"REASONING_MESSAGE_START","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","role":"reasoning"}
+
+id: 1796736506054-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":"User"}
+
+id: 1796736506109-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" just"}
+
+id: 1796736506122-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" wants"}
+
+id: 1796736506126-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" a"}
+
+id: 1796736506128-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" one"}
+
+id: 1796736506134-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":"-s"}
+
+id: 1796736506137-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":"entence"}
+
+id: 1796736506140-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" self"}
+
+id: 1796736506143-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":"-int"}
+
+id: 1796736506146-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":"roduction"}
+
+id: 1796736506148-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":"."}
+
+id: 1796736506153-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" No"}
+
+id: 1796736506156-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" tools"}
+
+id: 1796736506158-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":" needed"}
+
+id: 1796736506161-0
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"reasoning-73b5096486b347678482851b58e343ae:1","delta":"."}
+
+id: 1796736506175-0
+data: {"type":"REASONING_MESSAGE_END","messageId":"reasoning-73b5096486b347678482851b58e343ae:1"}
+
+id: 1796736506178-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"我是"}
+
+id: 1796736506188-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":" Music"}
+
+id: 1796736506194-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"Bud"}
+
+id: 1796736506204-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"dy"}
+
+id: 1796736506210-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"——"}
+
+id: 1796736506212-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"腾讯"}
+
+id: 1796736506215-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"音乐"}
+
+id: 1796736506218-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"人的"}
+
+id: 1796736506221-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":" AI"}
+
+id: 1796736506224-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":" "}
+
+id: 1796736506227-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"音乐"}
+
+id: 1796736506230-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"创作"}
+
+id: 1796736506233-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"助手"}
+
+id: 1796736506236-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"，"}
+
+id: 1796736506239-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"能"}
+
+id: 1796736506242-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"陪你"}
+
+id: 1796736506246-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"查"}
+
+id: 1796736506251-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"热点"}
+
+id: 1796736506257-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"找"}
+
+id: 1796736506260-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"灵感"}
+
+id: 1796736506263-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"、"}
+
+id: 1796736506267-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"写"}
+
+id: 1796736506271-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"词"}
+
+id: 1796736506274-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"作曲"}
+
+id: 1796736506279-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"、"}
+
+id: 1796736506283-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"做"}
+
+id: 1796736506288-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"音频"}
+
+id: 1796736506292-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"处理和"}
+
+id: 1796736506296-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"发行"}
+
+id: 1796736506303-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"宣"}
+
+id: 1796736506306-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"推"}
+
+id: 1796736506315-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"，"}
+
+id: 1796736506319-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"把"}
+
+id: 1796736506327-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"脑子"}
+
+id: 1796736506340-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"里的"}
+
+id: 1796736506344-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"旋律"}
+
+id: 1796736506352-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"一路"}
+
+id: 1796736506355-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"做成"}
+
+id: 1796736506359-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"能"}
+
+id: 1796736506364-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"发布"}
+
+id: 1796736506376-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"的作品"}
+
+id: 1796736506379-0
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_57a6689cfec643fbb519e089d60e76c0","delta":"。"}
+
+id: 1796736506997-0
+data: {"type":"TEXT_MESSAGE_END","messageId":"msg_57a6689cfec643fbb519e089d60e76c0"}
+
+id: 1796736507001-0
+data: {"type":"CUSTOM","name":"musicbuddy.run_billing_summary","value":{"schemaVersion":1,"runId":"run-ca45f15ee90040b8a7047016c3ae042a","status":"settled","chargedPoints":2,"frozenPoints":0,"breakdown":{"agentModelPoints":2,"toolModelPoints":0,"toolPoints":0},"updatedAt":1796736506915}}
+
+id: 1796736507010-0
+data: {"type":"CUSTOM","name":"session_title_generated","value":{"threadId":"e6cfbf7e-c1ba-460d-b0b8-cfd01674d1b6","title":"助手自我介绍"}}
+
+id: 1796736507011-0
+data: {"type":"CUSTOM","name":"context_usage_updated","value":{"threadId":"e6cfbf7e-c1ba-460d-b0b8-cfd01674d1b6","usedInputTokens":26065,"contextWindowTokens":1048576,"revision":1}}
+
+id: 1796736507013-0
+data: {"type":"RUN_FINISHED","timestamp":1796736507018,"threadId":"e6cfbf7e-c1ba-460d-b0b8-cfd01674d1b6","runId":"run-ca45f15ee90040b8a7047016c3ae042a"}
+

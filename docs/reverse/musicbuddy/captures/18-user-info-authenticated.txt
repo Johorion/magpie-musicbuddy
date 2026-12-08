@@ -1,0 +1,2 @@
+=== GET /openapi/musicbuddy/user/info (authenticated; server already masks phone) ===
+{"traceId":"5abf4f80a9b228420630dff0eedcbb7e","code":"0","data":{"accountId":5491211,"blacklisted":false,"hasLogo":false,"userStatus":50,"phone":"+86*<masked>","displayName":"M_934697","featureKeys":["MUSICBUDDY_ACCESS"],"phoneBound":true},"message":"请求成功"}

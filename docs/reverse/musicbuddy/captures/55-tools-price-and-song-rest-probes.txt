@@ -1,0 +1,70 @@
+# 55 - music 类模型相关只读接口实测（2026-12-08）
+- 已登录，token 已脱敏；token 长度 315，只进进程内存。
+- 目的：拿 generate_song 计价、确认 song REST 接口可用性、确认 generation-status 的请求方式与错误形态。
+- 余额：开始时 9740（50-54 的 chat 实测已花 56 点）。本轮全部只读，余额不变。
+- 重要更正：路径必须写成 /openapi/musicbuddy + /ai/song/*；若重复写 /openapi/musicbuddy 会命中网关的禁用路由，返回 090013「该接口禁用」。
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/tools/price?toolCode=generate_song
+HTTP 200 content-type=application/json
+{"code":"0","message":"success","data":{"toolCode":"generate_song","originalPoints":null,"points":300.0,"pricingSource":"PRICE_RULE","itemCode":"generate_song","reason":"命中人群Tool规则价"},"requestId":"75e6b506-a28f-435e-9564-37197e75a0c9","traceId":"8ee317f9ebcda43a17a22ec09e348794"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/tools/price?toolCode=regenerate_song
+HTTP 200 content-type=application/json
+{"code":"0","message":"success","data":{"toolCode":"regenerate_song","originalPoints":null,"points":300.0,"pricingSource":"PRICE_RULE","itemCode":"generate_song","reason":"命中人群Tool规则价"},"requestId":"a440f046-5405-40b8-8127-84a630d0486c","traceId":"6286e7c812b5484ce9856dee236ff0cb"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/tools/price?toolCode=extend_song
+HTTP 200 content-type=application/json
+{"code":"0","message":"success","data":{"toolCode":"extend_song","originalPoints":null,"points":120.0,"pricingSource":"PRICE_RULE","itemCode":"extend_song","reason":"命中人群Tool规则价"},"requestId":"928648e1-ab63-429a-81eb-15addf8ff6af","traceId":"5c14f4bab1d33c84598ebe50541979bf"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/tools/price?toolCode=download_audio
+HTTP 200 content-type=application/json
+{"code":"0","message":"success","data":{"toolCode":"download_audio","originalPoints":null,"points":4800.0,"pricingSource":"PRICE_RULE","itemCode":"download_audio","reason":"命中人群Tool规则价"},"requestId":"74071a9f-79b4-4e0f-a81c-bccd79652754","traceId":"e37e2e07c6b350eb17e64537c004b292"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/tools/price?toolCode=create_timbre
+HTTP 200 content-type=application/json
+{"code":"0","message":"success","data":{"toolCode":"create_timbre","originalPoints":null,"points":600.0,"pricingSource":"PRICE_RULE","itemCode":"create_timbre","reason":"命中人群Tool规则价"},"requestId":"3a76a267-e32b-43b2-a919-898e24ce9e27","traceId":"471ffc54e286b397af6caaeb9acf0827"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/tools/price?toolCode=master_audio
+HTTP 200 content-type=application/json
+{"code":"0","message":"success","data":{"toolCode":"master_audio","originalPoints":null,"points":0,"pricingSource":"TOOL_FALLBACK","itemCode":"master_audio","reason":"TOOL_DEFAULT_FREE: 未配置Tool价格，按0积分执行；TOOL_UNCONFIGURED: 命中人群未配置该Tool"},"requestId":"37fff9b7-8c06-4ac7-a168-a3c9901808d2","traceId":"55f2b8d26b356d096472d941aac9463d"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/tools/price?toolCode=mureka_9.5
+HTTP 200 content-type=application/json
+{"code":"0","message":"success","data":{"toolCode":"mureka_9.5","originalPoints":null,"points":0,"pricingSource":"TOOL_FALLBACK","itemCode":"mureka_9.5","reason":"TOOL_DEFAULT_FREE: 未配置Tool价格，按0积分执行；TOOL_UNCONFIGURED: 命中人群未配置该Tool"},"requestId":"ad1e4e83-3748-49b7-adb8-56b46d92f14c","traceId":"abb17c8c06b776e19b5141763d574810"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/ai/song/pageWorks?pageNum=1&pageSize=3
+HTTP 200 content-type=application/json
+{"traceId":"602f9e2237b9f54c32a622e8cc321fe7","code":"0","data":{"pageNo":1,"pageSize":3,"totalCount":0,"content":[]},"message":"请求成功"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/ai/song/batchGetGeneratingTasks
+HTTP 200 content-type=application/json
+{"traceId":"60433922014131889a2cbaa6fd710b38","code":"0","data":{"tasks":[]},"message":"请求成功"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/ai/song/checkGenerationAdmission
+HTTP 200 content-type=application/json
+{"traceId":"61621db4f7cbb6e26c1a2327ba906786","code":"0","data":{"limitEnabled":true,"reason":"","maxConcurrentTasks":2,"currentTaskCount":0,"canSubmit":true},"message":"请求成功"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/ai/song/creation-config
+HTTP 200 content-type=application/json
+{"traceId":"e211fc13113f0f87d9bc68170fe2798d","code":"010001","message":"must not be blank"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/ai/song/creation-config?songId=1
+HTTP 200 content-type=application/json
+{"traceId":"d86958bc0c3ddb2580c4fc3d79e9c65e","code":"010001","message":"歌曲不存在"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/ai/song/task/result?taskId=0
+HTTP 200 content-type=application/json
+{"traceId":"2057f6001561269d957d4fa0f6044337","code":"0","message":"请求成功"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/song-load-status
+HTTP 200 content-type=application/json
+{"code":"090013","message":"该接口禁用","traceId":"00000000000000000000000000000000","success":false,"msg":"该接口禁用"}
+
+GET https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/generation-status
+HTTP 200 content-type=application/json
+{"code":"090013","message":"该接口禁用","traceId":"00000000000000000000000000000000","success":false,"msg":"该接口禁用"}
+
+POST https://www.musicbuddy.cn/openapi/musicbuddy/api/agui/generation-status
+body: {"task_id":"0","threadId":"0","state":{}}
+HTTP 200 content-type=application/json
+{"ok":false,"trace_id":"e1594b1e4a1337f7cfe4957fb952f3ba","generation_task":null,"error":{"type":"invalid_response","message":"作歌任务服务成功响应中缺少 data 对象"},"traceId":"e1594b1e4a1337f7cfe4957fb952f3ba"}

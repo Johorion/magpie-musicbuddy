@@ -1,0 +1,33 @@
+# 42 - Agent 自带服务端工具表（询问模型列出可用工具名）
+- captured 2026-12-08 (authenticated, token redacted)
+- 同一 /api/agui/chat 通道；证明 Agent 只暴露自己的服务端工具，宿主提供的工具名不在其中。
+
+## 结果
+HTTP 200  chargedPoints=3
+事件计数: {"RUN_STARTED":1,"CUSTOM":3,"TEXT_MESSAGE_START":1,"REASONING_MESSAGE_START":1,"REASONING_MESSAGE_CONTENT":173,"REASONING_MESSAGE_END":1,"TEXT_MESSAGE_CONTENT":124,"TEXT_MESSAGE_END":1,"RUN_FINISHED":1}
+
+## 模型回答（TEXT_MESSAGE_CONTENT 拼接）
+可用工具名如下：
+
+- skill_load
+- skill_list_docs
+- skill_select_docs
+- task_create
+- task_update
+- task_get
+- task_list
+- plan_sync
+- prepare_song_content
+- get_generation_status
+- get_items
+- get_song_edit_source
+- analyze_asset
+- infer_audio_style_prompt
+- ask_questionnaire
+- render_component
+- accept_user_style_prompt
+- prepare_style_prompt
+- list_timbres
+- memory_read
+- memory_manage
+- memory_command

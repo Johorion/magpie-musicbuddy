@@ -1,0 +1,15 @@
+# GET https://www.musicbuddy.cn/openapi/musicbuddy/api/referral/invitees?campaignKey=musicbuddy-msl&pageSize=100
+# Headers: tme-header-token: <omitted>
+# HTTP 200
+
+{
+  "code": "0",
+  "message": "success",
+  "data": {
+    "items": [],
+    "nextAfterId": null,
+    "hasMore": false
+  },
+  "requestId": "3432fea2-92d7-4229-a176-de206dda70b5",
+  "traceId": "7e307cf38b018cf0cb1d6f70edc25c85"
+}

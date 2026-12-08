@@ -1,0 +1,36 @@
+# 60 - 积分流水里的发放记录（真实，2026-12-09）
+- token 只进进程内存；本文件不含 token、不含完整手机号。
+- 目的：确认首登、邀请、每日登录三类奖励是否真实到账。
+- 请求：GET https://www.musicbuddy.cn/openapi/musicbuddy/api/points/consumptions?pageNo=N&pageSize=50（翻页到 total）
+- 账号 A：M_934697 / accountId 5491211；账号 B：M_469465 / accountId 5491867
+
+## 账号 A（共 141 条）
+GRANT 只有 2 条：
+2026-12-08 21:04:12  +10000  首次登录MusicBuddy赠送
+2026-12-09 07:33:57  +1000   MusicBuddy码上见-活动激励
+其他 139 条全部 DEDUCTION，标题分布：
+115  DeepSeek V4.1 Flash · 模型调用
+  9  风格词生成 · 模型调用
+  6  歌词创作 · 歌词创作
+  3  生成歌曲
+  2  GLM-5.3 · 模型调用
+  1  歌词生成 · 模型调用
+  1  kimi-k3.1 pro · 模型调用
+  1  Kimi-K2.8 Preview · 模型调用
+  1  GLM-5.3 Flash · 模型调用
+不存在「每日登录MusicBuddy赠送」记录。
+
+## 账号 B（共 3 条）
+2026-12-09 07:33:57  +10000  首次登录MusicBuddy赠送
+2026-12-09 07:33:57  +1000   MusicBuddy码上见-活动激励
+2026-12-09 07:35:05  -2      DeepSeek V4.1 Flash · 模型调用
+
+## 结论
+- 首次登录奖励在「首次登录那一刻」自动入账，与 reward-rules 的 FIRST_LOGIN 一致；无任何领取请求。
+- 被邀请人绑定邀请码后，邀请人与被邀请人各自动入账 1000，时间戳与绑定时间同秒。
+- 两个账号均查不到每日登录发放记录（账号 A 跨 12-08 / 12-09 两天，但只有一次登录事件）。
+
+## 余额
+GET /api/points/current
+账号 A: {"availablePoints":9633,"frozenPoints":0,"totalPoints":9633,"productId":null}
+账号 B: {"availablePoints":10998,"frozenPoints":0,"totalPoints":10998,"productId":null}

@@ -1,0 +1,23 @@
+# 2x-A1 输出长度参数对照（body 顶层 max_tokens / max_completion_tokens）
+# 时间 2026-12-08，模型 ds-v4.1-flash-official，prompt=请详细解释量子纠缠，至少 800 字
+# 结论：两个参数都被忽略，输出是完整长文，不是 8 token 的截断
+# 请求体模板（其余字段与 protocol.md §3.3.1 一致）：
+PUT {"threadId":"<session.id>","runId":"run-<uuid>","state":{"model_id":"ds-v4.1-flash-official"},
+     "messages":[{"id":"m1","role":"user","content":"..."}],"tools":[],"context":[],
+     "forwardedProps":{},"max_tokens":8}
+
+=== max_tokens_8  extra={"max_tokens": 8}
+HTTP 200  elapsed 22.84s  TEXT_MESSAGE_CONTENT 事件 1122 个  reasoning 2571 字符  RUN_FINISHED=True  chargedPoints=2
+拼接输出字符数：1942
+事件序列：RUN_STARTED CUSTOM:musicbuddy.assistant_reply TEXT_MESSAGE_START REASONING_MESSAGE_START REASONING_MESSAGE_CONTENTx1460 REASONING_MESSAGE_END TEXT_MESSAGE_CONTENTx1122 TEXT_MESSAGE_END CUSTOM:musicbuddy.run_billing_summary CUSTOM:session_title_generated CUSTOM:context_usage_updated RUN_FINISHED
+输出开头：量子纠缠是量子力学里最核心、也最容易被说玄的现象之一。我按“是什么、和经典关联差在哪、实验凭什么确认、常见误解、有什么用、还剩下什么问题”这几层给你讲清楚。 /  / **一、它到底是什么** /  / 简单定义：两个或多个量子系统构成的整体状态，无法拆成
+输出结尾：目前都能和所有实验相符，没有实验能区分它们。真正未解的问题还在别处——量子与经典的边界在哪、如何与引力统一、纠缠能在多大的尺度上维持。 /  / 一句话收尾：纠缠之所以显得反直觉，不是理论故意写得离奇，而是实验数据一次次把更符合直觉的解释排除掉了。
+
+=== max_completion_tokens_8  extra={"max_completion_tokens": 8}
+HTTP 200  elapsed 11.18s  TEXT_MESSAGE_CONTENT 事件 717 个  reasoning 1455 字符  RUN_FINISHED=True  chargedPoints=3
+拼接输出字符数：1211
+事件序列：RUN_STARTED CUSTOM:musicbuddy.assistant_reply TEXT_MESSAGE_START REASONING_MESSAGE_START REASONING_MESSAGE_CONTENTx407 REASONING_MESSAGE_END TEXT_MESSAGE_CONTENTx717 TEXT_MESSAGE_END CUSTOM:musicbuddy.run_billing_summary CUSTOM:session_title_generated CUSTOM:context_usage_updated RUN_FINISHED
+输出开头：量子纠缠是量子力学里最反直觉、也最核心的概念之一。简单说：当两个或多个量子系统相互作用后，它们会形成一个整体，此后你无法再单独描述其中任何一个粒子的状态，只能描述整个系统。这种“整体不可分割”的关系，就是纠缠。 /  / 要理解纠缠，先得理解叠加态
+输出结尾：是预先确定的。物理学界至今仍在争论该怎么理解这件事，但没有人再怀疑纠缠本身的真实性——它是被反复验证过的、自然界的基本结构。 /  / 如果你对某一块想再往深走，比如贝尔不等式的推导、退相干的机制，或者纠缠在量子计算里到底怎么用，我可以单独展开讲。
+
+# 首轮跑（同日早前两次，参数相同）：max_tokens=8 -> 1060 字符 / 604 事件；max_completion_tokens=8 -> 1755 字符 / 1026 事件；均 chargedPoints=1

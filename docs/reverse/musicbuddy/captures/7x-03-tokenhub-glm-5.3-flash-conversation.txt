@@ -1,0 +1,27 @@
+# 7x - tokenhub-glm-5.3-flash-conversation 图片输入 / 客户端工具 实测
+- captured 2026-12-08T23:59:54.690Z (authenticated, token redacted)
+- 通道 POST /openapi/musicbuddy/api/agui/chat（AG-UI SSE），每次先 POST /api/agui/sessions/create 取 threadId
+- 图片为 64x64 纯红 PNG（RGB 255,0,0），base64 内联；提示「这张图是什么颜色？只回答颜色词」
+
+## A. 图片输入（image part）
+- part 形状：image
+- HTTP：400（JSON 错误）
+- 错误原文：{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"ecde62f98e84e29885241baa8b8be411"}
+- traceId：ecde62f98e84e29885241baa8b8be411
+
+## A2. 图片输入（binary part 兜底）
+- part 形状：binary
+- HTTP：400（JSON 错误）
+- 错误原文：{"ok":false,"error":{"type":"invalid_request","message":"当前用户消息 content 必须是非空字符串"},"traceId":"35bffcb3bf51d2af140ddd3f45ed356d"}
+- traceId：35bffcb3bf51d2af140ddd3f45ed356d
+
+## B. 客户端工具（tools 注入 get_server_time）
+- part 形状：tool
+- HTTP：200（SSE 流）
+- 耗时：5.40s
+- 事件计数：{"RUN_STARTED":1,"CUSTOM":4,"TEXT_MESSAGE_START":1,"REASONING_MESSAGE_START":1,"REASONING_MESSAGE_CONTENT":28,"REASONING_MESSAGE_END":1,"TEXT_MESSAGE_CONTENT":59,"TEXT_MESSAGE_END":1,"RUN_FINISHED":1}
+- TEXT_MESSAGE_CONTENT：有；REASONING_MESSAGE_CONTENT 字符数 95
+- TOOL_CALL_* 事件：无
+- CUSTOM 事件名：musicbuddy.assistant_reply, musicbuddy.run_billing_summary, session_title_generated, context_usage_updated
+- chargedPoints：5
+- 回复原文：我没有名为 get_server_time 的工具，不过根据当前环境的服务端时间上下文，现在是 2026 年 12 月 9 日（星期三）上午 07:59，时区为 Asia/Shanghai（UTC+08:00）。 ⏎  ⏎ 需要我帮你做点别的吗？

@@ -1,0 +1,5 @@
+=== POST /openapi/musicbuddy/api/agui/sessions/create  body {"state":{}} ===
+{"ok":true,"session":{"id":"8efaef8c-4a1f-4df3-a795-7b060931f16b"},"traceId":"c720ffce5e3d3a8dfc6ec1dc41d80c2f"}
+
+=== POST same with state.agent_id=default (validation) ===
+{"ok":false,"error":{"type":"invalid_request","message":"state.agent_id 仅支持：daw、music、mv"},"traceId":"a77f5f3d78081a913092d1e0d74a5793"}
