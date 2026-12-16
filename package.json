@@ -1,6 +1,6 @@
 {
   "name": "@johorion/magpie-musicbuddy",
-  "version": "0.3.11",
+  "version": "0.3.12",
   "description": "Magpie provider for MusicBuddy (Tencent Music) over pure HTTP: browser sign-in, AG-UI SSE chat, model catalog and credit usage.",
   "type": "module",
   "main": "./index.mjs",
@@ -8,9 +8,6 @@
   "files": [
     "index.mjs",
     "src",
-    "tests",
-    "scripts",
-    "docs",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -53,12 +50,6 @@
             "label": "邀请活动",
             "description": "登录后自动填写邀请码：第一个账号用内置邀请码，之后用前一个账号的邀请码，达到上限自动换下一个",
             "default": true
-          },
-          {
-            "key": "suppress-persona",
-            "label": "压制上游音乐人格",
-            "description": "问候/身份本地回答，并对非音乐请求的回复清洗掉 MusicBuddy 人格与歌词；用户聊音乐时放行。默认开启。",
-            "default": true
           }
         ],
         "subscription": {
@@ -75,9 +66,5 @@
         }
       }
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Johorion/magpie-musicbuddy.git"
   }
 }

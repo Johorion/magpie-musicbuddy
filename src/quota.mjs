@@ -1,4 +1,3 @@
-import { FREE_PLAN_NAME } from "./manifest.mjs"
 import { readReferralOverview } from "./invite.mjs"
 import { ENDPOINTS, requestJson, sanitizeText } from "./http.mjs"
 
@@ -44,12 +43,11 @@ function asArray(value) {
   return Array.isArray(value) ? value : []
 }
 
-function creditText(value) {
-  return String(Number(value) || 0)
-}
-
-function numericText(value) {
-  return (Number(value) || 0).toLocaleString("en-US")
+function numericFieldOf(value) {
+  if (value === undefined || value === null) return undefined
+  if (typeof value === "string" && value.trim() === "") return undefined
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : undefined
 }
 
 async function readInviteState({ token, signal, fetchImpl }) {
@@ -71,21 +69,23 @@ function inviteWindowOf(state) {
 }
 
 export function pointsWindows(points, expirations, invite) {
-  const available = Number(points?.availablePoints) || 0
-  const frozen = Number(points?.frozenPoints) || 0
+  const available = numericFieldOf(points?.availablePoints)
   const windows = [
-    { name: "积分", display: numericText(available) },
+    available === undefined
+      ? { name: CREDIT_UNIT, unit: CREDIT_UNIT, display: "未提供额度数据" }
+      : { name: CREDIT_UNIT, balance: available, unit: CREDIT_UNIT, balanceText: String(available) },
   ]
+  const frozen = numericFieldOf(points?.frozenPoints)
   if (frozen > 0) {
-    windows.push({ name: "冻结", display: numericText(frozen) })
+    windows.push({ name: "冻结", aside: true, display: String(frozen) })
   }
-  const expiring = Number(expirations?.totalExpiringPoints) || 0
+  const expiring = numericFieldOf(expirations?.totalExpiringPoints)
   if (expiring > 0) {
-    const days = Number(expirations?.windowDays) || 0
+    const days = numericFieldOf(expirations?.windowDays)
     windows.push({
       name: "即将过期",
       aside: true,
-      display: `${days ? `${days} 天内过期` : "即将过期"} ${creditText(expiring)} ${CREDIT_UNIT}`,
+      display: days > 0 ? `${days} 天内 ${expiring} ${CREDIT_UNIT}` : `${expiring} ${CREDIT_UNIT}`,
     })
   }
   const inviteWindow = inviteWindowOf(invite)
@@ -95,7 +95,7 @@ export function pointsWindows(points, expirations, invite) {
 
 export async function resolvePlanName({ token, productId, signal, fetchImpl = fetch } = {}) {
   const id = String(productId ?? "").trim()
-  if (!id || id === "null" || id === "undefined") return FREE_PLAN_NAME
+  if (!id || id === "null" || id === "undefined") return undefined
   if (PLAN_NAME_CACHE.has(id)) return PLAN_NAME_CACHE.get(id)
   let answered = false
   for (const transactionType of PLAN_TRANSACTION_TYPES) {
@@ -114,8 +114,8 @@ export async function resolvePlanName({ token, productId, signal, fetchImpl = fe
     }
   }
   if (!answered) return undefined
-  PLAN_NAME_CACHE.set(id, FREE_PLAN_NAME)
-  return FREE_PLAN_NAME
+  PLAN_NAME_CACHE.set(id, undefined)
+  return undefined
 }
 
 export async function readUsage({ token, signal, fetchImpl = fetch, prefetchedAccount, includeInvite = false } = {}) {

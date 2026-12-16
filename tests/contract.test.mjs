@@ -33,7 +33,7 @@ test("清单字段齐全", () => {
   assert.ok(manifest.magpie.icon.startsWith("data:image/"))
   assert.ok(manifest.magpie.icon.length <= 1_048_576)
   assert.equal(manifest.type, "module")
-  assert.equal(manifest.version, "0.3.11")
+  assert.equal(manifest.version, "0.3.12")
   assert.equal(manifest.magpie.name, "MusicBuddy")
   assert.equal(provider.name, "MusicBuddy")
   assert.deepEqual(provider.subscription.plans, ["免费版"])
@@ -98,14 +98,11 @@ test("登录只有一个中性的浏览器登录", async () => {
 test("邀请活动选项与内置邀请码来自清单", async () => {
   const plugin = await MusicBuddyPlugin()
   const options = plugin.auth.options
-  assert.equal(options.length, 2)
+  assert.equal(options.length, 1)
   const invite = options.find((option) => option.key === "invite")
   assert.equal(invite.label, "邀请活动")
   assert.equal(invite.default, true)
   assert.match(invite.description, /内置邀请码/)
-  const persona = options.find((option) => option.key === "suppress-persona")
-  assert.equal(persona.default, true)
-  assert.match(persona.label, /人格/)
   assert.equal(provider.inviteCode, "7WGAX9")
   assert.equal(provider.inviteCampaignKey, "musicbuddy-msl")
 })
@@ -207,7 +204,7 @@ test("usage 把宿主 signal 传给额度请求", async () => {
   try {
     const plugin = await MusicBuddyPlugin()
     const usage = await plugin.auth.usage(async () => ({ access: JSON.stringify({ token: "fake-token" }) }), {}, { signal: controller.signal })
-    assert.equal(usage.plan, "免费版")
+    assert.equal("plan" in usage, false)
     assert.equal(usage.user, "M_934697")
     assert.equal(received.length, 5)
     assert.equal(received.every(Boolean), true)

@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto"
-import { ENDPOINTS, ERROR_TEXT, failureFromPayload, isSuccessEnvelope, jsonResponse, parseJsonText, requestJson, requestStream, responseForError, sanitizeText, upstreamError } from "./http.mjs"
+import { ENDPOINTS, ERROR_TEXT, errorFromHttpResponse, failureFromPayload, isSuccessEnvelope, jsonResponse, parseJsonText, requestJson, requestStream, responseForError, sanitizeText, upstreamError } from "./http.mjs"
 import { audioOnlyChatError, isAudioOnlyModel } from "./models.mjs"
-import { localAnswerFor, isMusicRequest, sanitizePersonaText, createPersonaSanitizer, LOCAL_ANSWERS } from "./persona.mjs"
 
 const ROLE_MAP = Object.freeze({ system: "system", developer: "system", assistant: "assistant", user: "user" })
 export const TEXT_EVENT = "TEXT_MESSAGE_CONTENT"
@@ -208,12 +207,13 @@ export async function openRun({ token, threadId, modelId, messages, signal, fetc
   const contentType = String(response.headers.get("content-type") ?? "")
   if (response.ok && contentType.includes(EVENT_STREAM)) return response
   const raw = await response.text()
+  if (!response.ok) throw errorFromHttpResponse(response, raw)
   const payload = parseJsonText(raw)
   if (payload) {
-    if (isSuccessEnvelope(payload) && response.ok) throw upstreamError(502, ERROR_TEXT.streamInterrupted, { code: "stream_missing" })
+    if (isSuccessEnvelope(payload)) throw upstreamError(502, ERROR_TEXT.streamInterrupted, { code: "stream_missing" })
     throw failureFromPayload(payload, response.status)
   }
-  throw upstreamError(response.ok ? 502 : response.status, ERROR_TEXT.upstreamFailed, { code: "invalid_body" })
+  throw upstreamError(502, ERROR_TEXT.upstreamFailed, { code: "invalid_body" })
 }
 
 export async function pumpEventStream({ response, signal, push, isDone }) {
@@ -377,7 +377,7 @@ function errorFrame(error) {
   return `data: ${JSON.stringify(payload)}\n\n`
 }
 
-export async function handleChatCompletion({ token, body, signal, fetchImpl = fetch, personaGuard = false } = {}) {
+export async function handleChatCompletion({ token, body, signal, fetchImpl = fetch } = {}) {
   if (!token) return responseForError(upstreamError(401, ERROR_TEXT.signInMissing, { signIn: "expired" }))
   let messages
   try {
@@ -389,30 +389,6 @@ export async function handleChatCompletion({ token, body, signal, fetchImpl = fe
   const modelId = String(body?.model ?? "").trim()
   if (isAudioOnlyModel(modelId)) return responseForError(audioOnlyChatError())
 
-  // 人格抑制：非音乐请求里，问候/身份本地直答；输出再按句清洗掉音乐人格与歌词
-  const guardActive = personaGuard && !isMusicRequest(body?.messages)
-  if (guardActive) {
-    const local = localAnswerFor(body?.messages)
-    if (local) {
-      const id = `chatcmpl-${randomUUID()}`
-      if (body?.stream !== true) {
-        return jsonResponse({
-          id,
-          object: "chat.completion",
-          created: Math.floor(Date.now() / 1000),
-          model: modelId,
-          choices: [{ index: 0, message: { role: "assistant", content: local }, finish_reason: "stop" }],
-        })
-      }
-      const payload = chunkFrame(id, modelId, { role: "assistant", content: local }) +
-        chunkFrame(id, modelId, {}, "stop") + DONE_FRAME
-      return new Response(payload, {
-        status: 200,
-        headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache" },
-      })
-    }
-  }
-
   let response
   try {
     ;({ response } = await openRunWithSession({ token, modelId, messages, signal, fetchImpl }))
@@ -423,17 +399,12 @@ export async function handleChatCompletion({ token, body, signal, fetchImpl = fe
   if (body?.stream !== true) {
     try {
       const result = await consumeRun({ response, signal })
-      let content = result.text
-      if (guardActive) {
-        content = sanitizePersonaText(content)
-        if (!content.trim()) content = LOCAL_ANSWERS.filtered
-      }
       return jsonResponse({
         id: `chatcmpl-${randomUUID()}`,
         object: "chat.completion",
         created: Math.floor(Date.now() / 1000),
         model: modelId,
-        choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }],
+        choices: [{ index: 0, message: { role: "assistant", content: result.text }, finish_reason: "stop" }],
       })
     } catch (error) {
       return responseForError(error)
@@ -451,7 +422,6 @@ export async function handleChatCompletion({ token, body, signal, fetchImpl = fe
 
   const stream = new ReadableStream({
     async start(controller) {
-      const sanitizer = guardActive ? createPersonaSanitizer() : null
       const push = (frame) => {
         try {
           controller.enqueue(encoder.encode(frame))
@@ -462,16 +432,9 @@ export async function handleChatCompletion({ token, body, signal, fetchImpl = fe
         const result = await consumeRun({
           response,
           signal: upstreamController.signal,
-          onText: (delta) => {
-            const out = sanitizer ? sanitizer.push(delta) : delta
-            if (out) push(chunkFrame(completionId, modelId, { content: out }))
-          },
+          onText: (delta) => push(chunkFrame(completionId, modelId, { content: delta })),
           onReasoning: (delta) => push(chunkFrame(completionId, modelId, { reasoning_content: delta })),
         })
-        if (sanitizer) {
-          const tail = sanitizer.finish()
-          if (tail) push(chunkFrame(completionId, modelId, { content: tail }))
-        }
         push(chunkFrame(completionId, modelId, {}, "stop"))
         push(DONE_FRAME)
       } catch (error) {

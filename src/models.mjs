@@ -64,13 +64,17 @@ function textModelEntry({ id, name, rate, tag }) {
     id,
     name,
     api: { id, url: PROVIDER_API, npm: SDK },
+    modalities: { input: ["text"], output: ["text"] },
+    tool_call: false,
+    reasoning: true,
+    attachment: false,
     limit: { context: CONTEXT_TOKENS, output: OUTPUT_TOKENS },
     capabilities: {
       reasoning: true,
       toolcall: false,
       attachment: false,
-      input: { text: true, image: false },
-      output: { text: true },
+      input: { text: true, image: false, audio: false, video: false, pdf: false },
+      output: { text: true, image: false, audio: false, video: false, pdf: false },
     },
   }, rate, tag)
 }
@@ -81,12 +85,15 @@ function audioModelEntry({ id, name, rate }) {
     name,
     api: { id, url: PROVIDER_API, npm: SDK },
     modalities: { input: ["text"], output: ["audio"] },
+    tool_call: false,
+    reasoning: false,
+    attachment: false,
     capabilities: {
       reasoning: false,
       toolcall: false,
       attachment: false,
-      input: { text: true, image: false },
-      output: { audio: true, text: false },
+      input: { text: true, image: false, audio: false, video: false, pdf: false },
+      output: { audio: true, text: false, image: false, video: false, pdf: false },
     },
   }, rate, MUSIC_PRICE_TAG)
 }

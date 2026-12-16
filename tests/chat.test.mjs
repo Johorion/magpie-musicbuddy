@@ -219,7 +219,7 @@ test("090037 与 unknown_session 共用同一重试预算，不出现第 3 次�
   assert.equal(sessionCount, 2)
   assert.equal(chatCount, 1)
   const payload = await response.json()
-  assert.match(payload.error.message, /会话不存在或已过期/)
+  assert.match(payload.error.message, /会话不存在/)
 })
 
 test("预算用尽时按第 2 次失败的类型映射：第 2 次 chat 090037 返回 503", async () => {
@@ -276,7 +276,7 @@ test("会话创建失败按状态码返回", async () => {
   assert.equal(sessionCount, 1)
   assert.equal(response.headers.get("x-magpie-sign-in"), "expired")
   const payload = await response.json()
-  assert.match(payload.error.message, /登录已失效/)
+  assert.equal(payload.error.message, "数据异常")
 })
 
 test("积分不足转 402 且不标记登录失效", async () => {
@@ -287,6 +287,7 @@ test("积分不足转 402 且不标记登录失效", async () => {
   const response = await handleChatCompletion({ token: "fake-token", body: { ...captureBody(), stream: true } })
   assert.equal(response.status, 402)
   assert.equal(response.headers.get("x-magpie-sign-in"), "kept")
+  assert.equal((await response.json()).error.message, "积分不足，请充值")
 })
 
 test("上游 429 原样透传", async () => {
@@ -575,4 +576,49 @@ test("复用失败后释放 in-flight，下一轮仍复用同一 threadId", asyn
   assert.equal(sessions.length, 1)
   assert.equal(chats[chats.length - 1].threadId, "thread-1")
   assert.equal(chats[chats.length - 1].messages.length, 3)
+})
+
+test("非 2xx 原状态、原正文、content-type 与 Retry-After 透传，401/402 头按证据", async () => {
+  const cases = [
+    { status: 401, body: "unauthorized", type: "text/plain", signIn: undefined },
+    { status: 401, body: '{"code":"090001","message":"数据异常"}', type: "application/json", signIn: "expired" },
+    { status: 402, body: '{"code":"PAY","message":"需要积分"}', type: "application/json", signIn: "kept" },
+    { status: 403, body: '{"code":"090001","message":"数据异常"}', type: "application/json", signIn: undefined },
+    { status: 404, body: '{"ok":false,"error":{"type":"unknown_session","message":"会话不存在"}}', type: "application/json", signIn: undefined },
+    { status: 429, body: '{"message":"too many"}', type: "application/json", signIn: undefined, retryAfter: "9" },
+    { status: 502, body: "<html>bad gateway</html>", type: "text/html", signIn: undefined },
+  ]
+  for (const item of cases) {
+    restoreFetch = installFetch(routeFetch([
+      ["/sessions/create", () => jsonResponse({ ok: true, session: { id: "thread-1" } })],
+      ["/api/agui/chat", () => new Response(item.body, {
+        status: item.status,
+        headers: { "content-type": item.type, ...(item.retryAfter ? { "retry-after": item.retryAfter } : {}) },
+      })],
+    ]))
+    const response = await handleChatCompletion({ token: "fake-token", body: { ...captureBody(), stream: true } })
+    assert.equal(response.status, item.status)
+    assert.equal(await response.text(), item.body)
+    assert.equal(response.headers.get("content-type"), item.type)
+    assert.equal(response.headers.get("x-magpie-sign-in"), item.signIn ?? null)
+    assert.equal(response.headers.get("retry-after"), item.retryAfter ?? null)
+  }
+})
+
+test("200 业务错误按语义转码并保留上游 message 原文", async () => {
+  const cases = [
+    { payload: { code: "010001", message: "请求参数不能为空" }, status: 400, signIn: undefined },
+    { payload: { code: "100010", message: "数据异常" }, status: 401, signIn: "expired" },
+    { payload: { code: "090037", message: "网关路由超时" }, status: 503, signIn: undefined },
+  ]
+  for (const item of cases) {
+    restoreFetch = installFetch(routeFetch([
+      ["/sessions/create", () => jsonResponse(item.payload)],
+    ]))
+    const response = await handleChatCompletion({ token: "fake-token", body: { ...captureBody(), stream: true } })
+    assert.equal(response.status, item.status)
+    assert.equal(response.headers.get("x-magpie-sign-in"), item.signIn ?? null)
+    const payload = await response.json()
+    assert.equal(payload.error.message, item.payload.message)
+  }
 })

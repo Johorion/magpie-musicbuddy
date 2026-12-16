@@ -23,23 +23,37 @@ function routeFetch(routes) {
   }
 }
 
-test("余额窗口只给 name 与数字：不给 balance（宿主会加「剩余」前缀）", () => {
+test("余额窗口给 balance + unit + balanceText：显示不带「剩余」前缀", () => {
   const windows = pointsWindows(POINTS_WITH_MATCHING_TOTAL)
   assert.equal(windows.length, 1)
   const main = windows[0]
   assert.equal(main.name, "积分")
-  assert.equal(main.balance, undefined)
-  assert.equal(main.display, "9,911")
-  assert.equal(/^[\d,]+$/.test(main.display), true)
+  assert.equal(main.balance, 9911)
+  assert.equal(main.unit, "积分")
+  assert.equal(main.balanceText, "9911")
+  assert.equal(/^\d+$/.test(main.balanceText), true)
   assert.equal(main.limit, undefined)
   assert.equal(main.amount, undefined)
   assert.equal(main.used, undefined)
+})
+
+test("余额字段缺失时给文字窗口，不按 0 处理", () => {
+  for (const points of [{}, { availablePoints: null }, { availablePoints: undefined }, { availablePoints: "" }]) {
+    const windows = pointsWindows(points)
+    assert.equal(windows.length, 1)
+    assert.equal(windows[0].name, "积分")
+    assert.equal(windows[0].unit, "积分")
+    assert.equal(windows[0].balance, undefined)
+    assert.equal(windows[0].balanceText, undefined)
+    assert.equal(windows[0].display, "未提供额度数据")
+  }
 })
 
 test("冻结积分单独成窗口，不伪造总量", () => {
   const windows = pointsWindows({ availablePoints: 100, frozenPoints: 40, totalPoints: 140, productId: null })
   assert.equal(windows.length, 2)
   assert.equal(windows[1].name, "冻结")
+  assert.equal(windows[1].aside, true)
   assert.equal(windows[1].balance, undefined)
   assert.equal(windows[1].limit, undefined)
   assert.equal(windows[1].display, "40")
@@ -52,7 +66,12 @@ test("即将过期只做 aside 窗口", () => {
   assert.equal(windows[1].name, "即将过期")
   assert.equal(windows[1].aside, true)
   assert.equal(windows[1].balance, undefined)
-  assert.equal(windows[1].display, "31 天内过期 200 积分")
+  assert.equal(windows[1].display, "31 天内 200 积分")
+})
+
+test("过期窗口没有天数时只写数量", () => {
+  const windows = pointsWindows(POINTS_WITH_MATCHING_TOTAL, { totalExpiringPoints: 200, items: [] })
+  assert.equal(windows[1].display, "200 积分")
 })
 
 test("没有过期积分时不加窗口", () => {
@@ -75,9 +94,9 @@ test("邀请窗口：1 / 10 只显示文字并 aside", async () => {
   assert.equal(invite.balance, undefined)
   assert.equal(invite.limit, undefined)
   assert.equal(invite.amount, undefined)
-  assert.equal(usage.windows[0].display, "9,911")
+  assert.equal(usage.windows[0].balanceText, "9911")
   assert.equal(usage.windows[0].name, "积分")
-  assert.equal(usage.windows[0].balance, undefined)
+  assert.equal(usage.windows[0].balance, 9911)
 })
 
 test("邀请 overview 失败时不加邀请窗口，其它窗口正常", async () => {
@@ -90,7 +109,7 @@ test("邀请 overview 失败时不加邀请窗口，其它窗口正常", async (
   const usage = await readUsage({ token: "invite-token-failed", includeInvite: true })
   assert.equal(usage.windows.some((window) => window.name === "邀请"), false)
   assert.equal(usage.windows.length, 2)
-  assert.equal(usage.windows[0].display, "500")
+  assert.equal(usage.windows[0].balanceText, "500")
   assert.equal(usage.windows[1].name, "冻结")
   assert.equal(usage.windows[1].display, "20")
 })
@@ -159,9 +178,9 @@ test("默认不请求邀请 overview（邀请选项关闭时零请求）", async
   assert.equal(usage.windows.some((window) => window.name === "邀请"), false)
 })
 
-test("productId 为空即免费版", async () => {
-  assert.equal(await resolvePlanName({ token: "fake", productId: null }), "免费版")
-  assert.equal(await resolvePlanName({ token: "fake", productId: "" }), "免费版")
+test("productId 为空不写 plan", async () => {
+  assert.equal(await resolvePlanName({ token: "fake", productId: null }), undefined)
+  assert.equal(await resolvePlanName({ token: "fake", productId: "" }), undefined)
 })
 
 test("productId 非空时按 currentlyInUse 取套餐名", async () => {
@@ -177,7 +196,7 @@ test("productId 非空时按 currentlyInUse 取套餐名", async () => {
   assert.equal(await resolvePlanName({ token: "fake", productId: 42 }), "连续包月")
 })
 
-test("积分包接口报错时回落免费版", async () => {
+test("积分包接口报错且无 active 产品时不写 plan", async () => {
   restoreFetch = installFetch(routeFetch([
     ["/api/products/list", (target) => {
       if (target.searchParams.get("transactionType") === "SVIP") {
@@ -186,7 +205,7 @@ test("积分包接口报错时回落免费版", async () => {
       return jsonResponse({ code: "INVALID_ARGUMENT", message: "购买积分包前需先成功购买SVIP商品", data: null })
     }],
   ]))
-  assert.equal(await resolvePlanName({ token: "fake", productId: 7 }), "免费版")
+  assert.equal(await resolvePlanName({ token: "fake", productId: 7 }), undefined)
 })
 
 test("readUsage 组装 plan / user / windows", async () => {  restoreFetch = installFetch(routeFetch([
@@ -195,7 +214,7 @@ test("readUsage 组装 plan / user / windows", async () => {  restoreFetch = ins
     ["/user/info", () => jsonResponse({ code: "0", data: { accountId: 5491211, displayName: "M_934697" } })],
   ]))
   const usage = await readUsage({ token: "fake" })
-  assert.equal(usage.plan, "免费版")
+  assert.equal("plan" in usage, false)
   assert.equal(usage.user, "M_934697")
   assert.equal(usage.accountId, "5491211")
   assert.equal(usage.windows.length, 1)

@@ -29,4 +29,3 @@ export const PROVIDER_INVITE_CODE = String(provider.inviteCode ?? "").trim()
 export const PROVIDER_INVITE_CAMPAIGN_KEY = requiredText(provider.inviteCampaignKey, "inviteCampaignKey")
 const concurrency = Number(provider.maxConcurrency ?? manifest.magpie?.maxConcurrency)
 export const MAX_CONCURRENCY = Number.isInteger(concurrency) && concurrency > 0 ? concurrency : undefined
-export const FREE_PLAN_NAME = String(provider.subscription?.plans?.[0] ?? "").trim() || "免费版"
