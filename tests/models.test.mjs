@@ -21,18 +21,18 @@ const AUDIO_MODEL_IDS = ["tme-standard", "mureka_9.5", "mureka_8"]
 
 test("music 三个模型按仅输出音频声明，并保留上游真实 id", () => {
   const catalog = catalogFromModels(MODELS_CAPTURE.models)
-  assert.deepEqual(Object.keys(catalog).sort(), [
-    "ds-v4.1-flash-official",
+  assert.deepEqual(new Set(Object.keys(catalog)), new Set([
+    "deepseek-v4.1-flash-1214",
+    "glm-5.3-flash",
     "glm-5.3",
+    "kimi-k3.1-pro",
     "kimi-k2.8-preview",
     "mureka_8",
     "mureka_9.5",
     "tme-standard",
-    "tokenhub-glm-5.3-flash-conversation",
-    "tokenhub-kimi-k3.1-pro",
     "versea",
     "wenqu",
-  ])
+  ]))
   for (const id of AUDIO_MODEL_IDS) {
     const row = catalog[id]
     assert.ok(row, id)
@@ -50,6 +50,19 @@ test("music 三个模型按仅输出音频声明，并保留上游真实 id", ()
   assert.equal(catalog["tme-standard"].tag, undefined)
   assert.equal(catalog["mureka_9.5"].name, "Mureka 9.5")
   assert.equal(catalog["mureka_8"].name, "Mureka 8")
+  assert.equal(catalog["deepseek-v4.1-flash-1214"].name, "DeepSeek V4.1 Flash 1214")
+  assert.equal(catalog["deepseek-v4.1-flash-1214"].api.id, "ds-v4.1-flash-official")
+  assert.equal(catalog["deepseek-v4.1-flash-1214"].limit.context, 1_000_000)
+  assert.equal(catalog["deepseek-v4.1-flash-1214"].limit.output, 32_768)
+  assert.equal(catalog["glm-5.3-flash"].api.id, "tokenhub-glm-5.3-flash-conversation")
+  assert.equal(catalog["glm-5.3-flash"].name, "GLM-5.3 Flash glm-5.3-flash")
+  assert.equal(catalog["kimi-k3.1-pro"].api.id, "tokenhub-kimi-k3.1-pro")
+  assert.equal(catalog["kimi-k2.8-preview"].name, "Kimi K2.8 Preview kimi-k2.8-preview")
+  for (const id of ["deepseek-v4.1-flash-1214", "glm-5.3-flash", "glm-5.3", "kimi-k3.1-pro", "kimi-k2.8-preview", "versea", "wenqu"]) {
+    assert.equal(catalog[id].capabilities.toolcall, true, id)
+    assert.equal(catalog[id].tool_call, true, id)
+    assert.ok(catalog[id].name.toLowerCase().replace(/[^a-z0-9]/g, "").includes(id.toLowerCase().replace(/[^a-z0-9]/g, "")), id)
+  }
   for (const id of ["mureka_9.5", "mureka_8"]) {
     assert.equal(catalog[id].rate, undefined, id)
     assert.equal(catalog[id].tag, "300 积分/首", id)

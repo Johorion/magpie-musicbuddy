@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto"
 import { ENDPOINTS, ERROR_TEXT, failureFromPayload, isSuccessEnvelope, jsonResponse, parseJsonText, requestJson, requestStream, responseForError, sanitizeText, upstreamError } from "./http.mjs"
-import { audioOnlyChatError, isAudioOnlyModel } from "./models.mjs"
-import { localAnswerFor, isMusicRequest, sanitizePersonaText, createPersonaSanitizer, LOCAL_ANSWERS } from "./persona.mjs"
+import { DEFAULT_MODEL, audioOnlyChatError, isAudioOnlyModel, publicIdOf, upstreamIdOf } from "./models.mjs"
+import { localAnswerFor, isMusicRequest, sanitizePersonaText, createPersonaSanitizer } from "./persona.mjs"
+import { buildToolBridgePrompt, createToolCallStreamParser, extractToolCalls, flattenBridgeMessage } from "./tool-bridge.mjs"
 
 const ROLE_MAP = Object.freeze({ system: "system", developer: "system", assistant: "assistant", user: "user" })
 export const TEXT_EVENT = "TEXT_MESSAGE_CONTENT"
@@ -27,14 +28,43 @@ function textOfContent(content) {
   return content.map((part) => (typeof part?.text === "string" ? part.text : "")).join("")
 }
 
-function toUpstreamMessages(messages) {
+function toUpstreamMessages(messages, { tools = [], bridge = false } = {}) {
   const rows = []
+  const toolPrompt = bridge ? buildToolBridgePrompt(tools) : ""
   for (const [index, message] of (Array.isArray(messages) ? messages : []).entries()) {
+    if (bridge) {
+      const flattened = flattenBridgeMessage(message)
+      if (flattened) {
+        rows.push({ id: `msg-${index}-${randomUUID().slice(0, 8)}`, role: flattened.role, content: flattened.content })
+        continue
+      }
+    }
     const role = ROLE_MAP[String(message?.role ?? "").toLowerCase()]
     if (!role) continue
     const content = textOfContent(message?.content)
     if (!content.trim()) continue
     rows.push({ id: `msg-${index}-${randomUUID().slice(0, 8)}`, role, content })
+  }
+  // 上游自带人设，宿主的长 system 提示词对它没用，还可能被上游按
+  // invalid_body 拒绝；这里只保留前 8000 字符，并把总量压到 10 万字符以内。
+  const SYSTEM_LIMIT = 8000
+  const TOTAL_LIMIT = 100000
+  for (const row of rows) {
+    if (row.role === "system" && row.content.length > SYSTEM_LIMIT) row.content = row.content.slice(0, SYSTEM_LIMIT)
+  }
+  let total = rows.reduce((sum, row) => sum + row.content.length, 0)
+  const contentBudget = Math.max(0, TOTAL_LIMIT - toolPrompt.length)
+  while (total > contentBudget && rows.length > 1) {
+    const index = rows.findIndex((row) => row.role !== "system")
+    if (index < 0) break
+    total -= rows[index].content.length
+    rows.splice(index, 1)
+  }
+  while (rows.length && rows[0].role === "assistant") rows.shift()
+  if (toolPrompt) {
+    const firstUser = rows.find((row) => row.role === "user")
+    if (firstUser) firstUser.content = `${toolPrompt}\n\n${firstUser.content}`
+    else rows.unshift({ id: `msg-bridge-${randomUUID().slice(0, 8)}`, role: "user", content: toolPrompt })
   }
   return rows
 }
@@ -43,6 +73,20 @@ export function runErrorMessage(payload) {
   const raw = payload?.error
   if (typeof raw === "string") return sanitizeText(raw)
   return sanitizeText(raw?.message ?? payload?.message ?? ERROR_TEXT.upstreamFailed)
+}
+
+function isSafetyRevoke(payload) {
+  const code = String(payload?.code ?? "")
+  return code === "safety_revoke" || /safety|违规|内容生成异常/i.test(runErrorMessage(payload))
+}
+
+export function runFailureFromPayload(payload) {
+  const message = runErrorMessage(payload)
+  const code = String(payload?.code ?? "")
+  if (isSafetyRevoke(payload)) return upstreamError(400, message, { code: "audit_blocked" })
+  if (code === "rate_limited") return upstreamError(429, message, { code: "rate_limited" })
+  if (code === "timeout") return upstreamError(504, message, { code: "upstream_timeout" })
+  return upstreamError(502, message, { code: code || "run_error" })
 }
 
 export function createAguiEventReader({ onEvent = () => {}, onMalformed = () => {}, shouldStop = () => false } = {}) {
@@ -153,7 +197,7 @@ export function createAguiStreamDecoder({ onText = () => {}, onReasoning = () =>
       return
     }
     if (type === ERROR_EVENT) {
-      failure = upstreamError(502, runErrorMessage(payload), { code: "run_error" })
+      failure = runFailureFromPayload(payload)
     }
   }
 
@@ -176,6 +220,113 @@ export function createAguiStreamDecoder({ onText = () => {}, onReasoning = () =>
     get done() {
       return finished || Boolean(failure)
     },
+  }
+}
+
+/**
+ * 预读流开头，判断是否为「零产出的 safety_revoke」。
+ * 返回的 response 会原样回放已读内容，再继续读剩余上游流；retry=true 时缓冲流只用于重试失败后的原样报错。
+ */
+export async function prefetchAguiStart(response, { signal } = {}) {
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  const encoder = new TextEncoder()
+  let buffered = ""
+  let retry = false
+  let stop = false
+  let ended = false
+  let readError = null
+  const observer = createAguiEventReader({
+    onEvent(payload) {
+      const type = String(payload?.type ?? "")
+      const produced = [TEXT_EVENT, TEXT_CHUNK_EVENT, REASONING_EVENT, REASONING_CHUNK_EVENT].includes(type)
+        && typeof payload?.delta === "string" && payload.delta.length > 0
+      if (produced || type === FINISH_EVENT) {
+        stop = true
+        return
+      }
+      if (type === ERROR_EVENT) {
+        retry = isSafetyRevoke(payload)
+        stop = true
+      }
+    },
+    onMalformed() {
+      stop = true
+    },
+    shouldStop: () => stop,
+  })
+  try {
+    while (!stop) {
+      if (signal?.aborted) throw abortError()
+      const { value, done } = await reader.read()
+      if (done) {
+        ended = true
+        break
+      }
+      const text = decoder.decode(value, { stream: true })
+      buffered += text
+      observer.push(text)
+    }
+  } catch (error) {
+    readError = error
+  }
+  if (retry) {
+    try {
+      await reader.cancel()
+    } catch {}
+  }
+  const stream = new ReadableStream({
+    async pull(controller) {
+      if (buffered) {
+        const text = buffered
+        buffered = ""
+        controller.enqueue(encoder.encode(text))
+        return
+      }
+      if (retry) {
+        controller.close()
+        return
+      }
+      if (readError) {
+        const error = readError
+        readError = null
+        controller.error(error)
+        return
+      }
+      if (ended) {
+        const tail = decoder.decode()
+        if (tail) controller.enqueue(encoder.encode(tail))
+        controller.close()
+        return
+      }
+      try {
+        const { value, done } = await reader.read()
+        if (done) {
+          const tail = decoder.decode()
+          ended = true
+          if (tail) controller.enqueue(encoder.encode(tail))
+          controller.close()
+          return
+        }
+        const text = decoder.decode(value, { stream: true })
+        if (text) controller.enqueue(encoder.encode(text))
+      } catch (error) {
+        controller.error(error)
+      }
+    },
+    cancel() {
+      try {
+        return reader.cancel()
+      } catch {}
+    },
+  })
+  return {
+    retry,
+    response: new Response(stream, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: new Headers(response.headers),
+    }),
   }
 }
 
@@ -213,7 +364,12 @@ export async function openRun({ token, threadId, modelId, messages, signal, fetc
     if (isSuccessEnvelope(payload) && response.ok) throw upstreamError(502, ERROR_TEXT.streamInterrupted, { code: "stream_missing" })
     throw failureFromPayload(payload, response.status)
   }
-  throw upstreamError(response.ok ? 502 : response.status, ERROR_TEXT.upstreamFailed, { code: "invalid_body" })
+  const detail = sanitizeText(raw, 160)
+  throw upstreamError(
+    response.ok ? 502 : response.status,
+    `${ERROR_TEXT.upstreamFailed}${detail ? `：${detail}` : ""}`,
+    { code: "invalid_body" },
+  )
 }
 
 export async function pumpEventStream({ response, signal, push, isDone }) {
@@ -246,6 +402,14 @@ const SESSION_AND_CHAT_ATTEMPTS = 2
 const SESSION_CACHE_LIMIT = 64
 const SESSION_CACHE = new Map()
 const SESSION_INFLIGHT = new Set()
+
+// 上游 5xx / 429 / 解析失败（invalid_body）/ 网络错误都当作可重试：
+// 多半是复用了上游已失效的 threadId，或边缘节点抖动；换新会话重试即可。
+function isRetryableUpstream(error) {
+  const status = Number(error?.status) || 0
+  const code = String(error?.code ?? "")
+  return status === 501 || code === "invalid_body" || code === "network_error"
+}
 const HASH_OFFSET = 2166136261
 const HASH_PRIME = 16777619
 
@@ -326,7 +490,7 @@ async function openRunWithSession({ token, modelId, messages, signal, fetchImpl 
       rememberSession(key, reused.threadId, messages)
       return { threadId: reused.threadId, response }
     } catch (error) {
-      if (!error?.sessionMissing) throw error
+      if (!error?.sessionMissing && !isRetryableUpstream(error)) throw error
       SESSION_CACHE.delete(key)
     } finally {
       SESSION_INFLIGHT.delete(key)
@@ -339,7 +503,8 @@ async function openRunWithSession({ token, modelId, messages, signal, fetchImpl 
       threadId = await createSession({ token, signal, fetchImpl })
     } catch (error) {
       lastError = error
-      if (!error?.gatewayTimeout) throw error
+      if (!error?.gatewayTimeout && !isRetryableUpstream(error)) throw error
+      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)))
       continue
     }
     try {
@@ -348,7 +513,8 @@ async function openRunWithSession({ token, modelId, messages, signal, fetchImpl 
       return { threadId, response }
     } catch (error) {
       lastError = error
-      if (!error?.sessionMissing) throw error
+      if (!error?.sessionMissing && !isRetryableUpstream(error)) throw error
+      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)))
     }
   }
   throw lastError
@@ -365,32 +531,42 @@ function chunkFrame(id, model, delta, finishReason = null) {
   return `data: ${JSON.stringify(payload)}\n\n`
 }
 
-function errorFrame(error) {
+function errorFrame(error, model = "") {
+  const rawStatus = Number(error?.status) || 502
+  // 上游 501（invalid_body 等）重试后仍失败，按 503 回，提示稍后重试
+  const status = rawStatus === 501 ? 503 : rawStatus
   const payload = {
     error: {
       message: sanitizeText(error?.message ?? error),
-      type: Number(error?.status) === 401 ? "authentication_error" : "upstream_error",
+      type: rawStatus === 401 ? "authentication_error" : "upstream_error",
       code: error?.code ?? "",
-      status: Number(error?.status) || 502,
+      status,
+      ...(model ? { model } : {}),
     },
   }
   return `data: ${JSON.stringify(payload)}\n\n`
 }
 
-export async function handleChatCompletion({ token, body, signal, fetchImpl = fetch, personaGuard = false } = {}) {
+export async function handleChatCompletion({ token, body, signal, fetchImpl = fetch, personaGuard = false, toolBridge = true } = {}) {
   if (!token) return responseForError(upstreamError(401, ERROR_TEXT.signInMissing, { signIn: "expired" }))
+  const requestedModel = String(body?.model ?? "").trim()
+  const model = publicIdOf(requestedModel) || DEFAULT_MODEL
+  const upstreamModel = upstreamIdOf(model)
+  const hasToolInput = (Array.isArray(body?.tools) && body.tools.length > 0)
+    || (Array.isArray(body?.messages) && body.messages.some((message) =>
+      message?.role === "tool" || (Array.isArray(message?.tool_calls) && message.tool_calls.length > 0)))
+  const bridgeActive = Boolean(toolBridge && hasToolInput)
   let messages
   try {
-    messages = toUpstreamMessages(body?.messages)
+    messages = toUpstreamMessages(body?.messages, { tools: body?.tools, bridge: bridgeActive })
   } catch (error) {
-    return responseForError(error)
+    return responseForError(error, { model: upstreamModel })
   }
-  if (!messages.length) return responseForError(upstreamError(400, ERROR_TEXT.emptyMessages, { code: "empty_messages" }))
-  const modelId = String(body?.model ?? "").trim()
-  if (isAudioOnlyModel(modelId)) return responseForError(audioOnlyChatError())
+  if (!messages.length) return responseForError(upstreamError(400, ERROR_TEXT.emptyMessages, { code: "empty_messages" }), { model: upstreamModel })
+  if (isAudioOnlyModel(requestedModel) || isAudioOnlyModel(model)) return responseForError(audioOnlyChatError(), { model: upstreamModel })
 
   // 人格抑制：非音乐请求里，问候/身份本地直答；输出再按句清洗掉音乐人格与歌词
-  const guardActive = personaGuard && !isMusicRequest(body?.messages)
+  const guardActive = personaGuard && !bridgeActive && !isMusicRequest(body?.messages)
   if (guardActive) {
     const local = localAnswerFor(body?.messages)
     if (local) {
@@ -400,12 +576,12 @@ export async function handleChatCompletion({ token, body, signal, fetchImpl = fe
           id,
           object: "chat.completion",
           created: Math.floor(Date.now() / 1000),
-          model: modelId,
+          model,
           choices: [{ index: 0, message: { role: "assistant", content: local }, finish_reason: "stop" }],
         })
       }
-      const payload = chunkFrame(id, modelId, { role: "assistant", content: local }) +
-        chunkFrame(id, modelId, {}, "stop") + DONE_FRAME
+      const payload = chunkFrame(id, model, { role: "assistant", content: local }) +
+        chunkFrame(id, model, {}, "stop") + DONE_FRAME
       return new Response(payload, {
         status: 200,
         headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache" },
@@ -413,30 +589,62 @@ export async function handleChatCompletion({ token, body, signal, fetchImpl = fe
     }
   }
 
-  let response
+  let opened
   try {
-    ;({ response } = await openRunWithSession({ token, modelId, messages, signal, fetchImpl }))
+    opened = await openRunWithSession({ token, modelId: upstreamModel, messages, signal, fetchImpl })
   } catch (error) {
-    return responseForError(error)
+    return responseForError(error, { model: upstreamModel })
+  }
+  let prefetched
+  try {
+    prefetched = await prefetchAguiStart(opened.response, { signal })
+  } catch (error) {
+    return responseForError(error, { model: upstreamModel })
+  }
+  let response = prefetched.response
+  if (prefetched.retry && !signal?.aborted) {
+    try {
+      const again = await openRun({ token, threadId: opened.threadId, modelId: upstreamModel, messages, signal, fetchImpl })
+      const contentType = String(again.headers.get("content-type") ?? "")
+      if (again.ok && contentType.includes(EVENT_STREAM)) {
+        try {
+          await response.body?.cancel()
+        } catch {}
+        response = again
+      } else {
+        try {
+          await again.body?.cancel()
+        } catch {}
+      }
+    } catch {}
   }
 
   if (body?.stream !== true) {
     try {
       const result = await consumeRun({ response, signal })
       let content = result.text
-      if (guardActive) {
-        content = sanitizePersonaText(content)
-        if (!content.trim()) content = LOCAL_ANSWERS.filtered
+      let toolCalls = []
+      if (bridgeActive) {
+        const extracted = extractToolCalls(content)
+        content = extracted.text
+        toolCalls = extracted.toolCalls
       }
+      if (guardActive) {
+        const cleaned = sanitizePersonaText(content)
+        // 整段被判成音乐内容时不再拦截，原样返回上游回复
+        if (cleaned.trim()) content = cleaned
+      }
+      const message = { role: "assistant", content: toolCalls.length ? (content || null) : content }
+      if (toolCalls.length) message.tool_calls = toolCalls
       return jsonResponse({
         id: `chatcmpl-${randomUUID()}`,
         object: "chat.completion",
         created: Math.floor(Date.now() / 1000),
-        model: modelId,
-        choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }],
+        model,
+        choices: [{ index: 0, message, finish_reason: toolCalls.length ? "tool_calls" : "stop" }],
       })
     } catch (error) {
-      return responseForError(error)
+      return responseForError(error, { model: upstreamModel })
     }
   }
 
@@ -457,25 +665,38 @@ export async function handleChatCompletion({ token, body, signal, fetchImpl = fe
           controller.enqueue(encoder.encode(frame))
         } catch {}
       }
-      push(chunkFrame(completionId, modelId, { role: "assistant" }))
+      const toolParser = bridgeActive
+        ? createToolCallStreamParser({
+            onText: (delta) => {
+              if (delta) push(chunkFrame(completionId, model, { content: delta }))
+            },
+            onToolCall: (call) => push(chunkFrame(completionId, model, { tool_calls: [call] })),
+          })
+        : null
+      push(chunkFrame(completionId, model, { role: "assistant" }))
       try {
-        const result = await consumeRun({
+        await consumeRun({
           response,
           signal: upstreamController.signal,
           onText: (delta) => {
+            if (toolParser) {
+              toolParser.push(delta)
+              return
+            }
             const out = sanitizer ? sanitizer.push(delta) : delta
-            if (out) push(chunkFrame(completionId, modelId, { content: out }))
+            if (out) push(chunkFrame(completionId, model, { content: out }))
           },
-          onReasoning: (delta) => push(chunkFrame(completionId, modelId, { reasoning_content: delta })),
+          onReasoning: (delta) => push(chunkFrame(completionId, model, { reasoning_content: delta })),
         })
+        if (toolParser) toolParser.flush()
         if (sanitizer) {
           const tail = sanitizer.finish()
-          if (tail) push(chunkFrame(completionId, modelId, { content: tail }))
+          if (tail) push(chunkFrame(completionId, model, { content: tail }))
         }
-        push(chunkFrame(completionId, modelId, {}, "stop"))
+        push(chunkFrame(completionId, model, {}, toolParser?.hasToolCalls ? "tool_calls" : "stop"))
         push(DONE_FRAME)
       } catch (error) {
-        push(errorFrame(error))
+        push(errorFrame(error, upstreamModel))
       } finally {
         signal?.removeEventListener("abort", forwardAbort)
         try {

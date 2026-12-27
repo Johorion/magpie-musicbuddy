@@ -100,19 +100,26 @@ export function jsonResponse(value, status = 200, headers = {}) {
   })
 }
 
-export function errorResponse(status, message, { type = "upstream_error", code = "", signIn = "" } = {}) {
-  const headers = signIn ? { "x-magpie-sign-in": signIn } : {}
-  return jsonResponse({ error: { message: sanitizeText(message), type, code, status } }, status, headers)
+export function errorResponse(status, message, { type = "upstream_error", code = "", signIn = "", model = "" } = {}) {
+  const headers = {
+    ...(signIn ? { "x-magpie-sign-in": signIn } : {}),
+    ...(model ? { "x-magpie-error-model": model } : {}),
+  }
+  return jsonResponse({ error: { message: sanitizeText(message), type, code, status, ...(model ? { model } : {}) } }, status, headers)
 }
 
-export function responseForError(error) {
-  const status = Number(error?.status) || 502
+export function responseForError(error, { model = "" } = {}) {
+  const rawStatus = Number(error?.status) || 502
+  // 上游 501（invalid_body 等）重试后仍失败，按 503 回，提示稍后重试
+  const status = rawStatus === 501 ? 503 : rawStatus
   const type = status === 401
     ? "authentication_error"
     : status === 400 || status === 404
       ? "invalid_request_error"
       : "upstream_error"
-  return errorResponse(status, error?.message ?? error, { type, code: error?.code ?? "", signIn: error?.signIn ?? "" })
+  const rawMessage = String(error?.message ?? error ?? "")
+  const message = model && !rawMessage.includes("model_id=") ? `${rawMessage}（model_id=${model}）` : rawMessage
+  return errorResponse(status, message, { type, code: error?.code ?? "", signIn: error?.signIn ?? "", model })
 }
 
 export function requestHeaders(token, accept = "application/json") {
@@ -151,7 +158,14 @@ export async function requestJson(path, { token = "", method = "GET", body, quer
   }, fetchImpl)
   const raw = await response.text()
   const payload = parseJsonText(raw)
-  if (!payload) throw upstreamError(response.ok ? 502 : response.status, ERROR_TEXT.upstreamFailed, { code: "invalid_body" })
+  if (!payload) {
+    const detail = sanitizeText(raw, 160)
+    throw upstreamError(
+      response.ok ? 502 : response.status,
+      `${ERROR_TEXT.upstreamFailed}${detail ? `：${detail}` : ""}`,
+      { code: "invalid_body" },
+    )
+  }
   if (!response.ok || !isSuccessEnvelope(payload)) throw failureFromPayload(payload, response.status)
   return payload
 }

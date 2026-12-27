@@ -1,7 +1,7 @@
 {
   "name": "@johorion/magpie-musicbuddy",
-  "version": "0.3.11",
-  "description": "Magpie provider for MusicBuddy (Tencent Music) over pure HTTP: browser sign-in, AG-UI SSE chat, model catalog and credit usage.",
+  "version": "0.4.0",
+  "description": "Magpie provider for MusicBuddy (Tencent Music) over pure HTTP: browser sign-in, AG-UI SSE chat with prompt tool bridge, canonical model catalog and credit usage.",
   "type": "module",
   "main": "./index.mjs",
   "exports": "./index.mjs",

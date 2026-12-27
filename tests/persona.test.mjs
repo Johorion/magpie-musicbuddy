@@ -70,13 +70,13 @@ test("sanitizePersonaText: 普通技术解释不被误伤", () => {
   assert.equal(sanitizePersonaText(text), text)
 })
 
-test("createPersonaSanitizer: 整段音乐内容（无强词）流式也整块拦截", () => {
+test("createPersonaSanitizer: 整段音乐内容（无强词）流式原样返回（不再拦截）", () => {
   const s = createPersonaSanitizer()
   const leaked = "**发和推**——作品做完了要上架发行；发出去之后看数据、看听众构成，判断哪首歌更值得推、按什么节奏试投放。" + "x".repeat(200)
   let out = ""
   for (let i = 0; i < leaked.length; i += 20) out += s.push(leaked.slice(i, i + 20))
   out += s.finish()
-  assert.equal(out, LOCAL_ANSWERS.filtered)
+  assert.equal(out, leaked)
 })
 
 test("sanitizePersonaText: 歌词段落整体丢弃", () => {
@@ -103,8 +103,8 @@ test("createPersonaSanitizer: 分块流式与整段清洗结果一致", () => {
   assert.equal(streamed.match(PERSONA_WORDS), null)
 })
 
-test("createPersonaSanitizer: 全被拦截时返回兜底文本", () => {
+test("createPersonaSanitizer: 全被拦截时原样返回上游文本", () => {
   const s = createPersonaSanitizer()
   const out = s.push("我是音乐创作助手，专门写歌作词。") + s.finish()
-  assert.equal(out, LOCAL_ANSWERS.filtered)
+  assert.equal(out, "我是音乐创作助手，专门写歌作词。")
 })

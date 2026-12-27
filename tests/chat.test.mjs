@@ -95,7 +95,7 @@ test("非流式：返回完整 chat.completion", async () => {
   assert.equal(payload.choices[0].message.content, captureAnswer())
   assert.equal(payload.choices[0].message.role, "assistant")
   assert.equal(payload.choices[0].finish_reason, "stop")
-  assert.equal(payload.model, "ds-v4.1-flash-official")
+  assert.equal(payload.model, "deepseek-v4.1-flash-1214")
 })
 
 test("stream 缺省时按非流式返回 JSON，不发 SSE", async () => {

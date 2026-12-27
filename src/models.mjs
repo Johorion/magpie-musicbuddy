@@ -3,12 +3,11 @@ import { ENDPOINTS, ERROR_TEXT, requestJson, sanitizeText, upstreamError } from 
 
 export const SDK = "@ai-sdk/openai-compatible"
 
-const CONTEXT_TOKENS = 1_048_576
+const CONTEXT_LIMIT_DISPLAY = 1_000_000
 const OUTPUT_TOKENS = 32_768
 const TEXT_CATEGORY = "text"
 const LYRICS_CATEGORY = "lyrics"
 const MUSIC_CATEGORY = "music"
-const LYRICS_ONLY_SUFFIX = "（作词）"
 const MUSIC_PRICE_TAG = "300 积分/首"
 const AUDIO_ONLY_CHAT_TEXT = "该模型只输出音频，请通过 /v1/audio/speech 调用"
 const UNAVAILABLE = "unavailable"
@@ -19,21 +18,98 @@ const TAG_MAX_LENGTH = 16
 const FALLBACK_MARK = Symbol.for("magpie.fellBack")
 const FALLBACK_REASON_MARK = Symbol.for("magpie.fellBackWhy")
 
-const CATEGORY_SUFFIX = Object.freeze({
-  [TEXT_CATEGORY]: "",
-  [LYRICS_CATEGORY]: LYRICS_ONLY_SUFFIX,
-  [MUSIC_CATEGORY]: "",
+export const DEFAULT_MODEL = "deepseek-v4.1-flash-1214"
+
+// 公开 id 给宿主和用户使用；上游 raw id 只放在 api.id 与 state.model_id。
+// 显示名包含公开 id 的字母数字指纹，宿主就不会再把 raw id 追加在名字后面。
+export const MODEL_NAMES = Object.freeze({
+  [DEFAULT_MODEL]: "DeepSeek V4.1 Flash 1214",
+  "kimi-k3.1-pro": "Kimi K3.1 Pro kimi-k3.1-pro",
+  "kimi-k2.8-preview": "Kimi K2.8 Preview kimi-k2.8-preview",
+  "glm-5.3": "GLM-5.3",
+  "glm-5.3-flash": "GLM-5.3 Flash glm-5.3-flash",
+  "versea": "词海 versea",
+  "wenqu": "文曲 wenqu",
 })
+
+export const UPSTREAM_ID_BY_PUBLIC_ID = Object.freeze({
+  [DEFAULT_MODEL]: "ds-v4.1-flash-official",
+  "kimi-k3.1-pro": "tokenhub-kimi-k3.1-pro",
+  "kimi-k2.8-preview": "kimi-k2.8-preview",
+  "glm-5.3": "glm-5.3",
+  "glm-5.3-flash": "tokenhub-glm-5.3-flash-conversation",
+  "versea": "versea",
+  "wenqu": "wenqu",
+})
+
+// 旧 raw id 继续作为请求别名；公开 id、别名、raw id 都归一为公开 id 回显。
+export const PUBLIC_ID_BY_ALIAS = Object.freeze({
+  "ds-v4.1-flash-official": DEFAULT_MODEL,
+  "tokenhub-kimi-k3.1-pro": "kimi-k3.1-pro",
+  "tokenhub-glm-5.3-flash-conversation": "glm-5.3-flash",
+})
+
+const LIVE_UPSTREAM_ID_BY_PUBLIC_ID = new Map()
+
+export function idKey(value) {
+  return String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "")
+}
+
+export function catalogPublicId(rawId) {
+  const raw = String(rawId ?? "").trim()
+  if (!raw) return ""
+  if (PUBLIC_ID_BY_ALIAS[raw]) return PUBLIC_ID_BY_ALIAS[raw]
+  for (const [publicId, upstreamId] of Object.entries(UPSTREAM_ID_BY_PUBLIC_ID)) {
+    if (upstreamId === raw) return publicId
+  }
+  let id = raw.toLowerCase().startsWith("tokenhub-") ? raw.slice("tokenhub-".length) : raw
+  if (id.endsWith("-conversation")) id = id.slice(0, -"-conversation".length)
+  return id
+}
+
+export function publicIdOf(model) {
+  const raw = String(model ?? "").trim()
+  if (!raw) return ""
+  if (MODEL_NAMES[raw]) return raw
+  if (PUBLIC_ID_BY_ALIAS[raw]) return PUBLIC_ID_BY_ALIAS[raw]
+  const lower = raw.toLowerCase()
+  for (const id of Object.keys(MODEL_NAMES)) {
+    if (id.toLowerCase() === lower) return id
+  }
+  for (const [alias, id] of Object.entries(PUBLIC_ID_BY_ALIAS)) {
+    if (alias.toLowerCase() === lower) return id
+  }
+  return catalogPublicId(raw)
+}
+
+export function upstreamIdOf(model) {
+  const raw = String(model ?? "").trim()
+  const publicId = publicIdOf(raw)
+  if (!publicId) return ""
+  const live = LIVE_UPSTREAM_ID_BY_PUBLIC_ID.get(publicId)
+  if (live) return live
+  if (UPSTREAM_ID_BY_PUBLIC_ID[publicId]) return UPSTREAM_ID_BY_PUBLIC_ID[publicId]
+  if (raw !== publicId && catalogPublicId(raw) === publicId) return raw
+  return publicId
+}
+
+export function displayNameFor(publicId, upstreamLabel = "") {
+  const id = String(publicId ?? "")
+  if (MODEL_NAMES[id]) return MODEL_NAMES[id]
+  const label = String(upstreamLabel ?? "").trim() || id
+  return idKey(label).includes(idKey(id)) ? label : `${label} ${id}`.trim()
+}
+
 const CATEGORY_ORDER = Object.freeze([TEXT_CATEGORY, LYRICS_CATEGORY, MUSIC_CATEGORY])
 
 const STATIC_CATALOG = Object.freeze([
-  { id: "ds-v4.1-flash-official", name: "DeepSeek V4.1 Flash", rate: 0.1, category: TEXT_CATEGORY },
-  { id: "tokenhub-glm-5.3-flash-conversation", name: "GLM-5.3 Flash", rate: 0.12, category: TEXT_CATEGORY },
-  { id: "glm-5.3", name: "GLM-5.3", rate: 0.6, category: TEXT_CATEGORY },
-  { id: "kimi-k2.8-preview", name: "Kimi-K2.8 Preview", rate: 0.9, category: TEXT_CATEGORY },
-  { id: "tokenhub-kimi-k3.1-pro", name: "Kimi-K3.1 Pro", rate: 1.86, category: TEXT_CATEGORY },
-  { id: "versea", name: `词海${LYRICS_ONLY_SUFFIX}`, rate: 0.1, category: LYRICS_CATEGORY },
-  { id: "wenqu", name: `文曲${LYRICS_ONLY_SUFFIX}`, rate: 0.1, category: LYRICS_CATEGORY },
+  { id: DEFAULT_MODEL, raw: "ds-v4.1-flash-official", name: MODEL_NAMES[DEFAULT_MODEL], rate: 0.1, category: TEXT_CATEGORY },
+  { id: "glm-5.3-flash", raw: "tokenhub-glm-5.3-flash-conversation", name: MODEL_NAMES["glm-5.3-flash"], rate: 0.12, category: TEXT_CATEGORY },
+  { id: "glm-5.3", raw: "glm-5.3", name: MODEL_NAMES["glm-5.3"], rate: 0.6, category: TEXT_CATEGORY },
+  { id: "kimi-k2.8-preview", raw: "kimi-k2.8-preview", name: MODEL_NAMES["kimi-k2.8-preview"], rate: 0.9, category: TEXT_CATEGORY },
+  { id: "kimi-k3.1-pro", raw: "tokenhub-kimi-k3.1-pro", name: MODEL_NAMES["kimi-k3.1-pro"], rate: 1.86, category: TEXT_CATEGORY },
+  { id: "versea", raw: "versea", name: MODEL_NAMES.versea, rate: 0.1, category: LYRICS_CATEGORY },
+  { id: "wenqu", raw: "wenqu", name: MODEL_NAMES.wenqu, rate: 0.1, category: LYRICS_CATEGORY },
   { id: "tme-standard", name: "未音", rate: 1, category: MUSIC_CATEGORY },
   { id: "mureka_9.5", name: "Mureka 9.5", category: MUSIC_CATEGORY },
   { id: "mureka_8", name: "Mureka 8", category: MUSIC_CATEGORY },
@@ -59,18 +135,22 @@ function withBilling(entry, rate, tag) {
   return entry
 }
 
-function textModelEntry({ id, name, rate, tag }) {
+function textModelEntry({ id, name, rate, tag, apiId }) {
   return withBilling({
     id,
     name,
-    api: { id, url: PROVIDER_API, npm: SDK },
-    limit: { context: CONTEXT_TOKENS, output: OUTPUT_TOKENS },
+    api: { id: apiId || upstreamIdOf(id), url: PROVIDER_API, npm: SDK },
+    modalities: { input: ["text"], output: ["text"] },
+    tool_call: true,
+    reasoning: true,
+    attachment: false,
+    limit: { context: CONTEXT_LIMIT_DISPLAY, output: OUTPUT_TOKENS },
     capabilities: {
       reasoning: true,
-      toolcall: false,
+      toolcall: true,
       attachment: false,
-      input: { text: true, image: false },
-      output: { text: true },
+      input: { text: true, image: false, audio: false, video: false, pdf: false },
+      output: { text: true, image: false, audio: false, video: false, pdf: false },
     },
   }, rate, tag)
 }
@@ -114,16 +194,19 @@ export function catalogFromModels(models) {
   })
   const catalog = {}
   const add = (model) => {
-    const id = idOf(model)
+    const rawId = idOf(model)
+    const id = catalogPublicId(rawId)
     if (catalog[id]) return
     const label = String(model?.label ?? "").trim() || id
     const category = categoryOf(model)
+    if (rawId !== id) LIVE_UPSTREAM_ID_BY_PUBLIC_ID.set(id, rawId)
     catalog[id] = entryOf({
       id,
-      name: `${label}${CATEGORY_SUFFIX[category]}`,
+      name: category === MUSIC_CATEGORY ? label : displayNameFor(id, label),
       category,
       rate: Number(model?.costMultiplier),
       tag: tagOf(model?.tags),
+      apiId: rawId,
     })
   }
   for (const category of CATEGORY_ORDER) for (const model of list) if (categoryOf(model) === category) add(model)
@@ -132,7 +215,7 @@ export function catalogFromModels(models) {
 
 export function staticCatalog() {
   const catalog = {}
-  for (const model of STATIC_CATALOG) catalog[model.id] = entryOf(model)
+  for (const model of STATIC_CATALOG) catalog[model.id] = entryOf({ ...model, apiId: model.raw })
   return catalog
 }
 

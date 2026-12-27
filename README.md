@@ -8,6 +8,9 @@ MusicBuddy（腾讯音乐人的 AI 音乐创作平台）的 magpie provider 插�
 |---|---|---|
 | 文本对话 | 可用 | `POST /api/agui/chat`，AG-UI SSE；宿主按 OpenAI `chat/completions` 接入 |
 | 推理内容 | 可用 | `REASONING_MESSAGE_CONTENT` → `reasoning_content` 增量，不进正文 |
+| 提示词工具桥接 | 默认开 | 请求带 `tools` 或工具历史时，把清单写进正文并把约定的文本块解析为 OpenAI `tool_calls`；提示词模拟，不是上游原生工具执行 |
+| 安全误拦截重试 | 可用 | 流开头零产出 `safety_revoke` 换新 run 同 thread 重试一次；已出正文不重试 |
+| 错误归因 | 可用 | 非 2xx、业务错误、流内错误带 `x-magpie-error-model`、`error.model` 与 `model_id=`（raw id） |
 | 模型目录 | 可用 | `GET /api/agui/models`；`text` + `lyrics` 7 个对话模型 + `music` 3 个语音模型（不进 `/v1/models`） |
 | 浏览器登录 | 可用 | 受控 Chromium，读 `localStorage['musicBuddyHeaderToken']` |
 | 额度卡片 | 可用 | `/api/points/current` 余额（只显示数字）、冻结；`/api/points/upcoming-expirations` 过期积分；`/api/referral/overview` 邀请进度 `邀请 N / 上限` |
@@ -21,6 +24,14 @@ MusicBuddy（腾讯音乐人的 AI 音乐创作平台）的 magpie provider 插�
 1. 在 magpie 添加 `musicbuddy` 账号，选「浏览器登录」。
 2. 插件开一次性 profile 的 Chromium，进 `https://www.musicbuddy.cn/app`；用 QQ、微信或手机号登录，成功后窗口关闭，插件从页面 localStorage 读令牌（QQ 首次登录要先绑手机，见已知限制 11）；登录只取令牌，不把浏览器当签名服务，账号名取 `/openapi/musicbuddy/user/info` 的 `displayName`。
 
+## 工具桥接与错误归因（0.4.0）
+
+- 请求带 `tools` 或工具历史时默认开启提示词桥接。上游不执行客户端原生 tools，插件把工具清单写进第一条用户消息的 `<client_tools>` 块，发往上游的 `tools` 仍为空数组。
+- 模型正文里的 `<client_tool_call>{"name":"…","arguments":{…}}</client_tool_call>` 会解析成标准 OpenAI `tool_calls`；流式跨 chunk 与非流式都支持，完成原因是 `tool_calls`。`role: "tool"` 的历史改写成 `<client_tool_result>` 文本，assistant `tool_calls` 历史改写成 `<client_tool_call>`。
+- 这是提示词模拟，依赖模型遵守约定；不是上游原生工具执行。工具清单提示词预算 48,000 字符，超出预算的工具不桥接，避免宿主超大工具列表触发上游 `invalid_body`。桥接请求跳过人格清洗。
+- 流开头零产出 `RUN_ERROR code=safety_revoke` 时，用同一 thread、新 runId 重试一次；已经产出正文后的拦截不重试。连续拦截返回 `400 audit_blocked`。
+- 上游非 2xx、业务错误、流内错误与流式错误帧都带发往上游的 raw model id：响应头 `x-magpie-error-model`、`error.model`，错误消息带 `model_id=…`。
+
 ## 邀请活动
 
 选项 `invite`（默认开）来自 `package.json` 的 `providers.musicbuddy.options`，经 `index.mjs` 的 `auth.options` 显示；关闭后不读邀请接口、不写邀请元数据。内置码 `inviteCode = "7WGAX9"` 与活动 key `inviteCampaignKey = "musicbuddy-msl"` 同来自清单（`src/manifest.mjs`，代码不写死）。
@@ -31,25 +42,26 @@ MusicBuddy（腾讯音乐人的 AI 音乐创作平台）的 magpie provider 插�
 
 ## 模型与计费
 
-模型来自 `GET /api/agui/models`，保留 `text`、`lyrics`、`music` 三类。同一 id 在 `text` 与 `lyrics` 都有时保留 `text` 名字与倍率，只在 `lyrics` 出现的加「（作词）」后缀。`music` 三条输出音频：`tme-standard` 写倍率 1，两个 mureka 无倍率，写 `tag = "300 积分/首"`（`src/models.mjs:75-89`）；三条成曲均 300 积分/首，与 provider 无关（`music-audio.md` §5）。真实目录 `captures/13-models-authenticated.json`。
+模型来自 `GET /api/agui/models`，保留 `text`、`lyrics`、`music` 三类。公开 id 与上游 raw id 分离：公开 id 给宿主路由与回显，raw id 只放在 `api.id`，发请求时映射回 `state.model_id`。旧 raw id 继续作为请求别名。
 
-| id | 显示名 | 倍率 `costMultiplier` | tag |
+| 公开 id | 上游 raw id / `api.id` | 显示名 | 倍率 `rate` |
 |---|---|---|---|
-| `ds-v4.1-flash-official` | DeepSeek V4.1 Flash | 0.1 | 性价比最高 |
-| `tokenhub-glm-5.3-flash-conversation` | GLM-5.3 Flash | 0.12 | 限时优惠 |
-| `glm-5.3` | GLM-5.3 | 0.6 | 限时优惠 |
-| `kimi-k2.8-preview` | Kimi-K2.8 Preview | 0.9 | — |
-| `tokenhub-kimi-k3.1-pro` | Kimi-K3.1 Pro | 1.86 | — |
-| `versea` | 词海（作词） | 0.1 | 华语更强 |
-| `wenqu` | 文曲（作词） | 0.1 | 妙笔生花 |
-| `tme-standard` | 未音 | 1 | — |
-| `mureka_9.5` | Mureka 9.5 | — | 300 积分/首 |
-| `mureka_8` | Mureka 8 | — | 300 积分/首 |
+| `deepseek-v4.1-flash-1214` | `ds-v4.1-flash-official` | DeepSeek V4.1 Flash 1214 | 0.1 |
+| `glm-5.3-flash` | `tokenhub-glm-5.3-flash-conversation` | GLM-5.3 Flash glm-5.3-flash | 0.12 |
+| `glm-5.3` | `glm-5.3` | GLM-5.3 | 0.6 |
+| `kimi-k2.8-preview` | `kimi-k2.8-preview` | Kimi K2.8 Preview kimi-k2.8-preview | 0.9 |
+| `kimi-k3.1-pro` | `tokenhub-kimi-k3.1-pro` | Kimi K3.1 Pro kimi-k3.1-pro | 1.86 |
+| `versea` | `versea` | 词海 versea | 0.1 |
+| `wenqu` | `wenqu` | 文曲 wenqu | 0.1 |
+| `tme-standard` | `tme-standard` | 未音 | 1 |
+| `mureka_9.5` | `mureka_9.5` | Mureka 9.5 | — |
+| `mureka_8` | `mureka_8` | Mureka 8 | — |
 
-- 倍率写进模型行 `rate`，无 `free`、不写「免费」标签；计费单位是积分，同一 prompt 在不同倍率下扣费不同（`captures/15-model-probe-summary.txt`）；`limit.context` 取 1048576，来源 SSE `context_usage_updated.contextWindowTokens`（Agent 上下文预算，各模型未单独声明；`captures/14`）。
-- `limit.output` 取 32768，保守值。上游不可设输出上限：`max_tokens` / `max_completion_tokens` 被忽略，4 次对照仍输出 1060–1942 字符长文。实测自然输出下界 28,892 字符：1..6000 每行一个整数，6000 行无缺，`RUN_FINISHED`，约 1.2–1.3 万 completion token（`measurements.md` §2）。
-- 远程目录拉取失败时回落内置 7 条，并设 `Symbol.for("magpie.fellBack")`。
-- 成曲实测（`POST /v1/audio/speech`，2026-12-09，`captures/56`、`captures/57`，均 `audio/mpeg`、ID3 v2.4 + MPEG layer III 48 kHz stereo VBR）：`mureka_9.5` 200 / 4,261,809 字节 / 147.5 s 音频 / 433 点（含诊断）；`tme-standard` 200 / 3,888,705 字节 / 137.67 s 网关 / 171.79 s 音频 / 约 340 点；`mureka_8` 200（第 2 次）/ 4,059,489 字节 / 135.24 s 网关 / 172.82 s 音频 / 329 点（首次 502 扣 3）。
+- 公开 id、旧别名、raw id 三种写法都能请求；发往上游统一用 raw id，响应回显统一为公开 id。未知新模型自动去掉 `tokenhub-` 前缀与 `-conversation` 后缀，并从实时目录记住 raw id。
+- 显示名包含公开 id 的字母数字指纹，宿主不再追加 raw id 小字；去掉了「（作词）」后缀。音视频类目标签不进模型卡，只有缺倍率的音频模型保留 `tag = "300 积分/首"`。
+- 文本/歌词模型：`limit.context = 1_000_000`（上游实测 1,048,576，展示按标准归一，前端显示 `1M`），`limit.output = 32_768`；`reasoning: true`、`toolcall/tool_call: true`（工具能力由提示词桥接提供）。音频模型保持只输出音频、`toolcall: false`。
+- 倍率写进 `rate`，不写 `free`。远程目录拉取失败时回落内置 10 条，并设 `Symbol.for("magpie.fellBack")` 与原因。
+- 成曲实测：`POST /v1/audio/speech` 返回 mp3；`mureka_9.5`、`tme-standard`、`mureka_8` 均实测成曲，300 积分/首（`captures/56`、`captures/57`、`music-audio.md` §5）。
 
 ## 额度
 
@@ -72,7 +84,7 @@ MusicBuddy（腾讯音乐人的 AI 音乐创作平台）的 magpie provider 插�
 | 5 | 不做上游会话管理 | 不改名、不删除、不置顶；宿主直接聊天，不传标题 |
 | 6 | `090037 网关路由超时` 在建会话时偶发 | 同一请求内重试一次，仍失败返回 503 |
 | 7 | 不设本地超时 | 只跟随宿主取消信号；唯一本机上限是 CDP 读页面（`src/login.mjs` 的 `LOCAL_DEBUG_TIMEOUT_MS = 2000`） |
-| 8 | 视觉不支持；客户端工具只对平台自有工具生效 | 图片输入 7/7 400（`captures/7x-01`～`7x-07`），附件被宿主拍平、图片不转上游（`capabilities.attachment = false`）。AG-UI 客户端工具机制确实存在：`ask_questionnaire` 实测触发 `TOOL_CALL_START`（`captures/66`），但只有平台工具目录里的工具会被调用；宿主自定义工具与产品自己的 `external_source.open` 都被静默丢弃，模型明确回答「工具列表里没有」，所以插件不转发 tools、也不映射 tool_calls（`protocol.md` §3.7） |
+| 8 | 视觉不支持；客户端工具走提示词桥接 | 图片输入 7/7 400（`captures/7x-01`～`7x-07`），附件不转上游（`capabilities.attachment = false`）。上游不执行客户端原生工具：平台工具目录里的工具可触发服务端 `TOOL_CALL`（`captures/66`），宿主自定义工具不会原生执行。0.4.0 默认启用提示词桥接，把工具清单写进正文并把约定的 `<client_tool_call>` 文本块解析为 `tool_calls`；属于模拟，依赖模型遵守格式，48,000 字符预算外的工具不桥接。MV/视频接口未接。 |
 | 9 | 邀请 bind 与里程碑领取未真实触发 | bind 成功一次（第 2 个账号绑 `7WGAX9`，第 1 个账号 `invitedCount` 0→1）；`SELF_INVITE` / `CAPACITY_EXHAUSTED` / `ALREADY_BOUND` / `PHONE_REQUIRED` 与里程碑达标兑换仍只有假 fetch 覆盖（两账号 `canClaimMilestone=false`，见 `invite.md` §10、`captures/61`） |
 | 10 | 链式邀请依赖账号库与登录顺序 | 按 `plugin-auth.json` 插入顺序取，不按后缀字典序；首个账号的键是裸 `musicbuddy`。旧账号没存 `metadata.inviteCode` 时用它的令牌现取码，不再掉出候选链 |
 | 11 | QQ 首次登录后站点要求绑手机号 | 插件以「token 与 `/user/info` 的 `accountId` 同时有效」判定登录完成，只拿到 token 按失败处理、不落库 |

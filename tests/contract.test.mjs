@@ -2,7 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { MusicBuddyPlugin } from "../index.mjs"
-import { catalogFromModels, staticCatalog } from "../src/models.mjs"
+import { MODEL_NAMES, catalogFromModels, staticCatalog } from "../src/models.mjs"
 import { clearDailyLoginCache, clearInviteSummaryCache } from "../src/quota.mjs"
 import { installFetch, jsonResponse, MODELS_CAPTURE } from "./support.mjs"
 
@@ -33,7 +33,7 @@ test("清单字段齐全", () => {
   assert.ok(manifest.magpie.icon.startsWith("data:image/"))
   assert.ok(manifest.magpie.icon.length <= 1_048_576)
   assert.equal(manifest.type, "module")
-  assert.equal(manifest.version, "0.3.11")
+  assert.equal(manifest.version, "0.4.0")
   assert.equal(manifest.magpie.name, "MusicBuddy")
   assert.equal(provider.name, "MusicBuddy")
   assert.deepEqual(provider.subscription.plans, ["免费版"])
@@ -54,22 +54,26 @@ test("config 写入官网与模型目录", async () => {
   assert.equal(configured.maxConcurrency, undefined)
   const rows = Object.values(configured.models)
   assert.equal(rows.length, 10)
-  assert.equal(configured.models.versea.name, "词海（作词）")
-  assert.equal(configured.models.wenqu.name, "文曲（作词）")
+  assert.equal(configured.models.versea.name, MODEL_NAMES.versea)
+  assert.equal(configured.models.wenqu.name, MODEL_NAMES.wenqu)
   assert.equal(configured.models.versea.rate, 0.1)
   assert.equal(configured.models.wenqu.rate, 0.1)
-  assert.equal(configured.models["ds-v4.1-flash-official"].name, "DeepSeek V4.1 Flash")
+  assert.equal(configured.models["deepseek-v4.1-flash-1214"].name, "DeepSeek V4.1 Flash 1214")
   for (const row of rows) {
     assert.equal(row.api.npm, "@ai-sdk/openai-compatible")
     assert.equal(row.api.url, provider.api)
-    assert.equal(row.capabilities.toolcall, false, row.id)
     assert.equal(row.free, undefined, row.id)
     if (row.capabilities.output.audio === true) {
+      assert.equal(row.capabilities.toolcall, false, row.id)
       assert.equal(row.limit, undefined, `${row.id} 语音模型不写 limit`)
       assert.equal(row.capabilities.output.text, false, row.id)
       assert.ok(row.rate > 0 || typeof row.tag === "string", row.id)
       continue
     }
+    assert.equal(row.capabilities.toolcall, true, row.id)
+    assert.equal(row.tool_call, true, row.id)
+    assert.equal(row.api.id.startsWith("tokenhub-") || row.api.id.startsWith("ds-"), row.id !== "glm-5.3" && row.id !== "kimi-k2.8-preview" && row.id !== "versea" && row.id !== "wenqu", row.id)
+    assert.equal(row.limit.context, 1_000_000, row.id)
     assert.ok(row.limit.context > 0, row.id)
     assert.ok(row.limit.output > 0, row.id)
     assert.ok(row.rate > 0, row.id)
@@ -113,12 +117,13 @@ test("邀请活动选项与内置邀请码来自清单", async () => {
 test("作词与作歌模型分类列入，重复 id 保留 text 条目", () => {
   const catalog = catalogFromModels(MODELS_CAPTURE.models)
   assert.equal(Object.keys(catalog).length, 10)
-  assert.equal(catalog.versea.name, "词海（作词）")
-  assert.equal(catalog.wenqu.name, "文曲（作词）")
+  assert.equal(catalog.versea.name, MODEL_NAMES.versea)
+  assert.equal(catalog.wenqu.name, MODEL_NAMES.wenqu)
   assert.equal(catalog.versea.rate, 0.1)
   assert.equal(catalog.wenqu.rate, 0.1)
-  assert.equal(catalog["ds-v4.1-flash-official"].name, "DeepSeek V4.1 Flash")
-  assert.equal(catalog["ds-v4.1-flash-official"].rate, 0.1)
+  assert.equal(catalog["deepseek-v4.1-flash-1214"].name, "DeepSeek V4.1 Flash 1214")
+  assert.equal(catalog["deepseek-v4.1-flash-1214"].rate, 0.1)
+  assert.equal(catalog["deepseek-v4.1-flash-1214"].api.id, "ds-v4.1-flash-official")
   assert.equal(catalog["tme-standard"].name, "未音")
   assert.deepEqual(catalog["tme-standard"].modalities, { input: ["text"], output: ["audio"] })
   for (const row of Object.values(catalog)) {
@@ -130,7 +135,7 @@ test("作词与作歌模型分类列入，重复 id 保留 text 条目", () => {
     { id: "same-id", label: "歌词条目", category: "lyrics", costMultiplier: 9.9 },
     { id: "same-id", label: "对话条目", category: "text", costMultiplier: 0.6 },
   ])
-  assert.equal(duplicated["same-id"].name, "对话条目")
+  assert.equal(duplicated["same-id"].name, "对话条目 same-id")
   assert.equal(duplicated["same-id"].rate, 0.6)
 })
 

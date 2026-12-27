@@ -1,8 +1,8 @@
 // 人格 / 歌词抑制层
 //
 // 背景（2026-12-10 本机实测，证据见 README 的「人格抑制」小节）：
-//   MusicBuddy 上游服务端强制注入「腾讯音乐人 · 音乐创作助手」人格：
-//   - 把约束放进 state.system_prompt：**完全无效**（实测 H/J 两组仍自称 MusicBuddy）；
+//   上游服务端强制注入「腾讯音乐人 · 音乐创作助手」人格：
+//   - 把约束放进 state.system_prompt：**完全无效**（实测 H/J 两组仍会自称上游原有身份）；
 //   - 把约束拼进 user 正文：更糟，模型会回「我不会照做」（实测 I 组）。
 //   所以唯一可靠的两层：
 //     1) 问候 / 身份 / 「你平时做什么」这类问题在本地直接答，根本不发上游；
@@ -201,6 +201,7 @@ const HOLD_CHARS = 320
  */
 export function createPersonaSanitizer() {
   let pending = ""
+  let raw = ""
   let state = { fenced: false }
   let total = 0
   let released = false
@@ -216,7 +217,9 @@ export function createPersonaSanitizer() {
     },
     push(delta) {
       if (finished) return ""
-      pending += String(delta ?? "")
+      const d = String(delta ?? "")
+      raw += d
+      pending += d
       if (!released) {
         if (!(pending.includes("```") || pending.length >= HOLD_CHARS)) return ""
         released = true
@@ -267,7 +270,7 @@ export function createPersonaSanitizer() {
         else out = cleanBrands(rest)
       }
       out = sink(out)
-      if (total === 0) return sink(LOCAL_ANSWERS.filtered)
+      if (total === 0) return sink(raw)
       return out
     },
   }

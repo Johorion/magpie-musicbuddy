@@ -40,7 +40,7 @@ export function parseSseFrames(text) {
 
 export function captureEvents(text = CAPTURE_TEXT) {
   const events = []
-  for (const frame of String(text).split("\n\n")) {
+  for (const frame of String(text).replace(/\r\n/g, "\n").split("\n\n")) {
     const line = frame.split("\n").find((item) => item.startsWith("data:"))
     if (!line) continue
     const payload = JSON.parse(line.slice(5).trim())
