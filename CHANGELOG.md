@@ -1,4 +1,4 @@
-# 更新记录
+# CHANGELOG
 
 ## 0.4.0 — 2026-12-27 模型命名、提示词工具桥接、零产出安全误拦截重试
 
@@ -26,7 +26,7 @@
 node --test "tests/**/*.test.mjs"
 node scripts/check.mjs
 ```
-- 196 项测试通过；静态检查通过。
+- 209 项测试通过；静态检查通过。
 
 ## 0.3.14
 
@@ -47,25 +47,59 @@ DSH 的宿主 system 提示词实测有 60 万字符级、tools 另有一百多�
 
 修复：把 5xx / 429 / invalid_body / network_error 都当作可重试错误——清掉缓存会话、最多重试 3 次（带退避）；重试仍失败则按 503「上游临时异常」返回，不再把 501 原样透出。
 
-## 0.3.12
 
-### 整段回复不再被拦截（修复「无关的音乐内容，已拦截」提示）
+## 0.3.12 — 2026-12-16 模型能力字段补齐与真实聊天复测
 
-上游把整段回复都判成音乐内容时，旧版会整段丢弃并回一句「上游本次回复被判定为无关的音乐内容，已拦截。请重试，或换一个非音乐模型。」，导致 musicbuddy 在非音乐对话里根本用不了。
+- 模型条目：文本模型补顶层 `modalities: {input:["text"],output:["text"]}`、`tool_call:false`、`reasoning:true`、`attachment:false`；音频模型补顶层 `tool_call:false`、`reasoning:false`、`attachment:false`；与 `capabilities` 保持一致。
+- 文档：`docs/protocol.md` 视频/MV 缺口补 2026-12-16 复核结论（逆向 `endpoints.json` 只有路径/方法/分组/鉴权，无请求与响应字段；不猜字段、不实现）；`docs/parity.md` 同步模型字段。
+- 真实账号复测（musicbuddy / M_934697，余额 19518 积分）：`ds-v4.1-flash-official` 带 `get_server_time` tools 的 chat 返回 200 `finish_reason=stop`，无 `tool_calls`，模型答「没有可调用的 get_server_time 工具」；确认客户端工具不会被执行，`capabilities.toolcall=false` 成立。
+- 未验证：`/v1/audio/speech` 2026-12-16 未再提交（每首 300 积分，沿用 2026-12-09 真实成曲记录，见 `docs/reverse/musicbuddy/music-audio.md`）；MV/视频生成仍保持缺口（无字段契约）。
+- 验证：`node --test "tests/**/*.test.mjs"` 181 项通过；`node scripts/check.mjs` 100 项通过；skill `check.mjs` 通过。
 
-现在改为：**整段被判成音乐内容时原样返回上游回复**，不再拦截、不再给那句提示；混合回复里的人格/歌词按句清洗逻辑保持不变。
+> 状态（2026-12-09）：宿主端到端已验证（证据见 0.1.0 的验证段）；0.2.0 邀请活动只读部分已用真实令牌实测；0.3.0 音乐生成在 `mureka_9.5` 上真实成曲；0.3.1 邀请链补上「旧账号无码」与「自己没码先领取」两条，真实 bind 已成功一次；0.3.2 起达标账号登录时会自动兑换里程碑；0.3.3 额度卡片加邀请进度并按宿主反馈去重，0.3.4 余额窗口改成纯文字窗口（显示「积分 10,996」），0.3.5 做三处性能优化，0.3.6 复用上游会话（多轮对话每轮省 1 次往返）并给模型目录缓存加 16 条上限，0.3.7 查明每日登录奖励来自 `POST /api/session/bootstrap` 并接上，0.3.8 把 AG-UI 客户端工具机制测清（平台自有工具会触发 TOOL_CALL，宿主工具不会），0.3.9 深挖 DAW 与 MCP 两条路：DAW 客户端工具确能调用，宿主自定义工具仍无入口，0.3.10 余额窗口改用 `balance` + `balanceText`（显示仍为「积分 10,996」），0.3.11 按宿主契约收口：附加窗口补 `aside`、缺失额度走判定表、`balanceText` 去千分位。登录判定要求 token 与账号同时可用，原因见 `README.md` 已知限制 11。
 
-# CHANGELOG
+## 0.3.11 — 2026-12-12
 
-> 状态（2026-12-09）：宿主端到端已验证（证据见 0.1.0 的验证段）；0.2.0 邀请活动只读部分已用真实令牌实测；0.3.0 音乐生成在 `mureka_9.5` 上真实成曲；0.3.1 邀请链补上「旧账号无码」与「自己没码先领取」两条，真实 bind 已成功一次；0.3.2 起达标账号登录时会自动兑换里程碑；0.3.3 额度卡片加邀请进度并按宿主反馈去重，0.3.4 余额窗口改成纯文字窗口（显示「积分 10,996」），0.3.5 做三处性能优化，0.3.6 复用上游会话（多轮对话每轮省 1 次往返）并给模型目录缓存加 16 条上限，0.3.7 查明每日登录奖励来自 `POST /api/session/bootstrap` 并接上，0.3.8 把 AG-UI 客户端工具机制测清（平台自有工具会触发 TOOL_CALL，宿主工具不会），0.3.9 深挖 DAW 与 MCP 两条路：DAW 客户端工具确能调用，宿主自定义工具仍无入口。登录判定要求 token 与账号同时可用，原因见 `README.md` 已知限制 11。
+额度窗口按宿主契约收口。只改 `src/quota.mjs` 的 `pointsWindows`，不改登录、聊天、邀请请求。
 
-## 0.3.11 — 2026-12-10
-同 0.3.10（0.3.10 在 npm 被 staged 占用无法覆盖，改用 0.3.11 发布）。人格抑制（suppress-persona，默认开）。上游服务端强制注入「腾讯音乐人 · 音乐创作助手」人格，实测**忽略客户端 system / state.system_prompt**（把约束放 system 完全无效；拼进 user 正文模型会回「我不会照做」），所以改为代理层两层压制：
+### 改了什么
+- 「冻结」窗口补 `aside: true`：`{ name: "冻结", aside: true, display: "<数字>" }`。原来既没标 `aside`，`display` 还由插件自己带单位词。
+- 「即将过期」的 `display` 只写数量：`31 天内 200 积分`；没有天数时写 `200 积分`。原来写成 `31 天内过期 200 积分`，复述窗口名。
+- `availablePoints` 缺失或不是有限数字时，走判定表第 6 行给 `{ name: "积分", unit: "积分", display: "未提供额度数据" }`。原来 `Number(...) || 0` 把缺失按 0 显示。
+- `balanceText` 改用纯数字文本，不再 `toLocaleString("en-US")`：宿主原样显示，插件不该自己加千分位。
+- 新增属性测试：600 例随机额度字段，断言「缺失不按 0」「`balanceText` 纯数字且等于 `balance`」「`aside` 窗口不带 `balance`/`limit`/`amount`/`used`」「窗口名不重复」。
 
-- **本地应答**：问候、`你是谁`、`你平时做什么工作`、`你们团队/产品` 这类问题由插件直接答（统一「我是 DSH，可以帮你处理文件、代码和系统任务」），不请求上游。
-- **输出清洗**：非音乐请求的上游回复，代码围栏内原样保留，围栏外按句丢弃人格自述与音乐业务段落；流式先攒约 320 字符做整段领域判定，整段是音乐内容就整块丢弃（防「写一半代码忽然唱歌」）；整段被拦返回明确提示，不假装成功。
-- 用户本身在写歌/作词/编曲/混音等音乐请求时完全放行；选项关掉即完全透传。
-- 审计日志 `%TEMP%\magpie-musicbuddy\persona-audit.log`；新增 `tests/persona.test.mjs` 15 条单测。
+### 怎么验证
+```bash
+node scripts/check.mjs
+node --test "tests/**/*.test.mjs"
+magpie quota musicbuddy --json
+```
+
+- `scripts/check.mjs`：100 项通过、0 失败。
+- `node --test`：179 个用例通过、0 失败。
+- 真机：`magpie quota musicbuddy --json` 原文见交付回报；「积分」窗口带 `balance` + `balanceText`，「冻结」「即将过期」窗口带 `aside: true` 且不带数值字段。
+
+## 0.3.10 — 2026-12-11
+余额窗口改用 `balance` + `balanceText`。宿主 0.1.6037 起原样显示 `balanceText`，不加「剩余」前缀。
+
+### 改了什么
+- `pointsWindows` 的「积分」窗口：`display` 换成 `balance`（数字）+ `unit` + `balanceText`（千分位文本）。
+- 余额恢复排序与账号停用判断；显示不变。
+- 测试断言检查 `balance`、`unit`、`balanceText`，并保留「不给 limit / amount / used」的断言。
+
+### 怎么验证
+```bash
+node scripts/check.mjs
+node --test "tests/**/*.test.mjs"
+magpie quota | grep musicbuddy
+curl -s http://127.0.0.1:3425/v1/magpie/quotas
+```
+- 99 项检查通过、0 失败。
+- 176 个用例通过、0 失败。
+- 真机：`musicbuddy ... 积分 11,852`、`积分 19,518`，与改动前一致。
+- `/v1/magpie/quotas` 的「积分」窗口带 `balance` 与 `balanceText`。
+
 
 ## 0.3.9 — 2026-12-09
 AG-UI 客户端工具深挖。只改文档，不改代码：宿主自定义工具依然没有入口，四条路逐条排除。

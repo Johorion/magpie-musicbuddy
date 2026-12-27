@@ -1,12 +1,13 @@
 import { MAX_CONCURRENCY, PLUGIN_ICON, PROVIDER_API, PROVIDER_ID, PROVIDER_LOGIN_URL, PROVIDER_NAME, PROVIDER_OPTIONS, PROVIDER_WEBSITE } from "./src/manifest.mjs"
 import { handleAudioSpeech } from "./src/audio.mjs"
 import { handleChatCompletion } from "./src/chat.mjs"
+import { EXPORT_ACTION, EXPORT_ACTION_ID, exportAccountsMessage } from "./src/export-accounts.mjs"
 import { inviteEnabled } from "./src/invite.mjs"
 import { errorResponse, ERROR_TEXT, parseJsonText, responseForError, sanitizeText } from "./src/http.mjs"
 import { browserLogin } from "./src/login.mjs"
 import { catalogFor, SDK, staticCatalog } from "./src/models.mjs"
-import { readUsage } from "./src/quota.mjs"
 import { personaGuardEnabled } from "./src/persona.mjs"
+import { readUsage } from "./src/quota.mjs"
 
 function credentialOf(auth) {
   const raw = String(auth?.access ?? "").trim()
@@ -39,7 +40,10 @@ export function forwardAbortSignal(sourceSignal, controller) {
   if (sourceSignal?.aborted === true) controller.abort()
 }
 
-export async function MusicBuddyPlugin(input = {}) {
+export async function MusicBuddyPlugin(input = {}, options = {}) {
+  const homeDirectory = options.homeDirectory
+  const withExportAction = (result) => ({ ...result, actions: [EXPORT_ACTION] })
+
   const auth = {
     provider: PROVIDER_ID,
     icon: PLUGIN_ICON,
@@ -78,10 +82,7 @@ export async function MusicBuddyPlugin(input = {}) {
       const { token } = credentialOf(await currentAuth(getAuth))
       return {
         baseURL: PROVIDER_API,
-        // @ai-sdk/openai-compatible 要求非空 apiKey，空串会被判成"缺 key"，
-        // 表现就是 magpie 里「测试模型」一律失败。真实凭据在 fetch 里用 token，
-        // 这里只放一个非空占位。
-        apiKey: token || PROVIDER_ID,
+        apiKey: "",
         headers: {},
         async fetch(input, init = {}) {
           const request = input instanceof Request ? input : new Request(input, init)
@@ -111,17 +112,26 @@ export async function MusicBuddyPlugin(input = {}) {
 
     async usage(getAuth, provider, options) {
       const { token } = credentialOf(await currentAuth(getAuth))
-      if (!token) return { error: ERROR_TEXT.signInMissing, windows: [], signIn: "expired" }
+      if (!token) return withExportAction({ error: ERROR_TEXT.signInMissing, windows: [], signIn: "expired" })
       try {
         const usage = await readUsage({ token, signal: options?.signal, includeInvite: inviteEnabled(input?.magpie) })
-        return {
+        return withExportAction({
           ...(usage.plan ? { plan: usage.plan } : {}),
           ...(usage.user ? { user: usage.user } : {}),
           windows: usage.windows,
-        }
+        })
       } catch (error) {
-        if (error?.signIn === "expired") return { error: ERROR_TEXT.signInExpired, windows: [], signIn: "expired" }
-        return { error: sanitizeText(error?.message ?? error), windows: [] }
+        if (error?.signIn === "expired") return withExportAction({ error: sanitizeText(error?.message ?? error) || ERROR_TEXT.signInExpired, windows: [], signIn: "expired" })
+        return withExportAction({ error: sanitizeText(error?.message ?? error), windows: [] })
+      }
+    },
+
+    async action(_getAuth, provider, { id } = {}) {
+      if (id !== EXPORT_ACTION_ID) return { message: `未知动作：${String(id ?? "")}` }
+      try {
+        return exportAccountsMessage({ providers: [PROVIDER_ID], provider: provider || PROVIDER_ID, home: homeDirectory })
+      } catch (error) {
+        return { message: `导出失败：${sanitizeText(error?.message ?? error, 300)}` }
       }
     },
   }
@@ -151,5 +161,4 @@ export async function MusicBuddyPlugin(input = {}) {
   }
 }
 
-// magpie 宿主契约：默认导出 { id, server }，server 是接收上下文的工厂函数
-export default { id: PROVIDER_ID, server: MusicBuddyPlugin }
+export default MusicBuddyPlugin

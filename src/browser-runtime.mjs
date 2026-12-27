@@ -213,12 +213,11 @@ export function findChromiumBrowser({ platform = process.platform, env = process
   return firstAccepted(candidates, isExecutableFile)
 }
 
-export function chromiumLaunchArguments({ port, profile, url }) {
+export function chromiumLaunchArguments({ port, profile, url, extraArguments = [] }) {
   return [
     `--remote-debugging-port=${port}`,
     "--remote-allow-origins=*",
     `--user-data-dir=${profile}`,
-    "--disable-blink-features=AutomationControlled",
     "--exclude-switches=enable-automation",
     "--no-first-run",
     "--no-default-browser-check",
@@ -226,17 +225,45 @@ export function chromiumLaunchArguments({ port, profile, url }) {
     "--disable-background-networking",
     "--disable-sync",
     "--disable-extensions",
+    ...extraArguments,
     "--new-window",
     url,
   ]
 }
+
+export const BROWSER_STEALTH_SCRIPT = `(() => {
+  const webdriverGetter = Object.getOwnPropertyDescriptor({ get webdriver() { return false } }, "webdriver").get
+  try {
+    Object.defineProperty(Navigator.prototype, "webdriver", { configurable: true, enumerable: true, get: webdriverGetter })
+  } catch (error) {}
+  try {
+    if (!window.chrome) {
+      Object.defineProperty(window, "chrome", { configurable: true, enumerable: true, writable: true, value: { runtime: {}, loadTimes() {}, csi() {}, app: { isInstalled: false } } })
+    } else if (!window.chrome.runtime) {
+      Object.defineProperty(window.chrome, "runtime", { configurable: true, enumerable: true, writable: true, value: {} })
+    }
+  } catch (error) {}
+  try {
+    if (!navigator.languages || navigator.languages.length === 0) {
+      Object.defineProperty(Navigator.prototype, "languages", { configurable: true, enumerable: true, get: () => ["zh-CN", "zh"] })
+    }
+  } catch (error) {}
+  try {
+    const nativeToString = Function.prototype.toString
+    const stealthToString = function toString() {
+      if (this === webdriverGetter) return "function get webdriver() { [native code] }"
+      return nativeToString.call(this)
+    }
+    Object.defineProperty(Function.prototype, "toString", { configurable: true, enumerable: false, writable: true, value: stealthToString })
+  } catch (error) {}
+})()`
 
 function sleep(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds))
 }
 
 async function debuggerWebSocketUrl(port) {
-  const response = await fetch(`http://127.0.0.1:${port}/json/version`)
+  const response = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(3000) })
   if (!response.ok) throw new Error(`调试端口返回 ${response.status}`)
   const payload = await response.json()
   const socketUrl = String(payload?.webSocketDebuggerUrl || "")
@@ -266,9 +293,16 @@ async function closeThroughDevTools(port) {
   try {
     socket = new WebSocket(await debuggerWebSocketUrl(port))
     await new Promise((resolve, reject) => {
-      socket.addEventListener("open", resolve, { once: true })
-      socket.addEventListener("error", () => reject(new Error("CDP 连接失败")), { once: true })
-      setTimeout(() => reject(new Error("CDP 连接超时")), 3000)
+      const timer = setTimeout(() => reject(new Error("CDP 连接超时")), 3000)
+      timer.unref?.()
+      socket.addEventListener("open", () => {
+        clearTimeout(timer)
+        resolve()
+      }, { once: true })
+      socket.addEventListener("error", () => {
+        clearTimeout(timer)
+        reject(new Error("CDP 连接失败"))
+      }, { once: true })
     })
     socket.send(JSON.stringify({ id: 1, method: "Browser.close" }))
     await sleep(300)
@@ -310,16 +344,20 @@ export async function launchChromiumLoginWindow({
   startupTimeoutMs = 20000,
   platform = process.platform,
   spawnProcess = spawn,
+  extraArguments = [],
+  preparePage = prepareBrowserPage,
   signal,
 } = {}) {
   const profile = mkdtempSync(join(tmpdir(), profilePrefix))
-  const child = spawnProcess(executable, chromiumLaunchArguments({ port: 0, profile, url }), {
+  const child = spawnProcess(executable, chromiumLaunchArguments({ port: 0, profile, url: "about:blank", extraArguments }), {
     stdio: "ignore",
     windowsHide: false,
   })
   let port = 0
+  let stealth = null
   try {
     port = await waitForDebugPort(profile, { timeoutMs: startupTimeoutMs, signal })
+    stealth = await preparePage({ port, url, timeoutMs: startupTimeoutMs, signal })
   } catch (error) {
     killProcessTree(child, platform)
     await removeProfile(profile)
@@ -329,6 +367,7 @@ export async function launchChromiumLoginWindow({
   const stop = async () => {
     if (stopped) return
     stopped = true
+    stealth?.close()
     const closed = await closeThroughDevTools(port)
     if (!closed) killProcessTree(child, platform)
     await sleep(200)
@@ -389,4 +428,207 @@ export async function waitForCondition(check, { timeoutMs = 300000, intervalMs =
     await sleep(intervalMs)
   }
   return { ok: false, reason: lastReason || "等待登录超时" }
+}
+
+export async function debuggerPages(port) {
+  const response = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })
+  if (!response.ok) throw new Error(`调试端口返回 ${response.status}`)
+  const payload = await response.json()
+  return Array.isArray(payload) ? payload : []
+}
+
+export async function openDevToolsConnection(webSocketUrl, { timeoutMs = 5000, signal } = {}) {
+  const socket = new WebSocket(webSocketUrl)
+  const pending = new Map()
+  const listeners = new Set()
+  let sequence = 0
+  let closed = false
+  await new Promise((resolve, reject) => {
+    let settled = false
+    const cleanup = () => {
+      clearTimeout(timer)
+      signal?.removeEventListener?.("abort", onAbort)
+      socket.removeEventListener("open", onOpen)
+      socket.removeEventListener("error", onError)
+    }
+    const finish = (fn, value) => {
+      if (settled) return
+      settled = true
+      cleanup()
+      fn(value)
+    }
+    const onOpen = () => finish(resolve)
+    const onError = () => finish(reject, new Error("CDP WebSocket 连不上"))
+    const onAbort = () => finish(reject, signal?.reason ?? new Error("CDP 调用已取消"))
+    const timer = setTimeout(() => {
+      finish(reject, new Error("CDP WebSocket 连接超时"))
+      try {
+        socket.close()
+      } catch {}
+    }, timeoutMs)
+    socket.addEventListener("open", onOpen, { once: true })
+    socket.addEventListener("error", onError, { once: true })
+    signal?.addEventListener?.("abort", onAbort, { once: true })
+    if (signal?.aborted) onAbort()
+  })
+  const failPending = (error) => {
+    for (const entry of pending.values()) entry.reject(error)
+    pending.clear()
+  }
+  socket.addEventListener("message", (event) => {
+    let message
+    try {
+      message = JSON.parse(String(event.data))
+    } catch {
+      return
+    }
+    if (message.id && pending.has(message.id)) {
+      const entry = pending.get(message.id)
+      pending.delete(message.id)
+      if (message.error) entry.reject(new Error(String(message.error.message || "CDP error")))
+      else entry.resolve(message.result)
+      return
+    }
+    if (message.method) for (const listener of listeners) listener(message)
+  })
+  socket.addEventListener("close", () => {
+    closed = true
+    failPending(new Error("CDP 连接已关闭"))
+  })
+  socket.addEventListener("error", () => failPending(new Error("CDP 连接出错")))
+  return {
+    send(method, params = {}, { sessionId = "", timeoutMs: sendTimeoutMs = 15000 } = {}) {
+      return new Promise((resolve, reject) => {
+        if (closed) {
+          reject(new Error("CDP 连接已关闭"))
+          return
+        }
+        const requestId = ++sequence
+        const timer = sendTimeoutMs > 0
+          ? setTimeout(() => {
+              if (!pending.delete(requestId)) return
+              reject(new Error("CDP 调用超时"))
+            }, sendTimeoutMs)
+          : null
+        pending.set(requestId, {
+          resolve: (value) => {
+            if (timer) clearTimeout(timer)
+            resolve(value)
+          },
+          reject: (error) => {
+            if (timer) clearTimeout(timer)
+            reject(error)
+          },
+        })
+        const message = { id: requestId, method, params }
+        if (sessionId) message.sessionId = sessionId
+        try {
+          socket.send(JSON.stringify(message))
+        } catch (error) {
+          pending.delete(requestId)
+          if (timer) clearTimeout(timer)
+          reject(error)
+        }
+      })
+    },
+    onEvent(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    close() {
+      closed = true
+      failPending(new Error("CDP 连接已关闭"))
+      try {
+        socket.close()
+      } catch {}
+    },
+  }
+}
+
+export async function evaluateInPage(webSocketUrl, expression, { timeoutMs = 5000, signal } = {}) {
+  const connection = await openDevToolsConnection(webSocketUrl, { timeoutMs, signal })
+  try {
+    if (signal?.aborted) throw signal.reason ?? new Error("CDP 调用已取消")
+    const result = await connection.send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, { timeoutMs })
+    return result?.result?.value ?? null
+  } finally {
+    connection.close()
+  }
+}
+
+const STEALTH_ATTACH_OPTIONS = Object.freeze({ autoAttach: true, waitForDebuggerOnStart: true, flatten: true })
+
+function stealthHandlerFor(connection) {
+  return (message) => {
+    if (message.method !== "Target.attachedToTarget") return
+    const sessionId = String(message.params?.sessionId ?? "")
+    if (!sessionId) return
+    const targetType = String(message.params?.targetInfo?.type ?? "")
+    const injectable = targetType === "page" || targetType === "iframe"
+    Promise.resolve()
+      .then(() => (injectable ? connection.send("Page.enable", {}, { sessionId }).catch(() => {}) : null))
+      .then(() => (injectable ? connection.send("Page.addScriptToEvaluateOnNewDocument", { source: BROWSER_STEALTH_SCRIPT }, { sessionId }) : null))
+      .catch(() => {})
+      .then(() => (injectable ? connection.send("Target.setAutoAttach", STEALTH_ATTACH_OPTIONS, { sessionId }).catch(() => {}) : null))
+      .then(() => connection.send("Runtime.runIfWaitingForDebugger", {}, { sessionId }).catch(() => {}))
+  }
+}
+
+async function watchTargetTree(port, { signal, resolveBrowserSocket = debuggerWebSocketUrl } = {}) {
+  const browserSocketUrl = await resolveBrowserSocket(port).catch(() => "")
+  if (!browserSocketUrl) return null
+  const connection = await openDevToolsConnection(browserSocketUrl, { signal }).catch(() => null)
+  if (!connection) return null
+  connection.onEvent(stealthHandlerFor(connection))
+  await connection.send("Target.setAutoAttach", STEALTH_ATTACH_OPTIONS).catch(() => {})
+  return connection
+}
+
+export async function prepareBrowserPage({
+  port,
+  url,
+  timeoutMs = 15000,
+  signal,
+  listPages = debuggerPages,
+  connect = openDevToolsConnection,
+  resolveBrowserSocket = debuggerWebSocketUrl,
+} = {}) {
+  const tree = await watchTargetTree(port, { signal, resolveBrowserSocket })
+  const deadline = Date.now() + timeoutMs
+  let target = null
+  while (!target) {
+    if (signal?.aborted) {
+      tree?.close()
+      throw new Error("登录已取消")
+    }
+    const pages = await listPages(port).catch(() => [])
+    target = pages.find((page) => page?.type === "page" && page.webSocketDebuggerUrl) ?? null
+    if (target) break
+    if (Date.now() >= deadline) {
+      tree?.close()
+      throw new Error("浏览器没有打开页面")
+    }
+    await sleep(100)
+  }
+  const page = await connect(target.webSocketDebuggerUrl, { timeoutMs, signal }).catch((error) => {
+    tree?.close()
+    throw error
+  })
+  try {
+    page.onEvent(stealthHandlerFor(page))
+    await page.send("Page.enable").catch(() => {})
+    await page.send("Page.addScriptToEvaluateOnNewDocument", { source: BROWSER_STEALTH_SCRIPT })
+    await page.send("Target.setAutoAttach", STEALTH_ATTACH_OPTIONS).catch(() => {})
+    if (url) await page.send("Page.navigate", { url })
+  } catch (error) {
+    page.close()
+    tree?.close()
+    throw error
+  }
+  return {
+    close() {
+      page.close()
+      tree?.close()
+    },
+  }
 }

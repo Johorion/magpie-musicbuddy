@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto"
-import { ENDPOINTS, ERROR_TEXT, failureFromPayload, isSuccessEnvelope, jsonResponse, parseJsonText, requestJson, requestStream, responseForError, sanitizeText, upstreamError } from "./http.mjs"
+import { ENDPOINTS, ERROR_TEXT, errorFromHttpResponse, failureFromPayload, isSuccessEnvelope, jsonResponse, parseJsonText, requestJson, requestStream, responseForError, sanitizeText, upstreamError } from "./http.mjs"
 import { DEFAULT_MODEL, audioOnlyChatError, isAudioOnlyModel, publicIdOf, upstreamIdOf } from "./models.mjs"
 import { localAnswerFor, isMusicRequest, sanitizePersonaText, createPersonaSanitizer } from "./persona.mjs"
 import { buildToolBridgePrompt, createToolCallStreamParser, extractToolCalls, flattenBridgeMessage } from "./tool-bridge.mjs"
@@ -359,9 +359,10 @@ export async function openRun({ token, threadId, modelId, messages, signal, fetc
   const contentType = String(response.headers.get("content-type") ?? "")
   if (response.ok && contentType.includes(EVENT_STREAM)) return response
   const raw = await response.text()
+  if (!response.ok) throw errorFromHttpResponse(response, raw)
   const payload = parseJsonText(raw)
   if (payload) {
-    if (isSuccessEnvelope(payload) && response.ok) throw upstreamError(502, ERROR_TEXT.streamInterrupted, { code: "stream_missing" })
+    if (isSuccessEnvelope(payload)) throw upstreamError(502, ERROR_TEXT.streamInterrupted, { code: "stream_missing" })
     throw failureFromPayload(payload, response.status)
   }
   const detail = sanitizeText(raw, 160)

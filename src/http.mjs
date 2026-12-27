@@ -79,15 +79,46 @@ export function upstreamError(status, message, extra = {}) {
   return Object.assign(new Error(message), { status }, extra)
 }
 
+const LOGIN_EVIDENCE_PATTERN = /NEED_LOGIN|AUTH_FAILED|未登录|登录态|登录失效|登录过期|登录已过期|重新登录|token.*(?:失效|过期|无效|expired|invalid)/i
+
+function payloadMessage(payload) {
+  return String(payload?.error?.message ?? payload?.message ?? payload?.msg ?? "").trim()
+}
+
+function payloadCode(payload) {
+  return String(payload?.code ?? payload?.error?.type ?? "").trim()
+}
+
+function hasLoginEvidence(code, message, raw) {
+  return SIGN_IN_CODES.has(code) || LOGIN_EVIDENCE_PATTERN.test(`${code} ${message} ${raw}`)
+}
+
+export function errorFromHttpResponse(response, raw) {
+  const payload = parseJsonText(raw)
+  const code = payloadCode(payload)
+  const message = payloadMessage(payload)
+  const error = new Error(sanitizeText(message || raw, 400) || `HTTP ${response.status}`)
+  error.status = response.status
+  error.code = code
+  error.upstreamBody = raw
+  error.contentType = response.headers.get("content-type") || ""
+  const retryAfter = response.headers.get("retry-after")
+  if (retryAfter) error.retryAfter = retryAfter
+  if (code === SESSION_MISSING_CODE) error.sessionMissing = true
+  if (response.status === 401 && hasLoginEvidence(code, message, raw)) error.signIn = "expired"
+  else if (response.status === 402) error.signIn = "kept"
+  return error
+}
+
 export function failureFromPayload(payload, httpStatus) {
-  const code = String(payload?.code ?? payload?.error?.type ?? "").trim()
-  const upstreamMessage = String(payload?.error?.message ?? payload?.message ?? payload?.msg ?? "").trim()
-  if (SIGN_IN_CODES.has(code)) return upstreamError(401, ERROR_TEXT.signInExpired, { code, signIn: "expired" })
-  if (code === INVALID_CODE) return upstreamError(400, ERROR_TEXT.invalidRequest, { code })
-  if (code === SESSION_MISSING_CODE) return upstreamError(404, ERROR_TEXT.sessionMissing, { code, sessionMissing: true })
-  if (code === GATEWAY_TIMEOUT_CODE) return upstreamError(503, ERROR_TEXT.gatewayTimeout, { code, gatewayTimeout: true })
-  if (CREDITS_PATTERN.test(upstreamMessage)) return upstreamError(402, ERROR_TEXT.creditsExhausted, { code, signIn: "kept" })
+  const code = payloadCode(payload)
+  const upstreamMessage = payloadMessage(payload)
   const message = sanitizeText(upstreamMessage) || ERROR_TEXT.upstreamFailed
+  if (SIGN_IN_CODES.has(code)) return upstreamError(401, message, { code, signIn: "expired" })
+  if (code === INVALID_CODE) return upstreamError(400, message, { code })
+  if (code === SESSION_MISSING_CODE) return upstreamError(404, message, { code, sessionMissing: true })
+  if (code === GATEWAY_TIMEOUT_CODE) return upstreamError(503, message, { code, gatewayTimeout: true })
+  if (CREDITS_PATTERN.test(upstreamMessage)) return upstreamError(402, message, { code, signIn: "kept" })
   if (httpStatus === 429 || httpStatus >= 500) return upstreamError(httpStatus, message, { code })
   if (httpStatus >= 400) return upstreamError(httpStatus, message, { code })
   return upstreamError(502, message, { code })
@@ -112,6 +143,25 @@ export function responseForError(error, { model = "" } = {}) {
   const rawStatus = Number(error?.status) || 502
   // 上游 501（invalid_body 等）重试后仍失败，按 503 回，提示稍后重试
   const status = rawStatus === 501 ? 503 : rawStatus
+  const headers = {}
+  if (error?.contentType) headers["content-type"] = error.contentType
+  if (error?.retryAfter) headers["retry-after"] = error.retryAfter
+  if (error?.signIn) headers["x-magpie-sign-in"] = error.signIn
+  if (model) headers["x-magpie-error-model"] = model
+  if (error?.upstreamBody !== undefined) {
+    let body = status === 204 || status === 304 || !error.upstreamBody ? null : error.upstreamBody
+    if (model && typeof body === "string") {
+      const upstream = parseJsonText(body)
+      if (upstream) {
+        const original = upstream.error
+        const rawMessage = String(original?.message ?? (typeof original === "string" ? original : upstream.message ?? "") ?? "")
+        const message = rawMessage.includes("model_id=") ? rawMessage : `${rawMessage}${rawMessage ? "（" : ""}model_id=${model}${rawMessage ? "）" : ""}`
+        upstream.error = { ...(original && typeof original === "object" ? original : {}), message, model }
+        body = JSON.stringify(upstream)
+      }
+    }
+    return new Response(body, { status, headers })
+  }
   const type = status === 401
     ? "authentication_error"
     : status === 400 || status === 404
@@ -157,16 +207,13 @@ export async function requestJson(path, { token = "", method = "GET", body, quer
     signal,
   }, fetchImpl)
   const raw = await response.text()
+  if (!response.ok) throw errorFromHttpResponse(response, raw)
   const payload = parseJsonText(raw)
   if (!payload) {
     const detail = sanitizeText(raw, 160)
-    throw upstreamError(
-      response.ok ? 502 : response.status,
-      `${ERROR_TEXT.upstreamFailed}${detail ? `：${detail}` : ""}`,
-      { code: "invalid_body" },
-    )
+    throw upstreamError(502, `${ERROR_TEXT.upstreamFailed}${detail ? `：${detail}` : ""}`, { code: "invalid_body" })
   }
-  if (!response.ok || !isSuccessEnvelope(payload)) throw failureFromPayload(payload, response.status)
+  if (!isSuccessEnvelope(payload)) throw failureFromPayload(payload, response.status)
   return payload
 }
 
@@ -182,7 +229,5 @@ export async function requestStream(path, { token = "", body, signal, fetchImpl 
 export async function requestBinaryStream(url, { headers, signal, fetchImpl = fetch } = {}) {
   const response = await callFetch(url, { method: "GET", headers, signal }, fetchImpl)
   if (response.ok) return response
-  const payload = parseJsonText(await response.text())
-  if (payload) throw failureFromPayload(payload, response.status)
-  throw upstreamError(response.status, ERROR_TEXT.upstreamFailed, { code: "invalid_body" })
+  throw errorFromHttpResponse(response, await response.text())
 }

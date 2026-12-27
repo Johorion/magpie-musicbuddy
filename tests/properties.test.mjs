@@ -2,6 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { createAguiStreamDecoder } from "../src/chat.mjs"
 import { handleChatCompletion } from "../src/chat.mjs"
+import { pointsWindows } from "../src/quota.mjs"
 import { installFetch, jsonResponse, sseResponse } from "./support.mjs"
 
 const ALPHABET = ["a", "b", "7", "你", "好", "🎵", "\n", " ", '"', "{", "}", ":", "\\", "—", "。", "\t"]
@@ -99,6 +100,54 @@ test("不变量②：管线层面缺失 RUN_FINISHED 返回失败状态（25 例
       assert.equal(response.status, 502, `round ${round}`)
     } finally {
       restore()
+    }
+  }
+})
+
+const POINTS_FIELD_POOL = [undefined, null, "", "abc", "1.2k", 0, 1, 240, 9911, "500", " 700 ", NaN, -5]
+
+function randomField(random) {
+  return POINTS_FIELD_POOL[Math.floor(random() * POINTS_FIELD_POOL.length)]
+}
+
+test("不变量③：额度窗口缺失不按 0、余额必带纯数字 balanceText、aside 不带数值（600 例）", () => {
+  const random = randomGenerator(20261212)
+  for (let round = 0; round < 600; round += 1) {
+    const available = randomField(random)
+    const frozen = randomField(random)
+    const expiring = randomField(random)
+    const windowDays = randomField(random)
+    const windows = pointsWindows(
+      { availablePoints: available, frozenPoints: frozen },
+      { totalExpiringPoints: expiring, windowDays },
+    )
+
+    const names = windows.map((window) => window.name)
+    assert.equal(new Set(names).size, names.length, `round ${round}: 窗口名重复 ${names.join(",")}`)
+
+    const main = windows[0]
+    const availableMissing = available === undefined || available === null || (typeof available === "string" && available.trim() === "")
+    if (availableMissing) {
+      assert.equal(main.balance, undefined, `round ${round}: 缺失的可用积分被按 0 处理`)
+      assert.equal(main.balanceText, undefined, `round ${round}: 缺失余额不该有 balanceText`)
+      assert.equal(main.display, "未提供额度数据", `round ${round}: ${main.display}`)
+    }
+    if (main.balance === undefined) {
+      assert.equal(main.display, "未提供额度数据", `round ${round}: ${main.display}`)
+    } else {
+      assert.equal(Number.isFinite(main.balance), true, `round ${round}: balance 必须是有限数字`)
+      assert.equal(main.balanceText, String(main.balance), `round ${round}: balanceText 必须与 balance 一致且不用千分位`)
+      assert.match(main.balanceText, /^-?\d+(?:\.\d+)?$/, `round ${round}: balanceText=${main.balanceText}`)
+      assert.equal(main.display, undefined, `round ${round}: 余额窗口不带 display`)
+    }
+
+    for (const window of windows) {
+      if (window.aside !== true) continue
+      assert.equal(window.balance, undefined, `round ${round}: aside 窗口带了 balance`)
+      assert.equal(window.limit, undefined, `round ${round}: aside 窗口带了 limit`)
+      assert.equal(window.amount, undefined, `round ${round}: aside 窗口带了 amount`)
+      assert.equal(window.used, undefined, `round ${round}: aside 窗口带了 used`)
+      assert.equal(typeof window.display, "string", `round ${round}: aside 窗口必须有 display`)
     }
   }
 })

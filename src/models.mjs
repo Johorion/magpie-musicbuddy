@@ -161,12 +161,15 @@ function audioModelEntry({ id, name, rate }) {
     name,
     api: { id, url: PROVIDER_API, npm: SDK },
     modalities: { input: ["text"], output: ["audio"] },
+    tool_call: false,
+    reasoning: false,
+    attachment: false,
     capabilities: {
       reasoning: false,
       toolcall: false,
       attachment: false,
-      input: { text: true, image: false },
-      output: { audio: true, text: false },
+      input: { text: true, image: false, audio: false, video: false, pdf: false },
+      output: { audio: true, text: false, image: false, video: false, pdf: false },
     },
   }, rate, MUSIC_PRICE_TAG)
 }

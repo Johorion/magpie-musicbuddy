@@ -1,7 +1,7 @@
 import { findChromiumBrowser, launchChromiumLoginWindow, waitForCondition } from "./browser-runtime.mjs"
 import { ENDPOINTS, ERROR_TEXT, parseJsonText, requestJson, sanitizeText } from "./http.mjs"
 import { collectInviteMetadata, inviteEnabled } from "./invite.mjs"
-import { FREE_PLAN_NAME, PROVIDER_LOGIN_URL, PROVIDER_NAME, PROVIDER_ORIGIN } from "./manifest.mjs"
+import { PROVIDER_LOGIN_URL, PROVIDER_NAME, PROVIDER_ORIGIN } from "./manifest.mjs"
 import { readUsage } from "./quota.mjs"
 
 const TOKEN_STORAGE_KEY = "musicBuddyHeaderToken"
@@ -170,7 +170,7 @@ export async function completeLogin({ account, values, signal, fetchImpl = fetch
     uid: identity.accountId,
     metadata: {
       nickname: identity.displayName,
-      plan: String(usage?.plan ?? "").trim() || FREE_PLAN_NAME,
+      ...(String(usage?.plan ?? "").trim() ? { plan: String(usage.plan).trim() } : {}),
       kind: "browser",
       ...(usage?.dailyLogin ? { dailyLogin: usage.dailyLogin } : {}),
       ...inviteMetadata,

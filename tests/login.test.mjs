@@ -64,7 +64,7 @@ test("账号接口先失败后成功：轮询继续，登录成功，user/info �
   assert.equal(result.accountId, "M_934697")
   assert.equal(result.uid, "5491211")
   assert.equal(JSON.parse(result.access).accountId, "5491211")
-  assert.equal(result.metadata.plan, "免费版")
+  assert.equal("plan" in result.metadata, false)
   assert.equal(userInfoCalls, 2)
 })
 

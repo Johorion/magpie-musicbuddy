@@ -65,6 +65,7 @@ test("config 写入官网与模型目录", async () => {
     assert.equal(row.free, undefined, row.id)
     if (row.capabilities.output.audio === true) {
       assert.equal(row.capabilities.toolcall, false, row.id)
+      assert.equal(row.tool_call, false, row.id)
       assert.equal(row.limit, undefined, `${row.id} 语音模型不写 limit`)
       assert.equal(row.capabilities.output.text, false, row.id)
       assert.ok(row.rate > 0 || typeof row.tag === "string", row.id)
@@ -72,8 +73,10 @@ test("config 写入官网与模型目录", async () => {
     }
     assert.equal(row.capabilities.toolcall, true, row.id)
     assert.equal(row.tool_call, true, row.id)
-    assert.equal(row.api.id.startsWith("tokenhub-") || row.api.id.startsWith("ds-"), row.id !== "glm-5.3" && row.id !== "kimi-k2.8-preview" && row.id !== "versea" && row.id !== "wenqu", row.id)
     assert.equal(row.limit.context, 1_000_000, row.id)
+    assert.equal(row.api.id, row.id === "deepseek-v4.1-flash-1214" ? "ds-v4.1-flash-official"
+      : row.id === "glm-5.3-flash" ? "tokenhub-glm-5.3-flash-conversation"
+        : row.id === "kimi-k3.1-pro" ? "tokenhub-kimi-k3.1-pro" : row.id, row.id)
     assert.ok(row.limit.context > 0, row.id)
     assert.ok(row.limit.output > 0, row.id)
     assert.ok(row.rate > 0, row.id)
@@ -212,7 +215,7 @@ test("usage 把宿主 signal 传给额度请求", async () => {
   try {
     const plugin = await MusicBuddyPlugin()
     const usage = await plugin.auth.usage(async () => ({ access: JSON.stringify({ token: "fake-token" }) }), {}, { signal: controller.signal })
-    assert.equal(usage.plan, "免费版")
+    assert.equal("plan" in usage, false)
     assert.equal(usage.user, "M_934697")
     assert.equal(received.length, 5)
     assert.equal(received.every(Boolean), true)

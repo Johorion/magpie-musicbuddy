@@ -8,9 +8,6 @@
   "files": [
     "index.mjs",
     "src",
-    "tests",
-    "scripts",
-    "docs",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -75,9 +72,5 @@
         }
       }
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Johorion/magpie-musicbuddy.git"
   }
 }
